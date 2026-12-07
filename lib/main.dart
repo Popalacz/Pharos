@@ -428,6 +428,7 @@ class _MainNavigationState extends State<MainNavigation> with WidgetsBindingObse
           child: BottomNavigationBar(
             currentIndex: _selectedIndex,
             onTap: (index) {
+              ScaffoldMessenger.of(context).hideCurrentSnackBar();
               setState(() => _selectedIndex = index);
               if (index == profileTabIndex) {
                 _refreshOrdersIfLoggedIn();
