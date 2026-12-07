@@ -15,6 +15,9 @@ import 'package:pharos/l10n/app_localizations.dart';
 import 'package:lottie/lottie.dart';
 import 'package:pharos/ui/widgets/pharos_button.dart';
 
+/// Lifts floating snackbars above the checkout button so they never cover it.
+const EdgeInsets _snackBarMarginAboveCheckoutButton = EdgeInsets.fromLTRB(16, 0, 16, 96);
+
 class CartScreen extends StatefulWidget {
   const CartScreen({super.key});
 
@@ -315,6 +318,7 @@ class _CartItemTile extends StatelessWidget {
                   content: Text(AppLocalizations.of(context)!.removedFromCart),
                   duration: const Duration(seconds: 1),
                   behavior: SnackBarBehavior.floating,
+                  margin: _snackBarMarginAboveCheckoutButton,
                 ),
               );
             },
@@ -375,6 +379,7 @@ class _VoucherInputState extends State<_VoucherInput> {
         content: Text(error ?? l10n.voucherApplied),
         backgroundColor: error == null ? AppColors.success : AppColors.error,
         behavior: SnackBarBehavior.floating,
+        margin: _snackBarMarginAboveCheckoutButton,
       ),
     );
     if (error == null) _controller.clear();
