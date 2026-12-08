@@ -1,6 +1,7 @@
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart';
+import 'package:pharos/core/config/platform_features.dart';
 import 'package:pharos/core/utils/app_logger.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -47,6 +48,8 @@ class ConsentProvider extends ChangeNotifier {
   }
 
   Future<void> _applyToFirebase(bool isGranted) async {
+    if (!PlatformFeatures.isFirebaseAvailable) return;
+
     try {
       await FirebaseAnalytics.instance.setAnalyticsCollectionEnabled(isGranted);
       await FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(isGranted);

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:pharos/core/constants/pharos_layout.dart';
 import 'package:pharos/core/theme/app_colors.dart';
 import 'package:pharos/core/theme/app_spacing.dart';
+import 'package:pharos/l10n/app_localizations.dart';
 
 class CheckoutSectionHeader extends StatelessWidget {
   const CheckoutSectionHeader({super.key, required this.title, required this.icon});
@@ -21,7 +22,7 @@ class CheckoutSectionHeader extends StatelessWidget {
             child: Icon(icon, size: 16, color: AppColors.accentText),
           ),
           const SizedBox(width: AppSpacing.s12),
-          Text(title.toUpperCase(), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w900, color: AppColors.text, letterSpacing: 1.2)),
+          Text(title.toUpperCase(), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w900, color: AppColors.text, letterSpacing: 1.2)),
           const SizedBox(width: AppSpacing.s12),
           Expanded(child: Divider(color: AppColors.text.withOpacity(0.05), thickness: 1)),
         ],
@@ -50,12 +51,20 @@ class CheckoutValidationBanner extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Icon(Icons.info_outline, color: AppColors.error, size: 20),
+            Icon(Icons.info_outline, color: AppColors.error, size: 20),
             const SizedBox(width: AppSpacing.s12),
             Expanded(
-              child: Text(
-                message,
-                style: const TextStyle(color: AppColors.text, fontSize: 13, height: 1.4),
+              child: Text.rich(
+                TextSpan(
+                  children: [
+                    TextSpan(
+                      text: '${AppLocalizations.of(context)!.errorPrefix} ',
+                      style: TextStyle(color: AppColors.error, fontWeight: FontWeight.w700),
+                    ),
+                    TextSpan(text: message),
+                  ],
+                ),
+                style: TextStyle(color: AppColors.text, fontSize: 13, height: 1.4),
               ),
             ),
           ],

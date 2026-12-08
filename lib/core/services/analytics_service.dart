@@ -1,3 +1,4 @@
+import 'package:pharos/core/config/platform_features.dart';
 import 'package:pharos/core/utils/app_logger.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 
@@ -11,6 +12,8 @@ class AnalyticsService {
   static const String stepPayment = 'payment';
 
   FirebaseAnalytics? get _analytics {
+    if (!PlatformFeatures.isFirebaseAvailable) return null;
+
     try {
       return FirebaseAnalytics.instance;
     } catch (_) {

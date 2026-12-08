@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:app_links/app_links.dart';
 import 'package:flutter/material.dart';
 import 'package:pharos/main.dart';
+import 'package:pharos/core/config/platform_features.dart';
 import 'package:pharos/data/repositories/product_repository.dart';
 import 'package:pharos/data/models/product_model.dart';
 import 'package:pharos/ui/screens/product_details_screen.dart';
@@ -10,13 +11,15 @@ import 'package:provider/provider.dart';
 
 class DeepLinkService {
   static final DeepLinkService _instance = DeepLinkService._internal();
-  final _appLinks = AppLinks();
+  late final AppLinks _appLinks = AppLinks();
   StreamSubscription<Uri>? _linkSubscription;
 
   factory DeepLinkService() => _instance;
   DeepLinkService._internal();
 
   void initialize(BuildContext context) {
+    if (!PlatformFeatures.isDeepLinkAvailable) return;
+
     _linkSubscription = _appLinks.uriLinkStream.listen((uri) {
       _handleDeepLink(uri, context);
     });

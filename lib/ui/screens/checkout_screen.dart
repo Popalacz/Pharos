@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:pharos/core/api/api_config.dart';
+import 'package:pharos/core/config/google_config.dart';
 import 'package:pharos/core/theme/app_colors.dart';
 import 'package:pharos/core/theme/app_spacing.dart';
 import 'package:pharos/core/providers/checkout_notifier.dart';
@@ -89,7 +90,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     _checkoutNotifier = CheckoutNotifier(
       checkoutRepository: _checkoutRepository,
     );
-    _placesService = GooglePlacesService(ApiConfig.apiKey);
+    _placesService = GooglePlacesService(GoogleConfig.placesApiKey);
     _refreshCheckoutData();
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -199,7 +200,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           centerTitle: true,
           leading: IconButton(
             tooltip: _l10n.a11yBack,
-            icon: const Icon(Icons.arrow_back_ios_new, size: 20, color: AppColors.text),
+            icon: Icon(Icons.arrow_back_ios_new, size: 20, color: AppColors.text),
             onPressed: _handleBackButton,
           ),
         ),
@@ -238,9 +239,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                     children: [
                       CircularProgressIndicator(color: AppColors.accentText),
                       SizedBox(height: AppSpacing.s24),
-                      Text(_l10n.processingOrder, style: TextStyle(color: AppColors.text, fontWeight: FontWeight.bold, fontSize: 18)),
+                      Text(_l10n.processingOrder, style: TextStyle(color: AppColors.onAccent, fontWeight: FontWeight.bold, fontSize: 18)),
                       SizedBox(height: AppSpacing.s8),
-                      Text(_l10n.doNotCloseApp, style: TextStyle(color: AppColors.textSecondary, fontSize: 14)),
+                      Text(_l10n.doNotCloseApp, style: TextStyle(color: AppColors.onAccent.withOpacity(0.7), fontSize: 14)),
                     ],
                   ),
                 ),
@@ -438,7 +439,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: const Color(0xFF1A1A1A),
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(PharosLayout.radiusLg),
         border: Border.all(color: AppColors.accent.withOpacity(0.25)),
       ),
@@ -452,7 +453,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           const SizedBox(height: 6),
           Text(
             _l10n.loginForSavedAddresses,
-            style: TextStyle(color: AppColors.text.withOpacity(0.55), fontSize: 13, height: 1.4),
+            style: TextStyle(color: AppColors.textSecondary, fontSize: 13, height: 1.4),
           ),
           const SizedBox(height: AppSpacing.s16),
           OutlinedButton.icon(
@@ -475,7 +476,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 child: Text(
                   _l10n.orContinueAsGuest,
                   style: TextStyle(
-                    color: AppColors.text.withOpacity(0.35),
+                    color: AppColors.textMuted,
                     fontSize: 12,
                     fontWeight: FontWeight.bold,
                     letterSpacing: 1,
@@ -544,10 +545,10 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       child: Container(
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
-          color: const Color(0xFF1A1A1A),
+          color: AppColors.surface,
           borderRadius: BorderRadius.circular(PharosLayout.radiusLg),
           border: Border.all(color: _selectedAddress == null ? AppColors.error.withOpacity(0.5) : AppColors.text.withOpacity(0.05)),
-          boxShadow: [BoxShadow(color: AppColors.black.withOpacity(0.2), blurRadius: 10, offset: const Offset(0, 4))],
+          boxShadow: [BoxShadow(color: AppColors.shadow.withOpacity(AppColors.shadowOpacity), blurRadius: 10, offset: const Offset(0, 4))],
         ),
         child: Row(
           children: [
@@ -556,14 +557,14 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                   ? Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('${_selectedAddress!.firstname} ${_selectedAddress!.lastname}', style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.text, fontSize: 16)),
+                        Text('${_selectedAddress!.firstname} ${_selectedAddress!.lastname}', style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.text, fontSize: 16)),
                         const SizedBox(height: 6),
-                        Text(_selectedAddress!.address1, style: TextStyle(color: AppColors.text.withOpacity(0.6))),
-                        Text('${_selectedAddress!.postcode} ${_selectedAddress!.city}', style: TextStyle(color: AppColors.text.withOpacity(0.6))),
+                        Text(_selectedAddress!.address1, style: TextStyle(color: AppColors.textSecondary)),
+                        Text('${_selectedAddress!.postcode} ${_selectedAddress!.city}', style: TextStyle(color: AppColors.textSecondary)),
                         if (_selectedAddress!.phone != null && _selectedAddress!.phone!.isNotEmpty)
                           Padding(
                             padding: const EdgeInsets.only(top: 4),
-                            child: Text(_selectedAddress!.phone!, style: const TextStyle(color: AppColors.accentText, fontSize: 13, fontWeight: FontWeight.w700)),
+                            child: Text(_selectedAddress!.phone!, style: TextStyle(color: AppColors.accentText, fontSize: 13, fontWeight: FontWeight.w700)),
                           ),
                       ],
                     )
@@ -572,11 +573,11 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                       children: [
                         Text(_l10n.whereToShip, style: TextStyle(color: AppColors.text, fontWeight: FontWeight.bold, fontSize: 16)),
                         const SizedBox(height: AppSpacing.s4),
-                        Text(hasAddresses ? _l10n.tapToChooseAddress : _l10n.tapToAddShippingData, style: TextStyle(color: AppColors.text.withOpacity(0.4), fontSize: 13)),
+                        Text(hasAddresses ? _l10n.tapToChooseAddress : _l10n.tapToAddShippingData, style: TextStyle(color: AppColors.textMuted, fontSize: 13)),
                       ],
                     ),
             ),
-            const Icon(Icons.arrow_forward_ios_rounded, size: 16, color: AppColors.accentText),
+            Icon(Icons.arrow_forward_ios_rounded, size: 16, color: AppColors.accentText),
           ],
         ),
       ),
@@ -603,12 +604,12 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       setState(() => _isApplyingVoucher = false);
       if (error != null) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(error), backgroundColor: AppColors.error, behavior: SnackBarBehavior.floating),
+          SnackBar(content: Text(error), backgroundColor: AppColors.errorFill, behavior: SnackBarBehavior.floating),
         );
       } else {
         _voucherController.clear();
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(_l10n.voucherAppliedSuccess), backgroundColor: AppColors.success, behavior: SnackBarBehavior.floating),
+          SnackBar(content: Text(_l10n.voucherAppliedSuccess), backgroundColor: AppColors.successFill, behavior: SnackBarBehavior.floating),
         );
       }
     }
@@ -633,14 +634,14 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     return Container(
       margin: const EdgeInsets.only(top: 4),
       decoration: BoxDecoration(
-        color: const Color(0xFF222222),
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: AppColors.text.withOpacity(0.05)),
       ),
       child: Column(
         children: _addressSuggestions.map((s) => ListTile(
           dense: true,
-          title: Text(s['description'] ?? '', style: const TextStyle(color: AppColors.textSecondary, fontSize: 13)),
+          title: Text(s['description'] ?? '', style: TextStyle(color: AppColors.textSecondary, fontSize: 13)),
           onTap: () => _selectAddressSuggestion(s),
         )).toList(),
       ),
@@ -696,7 +697,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       decoration: BoxDecoration(
         color: AppColors.background,
         border: Border(top: BorderSide(color: AppColors.text.withOpacity(0.05))),
-        boxShadow: [BoxShadow(color: AppColors.black.withOpacity(0.5), blurRadius: 20, offset: const Offset(0, -8))],
+        boxShadow: [BoxShadow(color: AppColors.shadow.withOpacity(AppColors.shadowOpacity), blurRadius: 20, offset: const Offset(0, -8))],
       ),
       child: SafeArea(
         child: Column(
@@ -706,6 +707,10 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
             if (isFinalAction) ...[
               const CheckoutLegalNotice(),
               const SizedBox(height: AppSpacing.s8),
+            ],
+            if (isFinalAction) ...[
+              _buildAmountDue(formattedTotal),
+              const SizedBox(height: AppSpacing.s12),
             ],
             PharosButton(
               label: buttonText,
@@ -717,6 +722,25 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           ],
         ),
       ),
+    );
+  }
+
+  /// Total to pay (VAT and delivery included), shown right above the final button.
+  Widget _buildAmountDue(String formattedTotal) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(_l10n.amountDueLabel, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.text)),
+              Text(_l10n.amountDueHint, style: TextStyle(fontSize: 12, color: AppColors.textSecondary)),
+            ],
+          ),
+        ),
+        Text(formattedTotal, style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: AppColors.text)),
+      ],
     );
   }
 
@@ -735,7 +759,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     if (isGuest && _collectCheckoutMissingLabels(isGuest: isGuest, cart: cart).isNotEmpty) return _l10n.completeDetailsCta;
     if (_hasCarrierOptions && _selectedCarrier == null) return _l10n.chooseDeliveryCta;
     if (_hasPaymentOptions && _selectedPayment == null) return _l10n.choosePaymentCta;
-    return _l10n.payAmount(formattedTotal);
+    return _l10n.placeOrderWithObligation;
   }
 
   List<String> _collectCheckoutMissingLabels({required bool isGuest, required CartProvider cart}) {

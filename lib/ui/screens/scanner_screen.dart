@@ -14,7 +14,7 @@ class ScannerScreen extends StatelessWidget {
         title: Text(AppLocalizations.of(context)!.scanProduct, style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 2)),
         backgroundColor: Colors.transparent,
         elevation: 0,
-        foregroundColor: AppColors.text,
+        foregroundColor: AppColors.onAccent,
       ),
       extendBodyBehindAppBar: true,
       body: Stack(
@@ -64,8 +64,8 @@ class _ScannerOverlayShape extends ShapeBorder {
   final double borderLength;
   final double cutOutSize;
 
-  const _ScannerOverlayShape({
-    this.borderColor = AppColors.text,
+  _ScannerOverlayShape({
+    this.borderColor = AppColors.onAccent,
     this.borderWidth = 3,
     this.borderRadius = 0,
     this.borderLength = 40,

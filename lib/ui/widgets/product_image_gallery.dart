@@ -63,7 +63,7 @@ class _ProductImageGalleryState extends State<ProductImageGallery> {
         child: Icon(
           Icons.image_not_supported,
           size: 100,
-          color: AppColors.text.withValues(alpha: 0.35),
+          color: AppColors.textMuted,
         ),
       );
     }
@@ -151,7 +151,7 @@ class _ProductImageGalleryState extends State<ProductImageGallery> {
                                 border: Border.all(
                                   color: isSelected
                                       ? AppColors.accent
-                                      : AppColors.text.withValues(alpha: 0.35),
+                                      : AppColors.textMuted,
                                   width: isSelected ? 2 : 1,
                                 ),
                               ),

@@ -78,8 +78,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -87,9 +86,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -245,7 +242,7 @@ abstract class AppLocalizations {
   /// No description provided for @checkAgain.
   ///
   /// In en, this message translates to:
-  /// **'CHECK AGAIN'**
+  /// **'Check again'**
   String get checkAgain;
 
   /// No description provided for @updateRequiredTitle.
@@ -263,7 +260,7 @@ abstract class AppLocalizations {
   /// No description provided for @downloadUpdate.
   ///
   /// In en, this message translates to:
-  /// **'DOWNLOAD UPDATE'**
+  /// **'Download update'**
   String get downloadUpdate;
 
   /// No description provided for @myProfile.
@@ -395,7 +392,7 @@ abstract class AppLocalizations {
   /// No description provided for @tryAgain.
   ///
   /// In en, this message translates to:
-  /// **'TRY AGAIN'**
+  /// **'Try again'**
   String get tryAgain;
 
   /// No description provided for @cartEmptyMessage.
@@ -407,7 +404,7 @@ abstract class AppLocalizations {
   /// No description provided for @startShopping.
   ///
   /// In en, this message translates to:
-  /// **'START SHOPPING'**
+  /// **'Start shopping'**
   String get startShopping;
 
   /// No description provided for @freeShippingUnlocked.
@@ -437,7 +434,7 @@ abstract class AppLocalizations {
   /// No description provided for @checkoutButton.
   ///
   /// In en, this message translates to:
-  /// **'PROCEED TO CHECKOUT'**
+  /// **'Proceed to checkout'**
   String get checkoutButton;
 
   /// No description provided for @voucherLabel.
@@ -491,7 +488,7 @@ abstract class AppLocalizations {
   /// No description provided for @saveAddressButton.
   ///
   /// In en, this message translates to:
-  /// **'SAVE ADDRESS'**
+  /// **'Save address'**
   String get saveAddressButton;
 
   /// No description provided for @chooseAddress.
@@ -503,7 +500,7 @@ abstract class AppLocalizations {
   /// No description provided for @addNewAddressButton.
   ///
   /// In en, this message translates to:
-  /// **'ADD NEW ADDRESS'**
+  /// **'Add new address'**
   String get addNewAddressButton;
 
   /// No description provided for @editProfileTitle.
@@ -527,7 +524,7 @@ abstract class AppLocalizations {
   /// No description provided for @saveChangesButton.
   ///
   /// In en, this message translates to:
-  /// **'SAVE CHANGES'**
+  /// **'Save changes'**
   String get saveChangesButton;
 
   /// No description provided for @profileUpdated.
@@ -557,13 +554,13 @@ abstract class AppLocalizations {
   /// No description provided for @cancelButton.
   ///
   /// In en, this message translates to:
-  /// **'CANCEL'**
+  /// **'Cancel'**
   String get cancelButton;
 
   /// No description provided for @deleteButton.
   ///
   /// In en, this message translates to:
-  /// **'DELETE'**
+  /// **'Delete'**
   String get deleteButton;
 
   /// No description provided for @regionalSettings.
@@ -593,7 +590,7 @@ abstract class AppLocalizations {
   /// No description provided for @startDiscovering.
   ///
   /// In en, this message translates to:
-  /// **'START EXPLORING'**
+  /// **'Start exploring'**
   String get startDiscovering;
 
   /// No description provided for @orderSuccessTitle.
@@ -617,7 +614,7 @@ abstract class AppLocalizations {
   /// No description provided for @continueShopping.
   ///
   /// In en, this message translates to:
-  /// **'CONTINUE SHOPPING'**
+  /// **'Continue shopping'**
   String get continueShopping;
 
   /// No description provided for @warehouseMarker.
@@ -713,7 +710,7 @@ abstract class AppLocalizations {
   /// No description provided for @addReviewButton.
   ///
   /// In en, this message translates to:
-  /// **'ADD REVIEW'**
+  /// **'Add review'**
   String get addReviewButton;
 
   /// No description provided for @technicalHelp.
@@ -725,7 +722,7 @@ abstract class AppLocalizations {
   /// No description provided for @askQuestionButton.
   ///
   /// In en, this message translates to:
-  /// **'ASK A QUESTION'**
+  /// **'Ask a question'**
   String get askQuestionButton;
 
   /// No description provided for @recentSearches.
@@ -755,7 +752,7 @@ abstract class AppLocalizations {
   /// No description provided for @loginOrRegister.
   ///
   /// In en, this message translates to:
-  /// **'LOG IN OR CREATE AN ACCOUNT'**
+  /// **'Log in or create an account'**
   String get loginOrRegister;
 
   /// No description provided for @orderHistory.
@@ -839,7 +836,7 @@ abstract class AppLocalizations {
   /// No description provided for @submitReview.
   ///
   /// In en, this message translates to:
-  /// **'SUBMIT REVIEW'**
+  /// **'Submit review'**
   String get submitReview;
 
   /// No description provided for @reviewThanks.
@@ -857,19 +854,19 @@ abstract class AppLocalizations {
   /// No description provided for @addButton.
   ///
   /// In en, this message translates to:
-  /// **'ADD'**
+  /// **'Add'**
   String get addButton;
 
   /// No description provided for @buyOnOrder.
   ///
   /// In en, this message translates to:
-  /// **'BUY ON ORDER'**
+  /// **'Buy on order'**
   String get buyOnOrder;
 
   /// No description provided for @addToCartUpper.
   ///
   /// In en, this message translates to:
-  /// **'ADD TO CART'**
+  /// **'Add to cart'**
   String get addToCartUpper;
 
   /// No description provided for @addedOnOrder.
@@ -887,13 +884,13 @@ abstract class AppLocalizations {
   /// No description provided for @cartUpper.
   ///
   /// In en, this message translates to:
-  /// **'CART'**
+  /// **'Cart'**
   String get cartUpper;
 
   /// No description provided for @notifyAvailability.
   ///
   /// In en, this message translates to:
-  /// **'NOTIFY ME WHEN AVAILABLE'**
+  /// **'Notify me when available'**
   String get notifyAvailability;
 
   /// No description provided for @notifySaved.
@@ -905,7 +902,7 @@ abstract class AppLocalizations {
   /// No description provided for @productUnavailable.
   ///
   /// In en, this message translates to:
-  /// **'PRODUCT UNAVAILABLE'**
+  /// **'Product unavailable'**
   String get productUnavailable;
 
   /// No description provided for @loginTitle.
@@ -923,7 +920,7 @@ abstract class AppLocalizations {
   /// No description provided for @loginButton.
   ///
   /// In en, this message translates to:
-  /// **'LOG IN'**
+  /// **'Log in'**
   String get loginButton;
 
   /// No description provided for @orSeparator.
@@ -935,13 +932,13 @@ abstract class AppLocalizations {
   /// No description provided for @registerButton.
   ///
   /// In en, this message translates to:
-  /// **'CREATE ACCOUNT'**
+  /// **'Create account'**
   String get registerButton;
 
   /// No description provided for @continueWithGoogle.
   ///
   /// In en, this message translates to:
-  /// **'CONTINUE WITH GOOGLE'**
+  /// **'Continue with Google'**
   String get continueWithGoogle;
 
   /// No description provided for @chooseLanguage.
@@ -965,13 +962,13 @@ abstract class AppLocalizations {
   /// No description provided for @clearUpper.
   ///
   /// In en, this message translates to:
-  /// **'CLEAR'**
+  /// **'Clear'**
   String get clearUpper;
 
   /// No description provided for @showResults.
   ///
   /// In en, this message translates to:
-  /// **'SHOW RESULTS'**
+  /// **'Show results'**
   String get showResults;
 
   /// No description provided for @catalogFetchFailed.
@@ -1271,7 +1268,7 @@ abstract class AppLocalizations {
   /// No description provided for @orContinueAsGuest.
   ///
   /// In en, this message translates to:
-  /// **'OR CONTINUE AS A GUEST'**
+  /// **'Or continue as a guest'**
   String get orContinueAsGuest;
 
   /// No description provided for @whereToShip.
@@ -1313,37 +1310,37 @@ abstract class AppLocalizations {
   /// No description provided for @nextDelivery.
   ///
   /// In en, this message translates to:
-  /// **'NEXT: DELIVERY'**
+  /// **'Next: delivery'**
   String get nextDelivery;
 
   /// No description provided for @nextPayment.
   ///
   /// In en, this message translates to:
-  /// **'NEXT: PAYMENT'**
+  /// **'Next: payment'**
   String get nextPayment;
 
   /// No description provided for @chooseAddressCta.
   ///
   /// In en, this message translates to:
-  /// **'CHOOSE ADDRESS'**
+  /// **'Choose address'**
   String get chooseAddressCta;
 
   /// No description provided for @completeDetailsCta.
   ///
   /// In en, this message translates to:
-  /// **'COMPLETE YOUR DETAILS'**
+  /// **'Complete your details'**
   String get completeDetailsCta;
 
   /// No description provided for @chooseDeliveryCta.
   ///
   /// In en, this message translates to:
-  /// **'CHOOSE DELIVERY'**
+  /// **'Choose delivery'**
   String get chooseDeliveryCta;
 
   /// No description provided for @choosePaymentCta.
   ///
   /// In en, this message translates to:
-  /// **'CHOOSE PAYMENT'**
+  /// **'Choose payment'**
   String get choosePaymentCta;
 
   /// No description provided for @missingCartItems.
@@ -1487,7 +1484,7 @@ abstract class AppLocalizations {
   /// No description provided for @voucherUseButton.
   ///
   /// In en, this message translates to:
-  /// **'APPLY'**
+  /// **'Apply'**
   String get voucherUseButton;
 
   /// No description provided for @payAmount.
@@ -1657,6 +1654,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Log in to track orders and use the full app.'**
   String get profileGuestPrompt;
+
+  /// No description provided for @appearanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get appearanceTitle;
+
+  /// No description provided for @appearanceSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get appearanceSystem;
+
+  /// No description provided for @appearanceLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get appearanceLight;
+
+  /// No description provided for @appearanceDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get appearanceDark;
+
+  /// No description provided for @homeGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi, {name}'**
+  String homeGreeting(String name);
+
+  /// No description provided for @homeGreetingGuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi'**
+  String get homeGreetingGuest;
+
+  /// No description provided for @homeSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What are you looking for?'**
+  String get homeSearchHint;
+
+  /// No description provided for @placeOrderWithObligation.
+  ///
+  /// In en, this message translates to:
+  /// **'Place order with obligation to pay'**
+  String get placeOrderWithObligation;
+
+  /// No description provided for @amountDueLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount due'**
+  String get amountDueLabel;
+
+  /// No description provided for @amountDueHint.
+  ///
+  /// In en, this message translates to:
+  /// **'incl. VAT and delivery'**
+  String get amountDueHint;
+
+  /// No description provided for @errorPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Error:'**
+  String get errorPrefix;
 }
 
 class _AppLocalizationsDelegate

@@ -1,3 +1,4 @@
+import 'package:pharos/core/constants/pharos_layout.dart';
 import 'package:pharos/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:pharos/core/theme/app_spacing.dart';
@@ -29,12 +30,24 @@ class PharosProductCard extends StatefulWidget {
 }
 
 class _PharosProductCardState extends State<PharosProductCard> {
+  bool _isPressed = false;
   final GlobalKey _imageKey = GlobalKey();
 
   @override
   Widget build(BuildContext context) {
-    return RepaintBoundary(
+    // Entrance: the card fades in while sliding up a few pixels (plays once when the card is first built).
+    return TweenAnimationBuilder<double>(
+      tween: Tween<double>(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 380),
+      curve: Curves.easeOutCubic,
+      builder: (context, progress, child) => Opacity(
+        opacity: progress,
+        child: Transform.translate(offset: Offset(0, (1 - progress) * 18), child: child),
+      ),
+      child: RepaintBoundary(
       child: InkWell(
+        borderRadius: BorderRadius.circular(PharosLayout.radiusLg),
+        onHighlightChanged: (isPressed) => setState(() => _isPressed = isPressed),
         onTap: () {
           HapticFeedback.selectionClick();
           Navigator.push(
@@ -47,21 +60,36 @@ class _PharosProductCardState extends State<PharosProductCard> {
             ),
           );
         },
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(child: _buildImageArea()),
-            const SizedBox(height: AppSpacing.s8),
-            _buildProductInfo(context),
-          ],
+        child: AnimatedScale(
+          scale: _isPressed ? 0.97 : 1,
+          duration: const Duration(milliseconds: 120),
+          curve: Curves.easeOut,
+          child: Container(
+          padding: const EdgeInsets.all(8),
+          decoration: BoxDecoration(
+            color: AppColors.surface,
+            borderRadius: BorderRadius.circular(PharosLayout.radiusLg),
+            border: Border.all(color: AppColors.border),
+            boxShadow: [BoxShadow(color: AppColors.shadow.withOpacity(AppColors.shadowOpacity * 0.6), blurRadius: 14, offset: const Offset(0, 4))],
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(child: _buildImageArea()),
+              const SizedBox(height: AppSpacing.s8),
+              _buildProductInfo(context),
+            ],
+          ),
         ),
+        ),
+      ),
       ),
     );
   }
 
   Widget _buildImageArea() {
     return ClipRRect(
-      borderRadius: BorderRadius.circular(20),
+      borderRadius: BorderRadius.circular(PharosLayout.radiusMd),
       child: Stack(
         fit: StackFit.expand,
         children: [
@@ -72,7 +100,7 @@ class _PharosProductCardState extends State<PharosProductCard> {
               child: widget.product.imageUrl.isEmpty
                   ? ColoredBox(
                       color: AppColors.text.withOpacity(0.05),
-                      child: const Icon(Icons.image_not_supported_outlined, color: AppColors.border),
+                      child: Icon(Icons.image_not_supported_outlined, color: AppColors.border),
                     )
                   : CachedNetworkImage(
                       imageUrl: widget.product.getSizedImageUrl('home_default'),
@@ -88,14 +116,14 @@ class _PharosProductCardState extends State<PharosProductCard> {
                           child: Container(color: AppColors.text),
                         ),
                       ),
-                      errorWidget: (context, url, error) => const Icon(Icons.broken_image, color: AppColors.divider),
+                      errorWidget: (context, url, error) => Icon(Icons.broken_image, color: AppColors.divider),
                     ),
             ),
           ),
           _buildWishlistButton(),
-          if (!widget.product.isAvailable) _buildStatusBadge('BRAK', AppColors.error)
-          else if (widget.product.isOnOrder) _buildStatusBadge('NA ZAMÓWIENIE', AppColors.info)
-          else if (widget.product.isLowStock) _buildStatusBadge('OSTATNIE', AppColors.accentText),
+          if (!widget.product.isAvailable) _buildStatusBadge('BRAK', AppColors.errorFill)
+          else if (widget.product.isOnOrder) _buildStatusBadge('NA ZAMÓWIENIE', AppColors.infoFill)
+          else if (widget.product.isLowStock) _buildStatusBadge('OSTATNIE', AppColors.inProgressFill),
           _buildQuickAddButton(context),
         ],
       ),
@@ -121,12 +149,13 @@ class _PharosProductCardState extends State<PharosProductCard> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(AppLocalizations.of(context)!.addedProduct(widget.product.name)),
-              duration: const Duration(seconds: 2),
+              duration: const Duration(seconds: 3),
+              persist: false,
               behavior: SnackBarBehavior.floating,
               backgroundColor: AppColors.accent,
               action: SnackBarAction(
                 label: AppLocalizations.of(context)!.cartUpper,
-                textColor: AppColors.text,
+                textColor: AppColors.onAccent,
                 onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CartScreen())),
               ),
             ),
@@ -137,11 +166,11 @@ class _PharosProductCardState extends State<PharosProductCard> {
           child: Container(
           padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
-            color: AppColors.accentText,
+            color: AppColors.accent,
             borderRadius: BorderRadius.circular(12),
-            boxShadow: [BoxShadow(color: AppColors.black.withOpacity(0.3), blurRadius: 8)],
+            boxShadow: [BoxShadow(color: AppColors.shadow.withOpacity(AppColors.shadowOpacity), blurRadius: 8)],
           ),
-          child: const Icon(Icons.add_shopping_cart, size: 20, color: AppColors.text),
+          child: Icon(Icons.add_shopping_cart, size: 20, color: AppColors.onAccent),
         ),
         ),
         ),
@@ -184,7 +213,7 @@ class _PharosProductCardState extends State<PharosProductCard> {
                 child: Icon(
                   isFav ? Icons.favorite : Icons.favorite_border,
                   size: 18,
-                  color: isFav ? AppColors.error : AppColors.text,
+                  color: isFav ? AppColors.error : AppColors.onAccent,
                 ),
               ),
             ),
@@ -201,19 +230,19 @@ class _PharosProductCardState extends State<PharosProductCard> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
         decoration: BoxDecoration(
-          color: color.withOpacity(0.9),
+          color: color,
           borderRadius: BorderRadius.circular(8),
         ),
         child: Text(
           text,
-          style: const TextStyle(color: AppColors.text, fontSize: 12, fontWeight: FontWeight.bold),
+          style: TextStyle(color: AppColors.onAccent, fontSize: 12, fontWeight: FontWeight.bold),
         ),
       ),
     );
   }
 
   Widget _buildProductInfo(BuildContext context) {
-    final loc = context.read<LocalizationProvider>();
+    final loc = context.watch<LocalizationProvider>();
     
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 4),
@@ -224,7 +253,7 @@ class _PharosProductCardState extends State<PharosProductCard> {
             widget.product.name,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14, color: AppColors.text),
+            style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14, color: AppColors.text),
           ),
           const SizedBox(height: AppSpacing.s4),
           Wrap(
@@ -233,7 +262,7 @@ class _PharosProductCardState extends State<PharosProductCard> {
             children: [
               Text(
                 loc.formatPrice(widget.product.price),
-                style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 16, color: AppColors.accentText),
+                style: TextStyle(fontWeight: FontWeight.w900, fontSize: 16, color: AppColors.accentText),
               ),
               if (widget.product.hasDiscount && widget.product.priceOld != null)
                 Text(
@@ -241,7 +270,7 @@ class _PharosProductCardState extends State<PharosProductCard> {
                   style: TextStyle(
                     fontWeight: FontWeight.w500, 
                     fontSize: 12, 
-                    color: AppColors.text.withOpacity(0.3),
+                    color: AppColors.textMuted,
                     decoration: TextDecoration.lineThrough,
                   ),
                 ),

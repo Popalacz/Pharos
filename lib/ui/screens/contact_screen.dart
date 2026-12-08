@@ -1,3 +1,6 @@
+import 'dart:math' as math;
+
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:pharos/core/theme/app_spacing.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -77,8 +80,8 @@ class ContactScreen extends StatelessWidget {
             if (openingHours.isNotEmpty) ...[
               Text(
                 l10n.openingHours,
-                style: const TextStyle(
-                  color: AppColors.border,
+                style: TextStyle(
+                  color: AppColors.textSecondary,
                   fontWeight: FontWeight.bold,
                   fontSize: 12,
                   letterSpacing: 1.5,
@@ -97,7 +100,7 @@ class ContactScreen extends StatelessWidget {
                 padding: const EdgeInsets.only(top: 24),
                 child: Text(
                   l10n.contactUnavailable,
-                  style: TextStyle(color: AppColors.text.withOpacity(0.5)),
+                  style: TextStyle(color: AppColors.textSecondary),
                 ),
               ),
           ],
@@ -127,12 +130,12 @@ class ContactScreen extends StatelessWidget {
           const SizedBox(height: AppSpacing.s16),
           Text(
             settings.storeName,
-            style: const TextStyle(color: AppColors.text, fontSize: 24, fontWeight: FontWeight.w900),
+            style: TextStyle(color: AppColors.text, fontSize: 24, fontWeight: FontWeight.w900),
           ),
           const SizedBox(height: AppSpacing.s4),
           Text(
             l10n.officialMobileApp,
-            style: TextStyle(color: AppColors.text.withOpacity(0.3), fontSize: 14),
+            style: TextStyle(color: AppColors.textMuted, fontSize: 14),
           ),
         ],
       ),
@@ -149,7 +152,7 @@ class ContactScreen extends StatelessWidget {
         shape: BoxShape.circle,
         border: Border.all(color: AppColors.accent.withOpacity(0.2)),
       ),
-      child: const Icon(Icons.storefront_rounded, size: 40, color: AppColors.accentText),
+      child: Icon(Icons.storefront_rounded, size: 40, color: AppColors.accentText),
     );
   }
 
@@ -165,7 +168,7 @@ class ContactScreen extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
-          color: const Color(0xFF1A1A1A),
+          color: AppColors.surface,
           borderRadius: BorderRadius.circular(20),
           border: Border.all(color: AppColors.text.withOpacity(0.05)),
         ),
@@ -187,7 +190,7 @@ class ContactScreen extends StatelessWidget {
                   Text(
                     title,
                     style: TextStyle(
-                      color: AppColors.text.withOpacity(0.3),
+                      color: AppColors.textMuted,
                       fontSize: 12,
                       fontWeight: FontWeight.bold,
                       letterSpacing: 1,
@@ -196,13 +199,13 @@ class ContactScreen extends StatelessWidget {
                   const SizedBox(height: AppSpacing.s4),
                   Text(
                     value,
-                    style: const TextStyle(color: AppColors.text, fontSize: 15, fontWeight: FontWeight.w600),
+                    style: TextStyle(color: AppColors.text, fontSize: 15, fontWeight: FontWeight.w600),
                   ),
                 ],
               ),
             ),
             if (onTap != null)
-              const Icon(Icons.arrow_forward_ios_rounded, size: 14, color: AppColors.divider),
+              Icon(Icons.arrow_forward_ios_rounded, size: 14, color: AppColors.divider),
           ],
         ),
       ),
@@ -218,8 +221,8 @@ class ContactScreen extends StatelessWidget {
       children: [
         Text(
           l10n.followUs,
-          style: const TextStyle(
-            color: AppColors.border,
+          style: TextStyle(
+            color: AppColors.textSecondary,
             fontWeight: FontWeight.bold,
             fontSize: 12,
             letterSpacing: 1.5,
@@ -262,7 +265,7 @@ class ContactScreen extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: const Color(0xFF151515),
+        color: AppColors.fill,
         borderRadius: BorderRadius.circular(20),
       ),
       child: Column(
@@ -274,11 +277,11 @@ class ContactScreen extends StatelessWidget {
               children: [
                 Text(
                   entry.day,
-                  style: TextStyle(color: AppColors.text.withOpacity(0.6), fontSize: 13),
+                  style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
                 ),
                 Text(
                   entry.time,
-                  style: const TextStyle(color: AppColors.text, fontWeight: FontWeight.bold, fontSize: 13),
+                  style: TextStyle(color: AppColors.text, fontWeight: FontWeight.bold, fontSize: 13),
                 ),
               ],
             ),
@@ -322,18 +325,21 @@ class _ContactMapSection extends StatelessWidget {
           borderRadius: BorderRadius.circular(20),
           child: SizedBox(
             height: 220,
-            child: GoogleMap(
-              initialCameraPosition: CameraPosition(target: storeLocation, zoom: 15),
-              markers: {
-                Marker(
-                  markerId: const MarkerId('store'),
-                  position: storeLocation,
-                  infoWindow: InfoWindow(title: storeName),
-                ),
-              },
-              zoomControlsEnabled: false,
-              myLocationButtonEnabled: false,
-            ),
+            // The Google Maps web SDK needs an API key script; without it the map crashes the screen.
+            child: kIsWeb
+                ? _OsmTileMap(latitude: latitude, longitude: longitude, storeName: storeName)
+                : GoogleMap(
+                    initialCameraPosition: CameraPosition(target: storeLocation, zoom: 15),
+                    markers: {
+                      Marker(
+                        markerId: const MarkerId('store'),
+                        position: storeLocation,
+                        infoWindow: InfoWindow(title: storeName),
+                      ),
+                    },
+                    zoomControlsEnabled: false,
+                    myLocationButtonEnabled: false,
+                  ),
           ),
         ),
         const SizedBox(height: AppSpacing.s12),
@@ -346,10 +352,82 @@ class _ContactMapSection extends StatelessWidget {
               await launchUrl(uri, mode: LaunchMode.externalApplication);
             }
           },
-          icon: const Icon(Icons.map_outlined, color: AppColors.accentText),
+          icon: Icon(Icons.map_outlined, color: AppColors.accentText),
           label: Text(l10n.openInMaps),
         ),
       ],
+    );
+  }
+}
+
+/// Web fallback for the Google map: a static grid of OpenStreetMap tiles (no API key, no extra package).
+class _OsmTileMap extends StatelessWidget {
+  const _OsmTileMap({required this.latitude, required this.longitude, required this.storeName});
+
+  final double latitude;
+  final double longitude;
+  final String storeName;
+
+  static const int _zoom = 15;
+  static const double _tileSize = 256;
+
+  @override
+  Widget build(BuildContext context) {
+    final double tileCount = math.pow(2, _zoom).toDouble();
+    final double latitudeRadians = latitude * math.pi / 180;
+    final double tileX = (longitude + 180) / 360 * tileCount;
+    final double tileY =
+        (1 - math.log(math.tan(latitudeRadians) + 1 / math.cos(latitudeRadians)) / math.pi) / 2 * tileCount;
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final double centerX = constraints.maxWidth / 2;
+        final double centerY = constraints.maxHeight / 2;
+        final int columnsEachSide = (centerX / _tileSize).ceil() + 1;
+        final int rowsEachSide = (centerY / _tileSize).ceil() + 1;
+        final List<Widget> tiles = [];
+
+        for (int rowOffset = -rowsEachSide; rowOffset <= rowsEachSide; rowOffset++) {
+          for (int columnOffset = -columnsEachSide; columnOffset <= columnsEachSide; columnOffset++) {
+            final int column = tileX.floor() + columnOffset;
+            final int row = tileY.floor() + rowOffset;
+            tiles.add(
+              Positioned(
+                left: centerX + (column - tileX) * _tileSize,
+                top: centerY + (row - tileY) * _tileSize,
+                width: _tileSize,
+                height: _tileSize,
+                child: Image.network(
+                  'https://tile.openstreetmap.org/$_zoom/$column/$row.png',
+                  fit: BoxFit.cover,
+                  errorBuilder: (context, error, stackTrace) => ColoredBox(color: AppColors.fill),
+                ),
+              ),
+            );
+          }
+        }
+
+        return Stack(
+          clipBehavior: Clip.hardEdge,
+          children: [
+            ...tiles,
+            Positioned(
+              left: centerX - 20,
+              top: centerY - 40,
+              child: Icon(Icons.location_on, size: 40, color: AppColors.error),
+            ),
+            Positioned(
+              right: 6,
+              bottom: 4,
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                color: Colors.white70,
+                child: const Text('© OpenStreetMap', style: TextStyle(fontSize: 10, color: Colors.black87)),
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 }

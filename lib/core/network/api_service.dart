@@ -7,6 +7,7 @@ import 'package:fpdart/fpdart.dart';
 import '../api/api_config.dart';
 import '../error/failures.dart';
 import 'pharos_api_interceptor.dart';
+import '../demo/demo_api_interceptor.dart';
 
 class ApiService {
   late final Dio dio;
@@ -24,6 +25,14 @@ class ApiService {
 
   static void setAuthToken(String? token) {
     _authToken = (token == null || token.isEmpty) ? null : token;
+  }
+
+  /// Secret that proves ownership of a guest cart (issued by the shop together with the cart id).
+  static String? _cartKey;
+  static String? get cartKey => _cartKey;
+
+  static void setCartKey(String? key) {
+    _cartKey = (key == null || key.isEmpty) ? null : key;
   }
 
   static void clearSession() {
@@ -51,6 +60,10 @@ class ApiService {
 
     _apiInterceptor = PharosApiInterceptor();
     dio.interceptors.add(_apiInterceptor!);
+
+    if (ApiConfig.isDemoMode) {
+      dio.interceptors.add(DemoApiInterceptor());
+    }
   }
 
   void updateCartId(int? cartId) {

@@ -104,6 +104,7 @@ class CartProvider extends ChangeNotifier {
     _serverProductsTotal = 0.0;
     _serverShippingTotal = 0.0;
     _apiService?.updateCartId(null);
+    ApiService.setCartKey(null);
     notifyListeners();
   }
 
@@ -154,7 +155,7 @@ class CartProvider extends ChangeNotifier {
         .toList();
   }
 
-  Future<bool> syncCartImmediately({int? customerId}) async {
+  Future<bool> syncCartImmediately({int? customerId, bool isRetry = false}) async {
     if (_syncDebounce?.isActive ?? false) {
       _syncDebounce!.cancel();
     }
@@ -181,12 +182,26 @@ class CartProvider extends ChangeNotifier {
             _idCart = int.tryParse(data['id_cart'].toString());
             _apiService?.updateCartId(_idCart);
           }
+          final String? cartKey = data['cart_key']?.toString();
+          if (cartKey != null && cartKey.isNotEmpty) {
+            ApiService.setCartKey(cartKey);
+          }
           _updateTotalsFromResponse(data);
           return true;
         }
         return false;
       },
     );
+
+    final bool wasRejected = result.fold((failure) => failure.code == 403, (_) => false);
+    if (!isSuccessful && wasRejected && !isRetry) {
+      // The shop no longer accepts this cart id or key (for example an old guest cart): start a fresh cart once.
+      _idCart = null;
+      _apiService?.updateCartId(null);
+      ApiService.setCartKey(null);
+
+      return syncCartImmediately(customerId: customerId, isRetry: true);
+    }
 
     notifyListeners();
     return isSuccessful;

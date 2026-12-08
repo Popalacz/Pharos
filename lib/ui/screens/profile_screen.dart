@@ -1,5 +1,6 @@
 import 'package:pharos/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
+import 'package:pharos/core/theme/order_status_color.dart';
 import 'package:pharos/core/theme/app_spacing.dart';
 import 'package:provider/provider.dart';
 import 'package:pharos/core/providers/user_provider.dart';
@@ -15,6 +16,7 @@ import 'package:pharos/ui/widgets/list_shimmer.dart';
 import 'package:pharos/l10n/app_localizations.dart';
 import 'package:pharos/ui/widgets/pharos_button.dart';
 import 'package:pharos/ui/widgets/consent_dialog.dart';
+import 'package:pharos/ui/widgets/theme_mode_selector.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -26,16 +28,16 @@ class ProfileScreen extends StatelessWidget {
     final user = userProvider.user;
 
     return Scaffold(
-      backgroundColor: const Color(0xFF0F0F0F),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        title: Text(l10n.myProfile, style: const TextStyle(fontWeight: FontWeight.w900, letterSpacing: 2, color: AppColors.text)),
+        title: Text(l10n.myProfile, style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 2, color: AppColors.text)),
         actions: [
           if (userProvider.isLoggedIn)
             IconButton(
               tooltip: AppLocalizations.of(context)!.a11yLogout,
-              icon: const Icon(Icons.logout, color: AppColors.textSecondary),
+              icon: Icon(Icons.logout, color: AppColors.textSecondary),
               onPressed: () => userProvider.signOut(),
             )
         ],
@@ -44,7 +46,7 @@ class ProfileScreen extends StatelessWidget {
           ? RefreshIndicator(
               onRefresh: () => context.read<OrdersProvider>().fetchOrders(),
               color: AppColors.accentText,
-              backgroundColor: const Color(0xFF1A1A1A),
+              backgroundColor: AppColors.surface,
               child: SingleChildScrollView(
                 physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
                 padding: const EdgeInsets.all(20),
@@ -72,7 +74,7 @@ class ProfileScreen extends StatelessWidget {
             Text(
               AppLocalizations.of(context)!.profileGuestPrompt,
               textAlign: TextAlign.center,
-              style: TextStyle(color: AppColors.text.withOpacity(0.4), fontSize: 15, height: 1.5),
+              style: TextStyle(color: AppColors.textMuted, fontSize: 15, height: 1.5),
             ),
             const SizedBox(height: AppSpacing.s40),
             PharosButton(
@@ -80,6 +82,7 @@ class ProfileScreen extends StatelessWidget {
               onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const LoginScreen())),
             ),
             const SizedBox(height: AppSpacing.s24),
+            const ThemeModeSelector(),
             _ProfileMenuTile(
               icon: Icons.privacy_tip_outlined,
               title: AppLocalizations.of(context)!.consentSettingTitle,
@@ -106,7 +109,7 @@ class _LoggedInProfileContent extends StatelessWidget {
         Container(
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
-            color: const Color(0xFF1A1A1A),
+            color: AppColors.surface,
             borderRadius: BorderRadius.circular(24),
             border: Border.all(color: AppColors.text.withOpacity(0.05)),
           ),
@@ -116,16 +119,16 @@ class _LoggedInProfileContent extends StatelessWidget {
                 radius: 35,
                 backgroundColor: AppColors.accentText.withOpacity(0.1),
                 backgroundImage: user.photoUrl != null ? NetworkImage(user.photoUrl!) : null,
-                child: user.photoUrl == null ? const Icon(Icons.person, color: AppColors.accentText, size: 35) : null,
+                child: user.photoUrl == null ? Icon(Icons.person, color: AppColors.accentText, size: 35) : null,
               ),
               const SizedBox(width: 20),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(user.displayName, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: AppColors.text)),
+                    Text(user.displayName, style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: AppColors.text)),
                     const SizedBox(height: 2),
-                    Text(user.email, style: TextStyle(color: AppColors.text.withOpacity(0.4), fontSize: 14)),
+                    Text(user.email, style: TextStyle(color: AppColors.textMuted, fontSize: 14)),
                   ],
                 ),
               )
@@ -139,6 +142,7 @@ class _LoggedInProfileContent extends StatelessWidget {
         const SizedBox(height: AppSpacing.s40),
         Text(AppLocalizations.of(context)!.accountSettings, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w900, color: AppColors.accentText, letterSpacing: 1.5)),
         const SizedBox(height: AppSpacing.s16),
+        const ThemeModeSelector(),
         _ProfileMenuTile(
           icon: Icons.language_outlined,
           title: AppLocalizations.of(context)!.languageCurrency,
@@ -207,7 +211,7 @@ class _OrderTile extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       child: Material(
-        color: const Color(0xFF1A1A1A),
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(16),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
@@ -222,23 +226,23 @@ class _OrderTile extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(color: AppColors.accentText.withOpacity(0.1), borderRadius: BorderRadius.circular(12)),
-                  child: const Icon(Icons.shopping_bag_outlined, color: AppColors.accentText, size: 20),
+                  child: Icon(Icons.shopping_bag_outlined, color: AppColors.accentText, size: 20),
                 ),
                 const SizedBox(width: AppSpacing.s16),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(AppLocalizations.of(context)!.orderNumber(order.reference), style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.text)),
-                      Text(order.date, style: TextStyle(color: AppColors.text.withOpacity(0.3), fontSize: 12)),
+                      Text(AppLocalizations.of(context)!.orderNumber(order.reference), style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.text)),
+                      Text(order.date, style: TextStyle(color: AppColors.textMuted, fontSize: 12)),
                     ],
                   ),
                 ),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    Text('${order.totalPaid.toStringAsFixed(2)} PLN', style: const TextStyle(fontWeight: FontWeight.w900, color: AppColors.text)),
-                    Text(order.status.toUpperCase(), style: const TextStyle(color: AppColors.success, fontSize: 12, fontWeight: FontWeight.bold)),
+                    Text('${order.totalPaid.toStringAsFixed(2)} PLN', style: TextStyle(fontWeight: FontWeight.w900, color: AppColors.text)),
+                    Text(order.status.toUpperCase(), style: TextStyle(color: OrderStatusColor.of(order.status), fontSize: 12, fontWeight: FontWeight.bold)),
                   ],
                 )
               ],
@@ -267,7 +271,7 @@ class _StatusCard extends StatelessWidget {
       padding: const EdgeInsets.all(24),
       width: double.infinity,
       decoration: BoxDecoration(
-        color: const Color(0xFF1A1A1A),
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: isError ? AppColors.error.withOpacity(0.1) : AppColors.text.withOpacity(0.05)),
       ),
@@ -275,7 +279,7 @@ class _StatusCard extends StatelessWidget {
         children: [
           Icon(icon, color: isError ? AppColors.error : AppColors.border, size: 32),
           const SizedBox(height: AppSpacing.s12),
-          Text(message, style: TextStyle(color: isError ? AppColors.error : AppColors.textDisabled, fontWeight: FontWeight.w500)),
+          Text(message, style: TextStyle(color: isError ? AppColors.error : AppColors.textMuted, fontWeight: FontWeight.w500)),
         ],
       ),
     );
@@ -300,7 +304,7 @@ class _ProfileMenuTile extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       child: Material(
-        color: const Color(0xFF1A1A1A),
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(16),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
@@ -308,9 +312,9 @@ class _ProfileMenuTile extends StatelessWidget {
           child: ListTile(
             contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
             leading: Icon(icon, color: AppColors.accentText, size: 24),
-            title: Text(title, style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.text)),
-            subtitle: Text(subtitle, style: TextStyle(fontSize: 12, color: AppColors.text.withOpacity(0.4))),
-            trailing: const Icon(Icons.chevron_right, size: 20, color: AppColors.border),
+            title: Text(title, style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.text)),
+            subtitle: Text(subtitle, style: TextStyle(fontSize: 12, color: AppColors.textMuted)),
+            trailing: Icon(Icons.chevron_right, size: 20, color: AppColors.border),
           ),
         ),
       ),
