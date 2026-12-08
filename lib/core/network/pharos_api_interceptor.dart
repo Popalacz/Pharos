@@ -3,6 +3,7 @@ import 'package:dio/dio.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart';
 import 'package:pharos/core/api/api_config.dart';
+import 'package:pharos/core/config/platform_features.dart';
 import 'package:pharos/core/network/api_service.dart';
 
 class PharosApiInterceptor extends Interceptor {
@@ -44,6 +45,11 @@ class PharosApiInterceptor extends Interceptor {
 
     if (cartId != null && cartId! > 0) {
       options.headers['X-Pharos-Cart-Id'] = cartId.toString();
+    }
+
+    final cartKey = ApiService.cartKey;
+    if (cartKey != null) {
+      options.headers['X-Pharos-Cart-Key'] = cartKey;
     }
 
     handler.next(options);
@@ -101,7 +107,7 @@ class PharosApiInterceptor extends Interceptor {
       AppLog.d('Data: ${err.response?.data}');
     }
 
-    if (statusCode == 401 || statusCode == 403 || statusCode == 500) {
+    if (PlatformFeatures.isFirebaseAvailable && (statusCode == 401 || statusCode == 403 || statusCode == 500)) {
       FirebaseCrashlytics.instance.recordError(
         err,
         err.stackTrace,

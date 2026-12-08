@@ -23,7 +23,7 @@ class CheckoutVoucherSection extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: const Color(0xFF1A1A1A),
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(PharosLayout.radiusMd),
         border: Border.all(color: AppColors.text.withOpacity(0.05)),
       ),
@@ -41,12 +41,12 @@ class CheckoutVoucherSection extends StatelessWidget {
                   textCapitalization: TextCapitalization.characters,
                   autocorrect: false,
                   onSubmitted: (_) => onApply(),
-                  style: const TextStyle(color: AppColors.text, fontSize: 14),
+                  style: TextStyle(color: AppColors.text, fontSize: 14),
                   decoration: InputDecoration(
                     hintText: l10n.voucherHint,
-                    hintStyle: TextStyle(color: AppColors.text.withOpacity(0.4)),
+                    hintStyle: TextStyle(color: AppColors.textMuted),
                     filled: true,
-                    fillColor: AppColors.black.withOpacity(0.1),
+                    fillColor: AppColors.fill,
                     contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                     border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
                   ),
@@ -54,7 +54,7 @@ class CheckoutVoucherSection extends StatelessWidget {
               ),
               const SizedBox(width: AppSpacing.s12),
               isApplying
-                  ? const SizedBox(width: AppSpacing.s24, height: 24, child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.accentText))
+                  ? SizedBox(width: AppSpacing.s24, height: 24, child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.accentText))
                   : ElevatedButton(
                       onPressed: onApply,
                       style: ElevatedButton.styleFrom(
@@ -96,7 +96,7 @@ class CheckoutOrderSummary extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: const Color(0xFF151515),
+        color: AppColors.fill,
         borderRadius: BorderRadius.circular(PharosLayout.radiusLg),
         border: Border.all(color: AppColors.text.withOpacity(0.03)),
       ),
@@ -109,12 +109,12 @@ class CheckoutOrderSummary extends StatelessWidget {
             const SizedBox(height: AppSpacing.s12),
             _row(l10n.discount, '- ${loc.formatPrice(discount)}', color: AppColors.success),
           ],
-          const Padding(padding: EdgeInsets.symmetric(vertical: 16), child: Divider(color: AppColors.divider)),
+          Padding(padding: EdgeInsets.symmetric(vertical: 16), child: Divider(color: AppColors.divider)),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(l10n.total.toUpperCase(), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: AppColors.text, letterSpacing: 1.5)),
-              Text(loc.formatPrice(total), style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: AppColors.accentText)),
+              Text(l10n.total.toUpperCase(), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: AppColors.text, letterSpacing: 1.5)),
+              Text(loc.formatPrice(total), style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: AppColors.accentText)),
             ],
           ),
         ],
@@ -126,7 +126,7 @@ class CheckoutOrderSummary extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(label, style: TextStyle(fontSize: 14, color: AppColors.text.withOpacity(0.6))),
+        Text(label, style: TextStyle(fontSize: 14, color: AppColors.textSecondary)),
         Text(value, style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: color ?? AppColors.textSecondary)),
       ],
     );

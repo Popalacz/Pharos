@@ -1,5 +1,6 @@
 import 'package:pharos/core/utils/app_logger.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:pharos/data/models/localization_models.dart';
 import '../network/api_service.dart';
 
@@ -66,9 +67,13 @@ class LocalizationProvider extends ChangeNotifier {
               orElse: () => _languages.first,
             );
           } else {
+            // Polish is the app's primary language; the shop default is only a fallback.
             _currentLanguage = _languages.firstWhere(
-              (l) => l.id == serverLangId,
-              orElse: () => _languages.first,
+              (l) => l.languageCode.toLowerCase().startsWith('pl'),
+              orElse: () => _languages.firstWhere(
+                (l) => l.id == serverLangId,
+                orElse: () => _languages.first,
+              ),
             );
           }
 
@@ -107,6 +112,7 @@ class LocalizationProvider extends ChangeNotifier {
   String formatPrice(double price) {
     if (_currentCurrency == null) return price.toStringAsFixed(2);
     final double converted = price * _currentCurrency!.conversionRate;
-    return '${converted.toStringAsFixed(2)} ${_currentCurrency!.symbol}';
+    final String amount = NumberFormat.decimalPatternDigits(locale: locale.languageCode, decimalDigits: 2).format(converted);
+    return '$amount\u00A0${_currentCurrency!.symbol}';
   }
 }

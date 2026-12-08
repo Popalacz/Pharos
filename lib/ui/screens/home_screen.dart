@@ -1,6 +1,7 @@
 import 'package:pharos/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:pharos/core/theme/app_spacing.dart';
+import 'package:pharos/core/constants/pharos_layout.dart';
 import 'package:provider/provider.dart';
 import 'package:fpdart/fpdart.dart' hide State;
 import 'package:pharos/data/repositories/product_repository.dart';
@@ -19,6 +20,7 @@ import 'package:pharos/ui/widgets/catalog_empty_state.dart';
 import 'package:pharos/ui/screens/scanner_screen.dart';
 import 'package:pharos/ui/screens/cart_screen.dart';
 import 'package:pharos/core/providers/cart_provider.dart';
+import 'package:pharos/core/providers/user_provider.dart';
 import 'package:pharos/core/providers/recently_viewed_provider.dart';
 import 'package:pharos/core/providers/settings_provider.dart';
 import 'package:pharos/core/providers/localization_provider.dart';
@@ -43,6 +45,7 @@ class _HomeScreenState extends State<HomeScreen> {
   int? _selectedCategoryId;
   int _lastFilterRevision = -1;
   bool _initialLoadDone = false;
+  int? _loadedLanguageId;
   final SduiMapper _sduiMapper = const SduiMapper();
 
   @override
@@ -54,8 +57,16 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    // The shop language is known only after the localization config arrives, so the first request may use the
+    // wrong language. Reload whenever the active language changes, otherwise names and prices stay in English.
+    final int? languageId = context.watch<LocalizationProvider>().currentLanguage?.id;
     if (!_initialLoadDone) {
       _initialLoadDone = true;
+      _loadedLanguageId = languageId;
+      _loadData();
+    } else if (languageId != _loadedLanguageId) {
+      _loadedLanguageId = languageId;
+      context.read<SearchProvider>().reloadLocalizedFilters();
       _loadData();
     }
   }
@@ -144,7 +155,7 @@ class _HomeScreenState extends State<HomeScreen> {
               alignment: Alignment.topRight,
               child: IconButton(
                 tooltip: AppLocalizations.of(context)!.a11yClose,
-                icon: const Icon(Icons.close, color: AppColors.text),
+                icon: Icon(Icons.close, color: AppColors.text),
                 onPressed: () => Navigator.pop(context),
               ),
             ),
@@ -165,9 +176,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
                 child: Column(
                   children: [
-                    Text(l10n.yourPromoCode, style: const TextStyle(color: AppColors.text, fontSize: 12, fontWeight: FontWeight.bold)),
+                    Text(l10n.yourPromoCode, style: TextStyle(color: AppColors.text, fontSize: 12, fontWeight: FontWeight.bold)),
                     const SizedBox(height: AppSpacing.s4),
-                    Text(settings.appOnlyDiscountCode!, style: const TextStyle(color: AppColors.text, fontSize: 20, fontWeight: FontWeight.w900, letterSpacing: 2)),
+                    Text(settings.appOnlyDiscountCode!, style: TextStyle(color: AppColors.text, fontSize: 20, fontWeight: FontWeight.w900, letterSpacing: 2)),
                   ],
                 ),
               ),
@@ -199,6 +210,7 @@ class _HomeScreenState extends State<HomeScreen> {
             return CustomScrollView(
               slivers: [
                 _buildAppBar(context, searchProvider),
+                _buildGreeting(context),
                 const SliverToBoxAdapter(child: BannerShimmer()),
                 const SliverToBoxAdapter(child: ProductShimmer()),
               ],
@@ -230,6 +242,7 @@ class _HomeScreenState extends State<HomeScreen> {
               physics: const BouncingScrollPhysics(),
               slivers: [
                 _buildAppBar(context, searchProvider),
+                _buildGreeting(context),
                 const SliverToBoxAdapter(
                   child: Padding(
                     padding: EdgeInsets.fromLTRB(16, 8, 16, 0),
@@ -346,14 +359,14 @@ class _HomeScreenState extends State<HomeScreen> {
                   top: -2,
                   child: Container(
                     padding: const EdgeInsets.all(4),
-                    decoration: const BoxDecoration(
-                      color: AppColors.accentText,
+                    decoration: BoxDecoration(
+                      color: AppColors.accent,
                       shape: BoxShape.circle,
                     ),
                     constraints: const BoxConstraints(minWidth: 16, minHeight: 16),
                     child: Text(
                       '${searchProvider.activeFilterCount}',
-                      style: const TextStyle(color: AppColors.text, fontSize: 12, fontWeight: FontWeight.bold),
+                      style: TextStyle(color: AppColors.onAccent, fontSize: 12, fontWeight: FontWeight.bold),
                       textAlign: TextAlign.center,
                     ),
                   ),
@@ -361,16 +374,6 @@ class _HomeScreenState extends State<HomeScreen> {
             ],
           ),
           onPressed: () => _scaffoldKey.currentState?.openEndDrawer(),
-        ),
-        IconButton(
-          tooltip: AppLocalizations.of(context)!.search,
-          icon: const Icon(Icons.search),
-          onPressed: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(builder: (context) => const SearchScreen()),
-            );
-          },
         ),
         Consumer<CartProvider>(
           builder: (context, cart, child) {
@@ -391,13 +394,13 @@ class _HomeScreenState extends State<HomeScreen> {
                     child: Container(
                       padding: const EdgeInsets.all(2),
                       decoration: BoxDecoration(
-                        color: AppColors.accentText,
+                        color: AppColors.accent,
                         borderRadius: BorderRadius.circular(10),
                       ),
                       constraints: const BoxConstraints(minWidth: 16, minHeight: 16),
                       child: Text(
                         '${cart.itemCount}',
-                        style: const TextStyle(color: AppColors.text, fontSize: 12, fontWeight: FontWeight.bold),
+                        style: TextStyle(color: AppColors.onAccent, fontSize: 12, fontWeight: FontWeight.bold),
                         textAlign: TextAlign.center,
                       ),
                     ),
@@ -410,11 +413,67 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  /// Greeting with the customer's first name and a large search field that opens the search screen.
+  Widget _buildGreeting(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final String firstName = context.watch<UserProvider>().user?.firstname.trim() ?? '';
+    final String greeting = firstName.isEmpty ? l10n.homeGreetingGuest : l10n.homeGreeting(firstName);
+
+    return SliverToBoxAdapter(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Semantics(
+              header: true,
+              child: Text(
+                greeting,
+                style: TextStyle(fontSize: 28, fontWeight: FontWeight.w800, color: AppColors.text, height: 1.15),
+              ),
+            ),
+            const SizedBox(height: AppSpacing.s16),
+            Material(
+              color: AppColors.fill,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(PharosLayout.radiusMd + 2),
+                side: BorderSide(color: AppColors.inputBorder),
+              ),
+              child: InkWell(
+                customBorder: RoundedRectangleBorder(borderRadius: BorderRadius.circular(PharosLayout.radiusMd + 2)),
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const SearchScreen()),
+                ),
+                child: SizedBox(
+                  height: 56,
+                  child: Row(
+                    children: [
+                      const SizedBox(width: AppSpacing.s16),
+                      Icon(Icons.search, color: AppColors.textSecondary),
+                      const SizedBox(width: AppSpacing.s12),
+                      Expanded(
+                        child: Text(
+                          l10n.homeSearchHint,
+                          style: TextStyle(fontSize: 16, color: AppColors.textSecondary),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget _buildCartRecoveryBanner(BuildContext context) {
     final cart = context.watch<CartProvider>();
     final settings = context.watch<SettingsProvider>().settings;
     final l10n = AppLocalizations.of(context)!;
-    final loc = context.read<LocalizationProvider>();
+    final loc = context.watch<LocalizationProvider>();
     
     if (!settings.cartRecoveryEnabled || cart.itemCount == 0) {
       return const SliverToBoxAdapter(child: SizedBox.shrink());
@@ -431,15 +490,15 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
         child: Row(
           children: [
-            const Icon(Icons.shopping_cart_checkout, color: AppColors.accentText),
+            Icon(Icons.shopping_cart_checkout, color: AppColors.accentText),
             const SizedBox(width: AppSpacing.s12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(l10n.finishShopping, style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.text)),
+                  Text(l10n.finishShopping, style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.text)),
                   Text(l10n.cartRecoveryMessage(loc.formatPrice(cart.totalAmount)), 
-                    style: const TextStyle(fontSize: 12, color: AppColors.textSecondary)),
+                    style: TextStyle(fontSize: 12, color: AppColors.textSecondary)),
                 ],
               ),
             ),
@@ -449,11 +508,11 @@ class _HomeScreenState extends State<HomeScreen> {
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.accent,
-                foregroundColor: AppColors.text,
+                foregroundColor: AppColors.onAccent,
                 padding: const EdgeInsets.symmetric(horizontal: 12),
                 textStyle: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
               ),
-              child: Text(l10n.cart.toUpperCase()),
+              child: Text(l10n.cart),
             ),
           ],
         ),
@@ -603,14 +662,14 @@ class _HomeScreenState extends State<HomeScreen> {
           Lottie.network(
             'https://assets9.lottiefiles.com/packages/lf20_ghp9v6m3.json',
             height: 200,
-            errorBuilder: (context, error, stackTrace) => const Icon(Icons.wifi_off_rounded, size: 80, color: AppColors.textMuted),
+            errorBuilder: (context, error, stackTrace) => Icon(Icons.wifi_off_rounded, size: 80, color: AppColors.textMuted),
           ),
           const SizedBox(height: AppSpacing.s16),
           Text(l10n.syncErrorTitle, 
-            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: AppColors.text)),
+            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: AppColors.text)),
           const SizedBox(height: AppSpacing.s8),
           Text(l10n.syncErrorMessage, 
-            textAlign: TextAlign.center, style: const TextStyle(color: AppColors.textMuted)),
+            textAlign: TextAlign.center, style: TextStyle(color: AppColors.textMuted)),
           const SizedBox(height: AppSpacing.s24),
           ElevatedButton(
             onPressed: () => setState(() => _loadData()),
@@ -618,7 +677,7 @@ class _HomeScreenState extends State<HomeScreen> {
               backgroundColor: AppColors.accent,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
             ),
-            child: Text(l10n.tryAgain, style: const TextStyle(color: AppColors.text)),
+            child: Text(l10n.tryAgain, style: TextStyle(color: AppColors.text)),
           ),
         ],
       ),

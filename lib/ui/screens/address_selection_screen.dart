@@ -19,7 +19,7 @@ class AddressSelectionScreen extends StatelessWidget {
     final addresses = userProvider.addresses;
 
     return Scaffold(
-      backgroundColor: const Color(0xFF0F0F0F),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         title: Text(AppLocalizations.of(context)!.chooseAddress, style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.text)),
         backgroundColor: Colors.transparent,
@@ -28,11 +28,11 @@ class AddressSelectionScreen extends StatelessWidget {
       body: Stack(
         children: [
           userProvider.isLoadingAddresses && addresses.isEmpty
-            ? const Center(child: CircularProgressIndicator(color: AppColors.accentText))
+            ? Center(child: CircularProgressIndicator(color: AppColors.accentText))
             : Column(
                 children: [
                   if (userProvider.isLoadingAddresses)
-                    const LinearProgressIndicator(backgroundColor: Colors.transparent, color: AppColors.accentText, minHeight: 2),
+                    LinearProgressIndicator(backgroundColor: Colors.transparent, color: AppColors.accentText, minHeight: 2),
                   Expanded(
                     child: addresses.isEmpty
                       ? Center(child: Text(AppLocalizations.of(context)!.noSavedAddressesDot, style: TextStyle(color: AppColors.textMuted)))
@@ -46,7 +46,7 @@ class AddressSelectionScreen extends StatelessWidget {
                             return Padding(
                               padding: const EdgeInsets.only(bottom: 12),
                               child: Material(
-                                color: const Color(0xFF1A1A1A),
+                                color: AppColors.surface,
                                 borderRadius: BorderRadius.circular(16),
                                 clipBehavior: Clip.antiAlias,
                                 child: InkWell(
@@ -68,15 +68,15 @@ class AddressSelectionScreen extends StatelessWidget {
                                             children: [
                                               Row(
                                                 children: [
-                                                  Text(address.alias.toUpperCase(), style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.accentText, fontSize: 12)),
+                                                  Text(address.alias.toUpperCase(), style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.accentText, fontSize: 12)),
                                                   const Spacer(),
-                                                  if (isSelected) const Icon(Icons.check_circle, color: AppColors.accentText, size: 20),
+                                                  if (isSelected) Icon(Icons.check_circle, color: AppColors.accentText, size: 20),
                                                 ],
                                               ),
                                               const SizedBox(height: AppSpacing.s8),
-                                              Text('${address.firstname} ${address.lastname}', style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.text, fontSize: 16)),
-                                              Text(address.address1, style: TextStyle(color: AppColors.text.withOpacity(0.6))),
-                                              Text('${address.postcode} ${address.city}', style: TextStyle(color: AppColors.text.withOpacity(0.6))),
+                                              Text('${address.firstname} ${address.lastname}', style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.text, fontSize: 16)),
+                                              Text(address.address1, style: TextStyle(color: AppColors.textSecondary)),
+                                              Text('${address.postcode} ${address.city}', style: TextStyle(color: AppColors.textSecondary)),
                                             ],
                                           ),
                                         ),
@@ -112,7 +112,7 @@ class AddressSelectionScreen extends StatelessWidget {
                   });
                 },
                 backgroundColor: AppColors.accent,
-                foregroundColor: AppColors.text,
+                foregroundColor: AppColors.onAccent,
                 label: Text(AppLocalizations.of(context)!.addNewAddressButton, style: TextStyle(fontWeight: FontWeight.bold)),
                 icon: const Icon(Icons.add),
               ),

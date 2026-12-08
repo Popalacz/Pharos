@@ -27,7 +27,7 @@ class NetworkErrorState extends StatelessWidget {
             decoration: BoxDecoration(
               color: AppColors.surface,
               borderRadius: BorderRadius.circular(PharosLayout.radiusLg),
-              border: Border.all(color: AppColors.black.withValues(alpha: 0.35)),
+              border: Border.all(color: AppColors.border),
             ),
             child: Padding(
               padding: const EdgeInsets.all(PharosLayout.spaceLg),
@@ -53,7 +53,7 @@ class NetworkErrorState extends StatelessWidget {
                     message,
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: AppColors.text.withValues(alpha: 0.78),
+                          color: AppColors.textSecondary,
                           height: 1.35,
                         ),
                   ),

@@ -1,3 +1,4 @@
+import 'package:pharos/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:pharos/core/constants/pharos_layout.dart';
 import 'package:pharos/core/theme/app_colors.dart';
@@ -93,7 +94,7 @@ class CheckoutGuestForm extends StatelessWidget {
           key: const ValueKey('guest_form'),
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
-            color: const Color(0xFF1A1A1A),
+            color: AppColors.surface,
             borderRadius: BorderRadius.circular(PharosLayout.radiusLg),
             border: Border.all(color: AppColors.text.withOpacity(0.05)),
           ),
@@ -257,24 +258,25 @@ class _GuestField extends StatelessWidget {
       enableSuggestions: autocorrect,
       autofillHints: autofillHints,
       validator: validator,
-      style: const TextStyle(color: AppColors.text, fontSize: 14),
+      style: TextStyle(color: AppColors.text, fontSize: 14),
       cursorColor: AppColors.accentText,
       onChanged: onChanged,
       decoration: InputDecoration(
         labelText: label,
-        labelStyle: const TextStyle(color: AppColors.textSecondary, fontSize: 14),
-        floatingLabelStyle: const TextStyle(color: AppColors.accentText, fontSize: 12),
+        labelStyle: TextStyle(color: AppColors.textSecondary, fontSize: 14),
+        floatingLabelStyle: TextStyle(color: AppColors.accentText, fontSize: 12),
         prefixIcon: Icon(icon, size: 18, color: AppColors.accentText.withOpacity(0.7)),
         filled: true,
-        fillColor: AppColors.black.withOpacity(0.1),
+        fillColor: AppColors.fill,
+        constraints: const BoxConstraints(minHeight: AppTheme.fieldHeight),
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-        border: _border(Colors.transparent),
-        enabledBorder: _border(AppColors.text.withOpacity(0.05)),
-        focusedBorder: _border(AppColors.accent.withOpacity(0.6)),
-        errorBorder: _border(AppColors.error),
+        border: _border(AppColors.inputBorder),
+        enabledBorder: _border(AppColors.inputBorder),
+        focusedBorder: _border(AppColors.accentText, 2),
+        errorBorder: _border(AppColors.error, 1.5),
         focusedErrorBorder: _border(AppColors.error, 2),
         errorMaxLines: 3,
-        errorStyle: const TextStyle(color: AppColors.error, fontSize: 12),
+        errorStyle: TextStyle(color: AppColors.error, fontSize: 12),
       ),
     );
   }

@@ -34,11 +34,11 @@ class _AddressManagementScreenState extends State<AddressManagementScreen> {
       body: Stack(
         children: [
           userProvider.isLoadingAddresses && userProvider.addresses.isEmpty
-            ? const Center(child: CircularProgressIndicator(color: AppColors.accentText))
+            ? Center(child: CircularProgressIndicator(color: AppColors.accentText))
             : Column(
                 children: [
                   if (userProvider.isLoadingAddresses)
-                    const LinearProgressIndicator(backgroundColor: Colors.transparent, color: AppColors.accentText, minHeight: 2),
+                    LinearProgressIndicator(backgroundColor: Colors.transparent, color: AppColors.accentText, minHeight: 2),
                   Expanded(
                     child: userProvider.addresses.isEmpty 
                       ? _buildEmptyState()
@@ -64,7 +64,7 @@ class _AddressManagementScreenState extends State<AddressManagementScreen> {
                 heroTag: 'management_add_address_safe',
                 onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AddressFormScreen())),
                 backgroundColor: AppColors.accent,
-                foregroundColor: AppColors.text,
+                foregroundColor: AppColors.onAccent,
                 label: Text(AppLocalizations.of(context)!.addNewAddressButton, style: TextStyle(fontWeight: FontWeight.bold)),
                 icon: const Icon(Icons.add),
               ),
@@ -82,7 +82,7 @@ class _AddressManagementScreenState extends State<AddressManagementScreen> {
         children: [
           Icon(Icons.location_off_outlined, size: 80, color: AppColors.text.withOpacity(0.05)),
           const SizedBox(height: AppSpacing.s16),
-          Text(AppLocalizations.of(context)!.noSavedAddresses, style: TextStyle(color: AppColors.textDisabled)),
+          Text(AppLocalizations.of(context)!.noSavedAddresses, style: TextStyle(color: AppColors.textMuted)),
         ],
       ),
     );
@@ -103,28 +103,28 @@ class _AddressManagementScreenState extends State<AddressManagementScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(address.alias.toUpperCase(), style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.accentText, fontSize: 12)),
+              Text(address.alias.toUpperCase(), style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.accentText, fontSize: 12)),
               Row(
                 children: [
                   IconButton(
                     tooltip: AppLocalizations.of(context)!.a11yEdit,
-                    icon: const Icon(Icons.edit_outlined, size: 20, color: AppColors.textSecondary),
+                    icon: Icon(Icons.edit_outlined, size: 20, color: AppColors.textSecondary),
                     onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => AddressFormScreen(address: address))),
                   ),
                   IconButton(
                     tooltip: AppLocalizations.of(context)!.a11yRemove,
-                    icon: const Icon(Icons.delete_outline, size: 20, color: AppColors.error),
+                    icon: Icon(Icons.delete_outline, size: 20, color: AppColors.error),
                     onPressed: () => _confirmDelete(context, address),
                   ),
                 ],
               )
             ],
           ),
-          Text('${address.firstname} ${address.lastname}', style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.text)),
+          Text('${address.firstname} ${address.lastname}', style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.text)),
           const SizedBox(height: AppSpacing.s4),
-          Text(address.address1, style: const TextStyle(color: AppColors.textSecondary)),
-          Text('${address.postcode} ${address.city}', style: const TextStyle(color: AppColors.textSecondary)),
-          if (address.phone != null) Text(address.phone!, style: const TextStyle(color: AppColors.textSecondary)),
+          Text(address.address1, style: TextStyle(color: AppColors.textSecondary)),
+          Text('${address.postcode} ${address.city}', style: TextStyle(color: AppColors.textSecondary)),
+          if (address.phone != null) Text(address.phone!, style: TextStyle(color: AppColors.textSecondary)),
         ],
       ),
     );
@@ -134,7 +134,7 @@ class _AddressManagementScreenState extends State<AddressManagementScreen> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        backgroundColor: const Color(0xFF1A1A1A),
+        backgroundColor: AppColors.surface,
         title: Text(AppLocalizations.of(context)!.deleteAddress),
         content: Text(AppLocalizations.of(context)!.deleteAddressConfirm(address.alias)),
         actions: [

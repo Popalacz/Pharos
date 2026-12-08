@@ -119,6 +119,13 @@ class SearchProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Category and catalog filter names come from the shop in the active language: reload them after it changes.
+  Future<void> reloadLocalizedFilters() async {
+    await _loadCategoryFilters();
+    await _loadCatalogFilters();
+    notifyListeners();
+  }
+
   Future<void> _loadCatalogFilters() async {
     final filterRepository = _filterRepository;
     if (filterRepository == null) {

@@ -54,11 +54,11 @@ class CheckoutCarrierList extends StatelessWidget {
               groupValue: selected,
               activeColor: AppColors.accentText,
               contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              title: Text(carrier.name, style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.text)),
+              title: Text(carrier.name, style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.text)),
               subtitle: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(carrier.delay, style: TextStyle(color: AppColors.text.withOpacity(0.5), fontSize: 12)),
+                  Text(carrier.delay, style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
                   const SizedBox(height: AppSpacing.s4),
                   Text(
                     carrier.price == 0 ? l10n.shippingFree : loc.formatPrice(isSelected ? selectedShippingCost : carrier.price),
@@ -75,10 +75,10 @@ class CheckoutCarrierList extends StatelessWidget {
                       child: CachedNetworkImage(
                         imageUrl: carrier.imageUrl!,
                         fit: BoxFit.contain,
-                        errorWidget: (context, url, error) => const Icon(Icons.local_shipping_rounded, color: AppColors.textMuted),
+                        errorWidget: (context, url, error) => Icon(Icons.local_shipping_rounded, color: AppColors.textMuted),
                       ),
                     )
-                  : const Icon(Icons.local_shipping_rounded, color: AppColors.border, size: 28),
+                  : Icon(Icons.local_shipping_rounded, color: AppColors.border, size: 28),
               onChanged: (val) {
                 HapticFeedback.selectionClick();
                 onSelect(val);
@@ -149,10 +149,10 @@ class CheckoutPaymentList extends StatelessWidget {
                       )
                     : fallbackIcon,
               ),
-              title: Text(method.name, style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.text)),
-              subtitle: Text(method.description ?? '', style: TextStyle(color: AppColors.text.withOpacity(0.5), fontSize: 12)),
+              title: Text(method.name, style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.text)),
+              subtitle: Text(method.description ?? '', style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
               trailing: isSelected
-                  ? const Icon(Icons.check_circle_rounded, color: AppColors.accentText, size: 22)
+                  ? Icon(Icons.check_circle_rounded, color: AppColors.accentText, size: 22)
                   : Icon(Icons.circle_outlined, color: AppColors.text.withOpacity(0.1), size: 22),
               onTap: () {
                 HapticFeedback.selectionClick();
@@ -168,7 +168,7 @@ class CheckoutPaymentList extends StatelessWidget {
 
 BoxDecoration _cardDecoration(bool isSelected) {
   return BoxDecoration(
-    color: const Color(0xFF1A1A1A),
+    color: AppColors.surface,
     borderRadius: BorderRadius.circular(PharosLayout.radiusMd),
     border: Border.all(color: isSelected ? AppColors.accent : AppColors.text.withOpacity(0.05), width: isSelected ? 2 : 1),
     boxShadow: isSelected ? [BoxShadow(color: AppColors.accent.withOpacity(0.15), blurRadius: 12, spreadRadius: 2)] : null,

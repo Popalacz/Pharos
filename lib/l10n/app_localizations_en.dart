@@ -83,7 +83,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'We are improving our store to make shopping even better. Please check back soon!';
 
   @override
-  String get checkAgain => 'CHECK AGAIN';
+  String get checkAgain => 'Check again';
 
   @override
   String get updateRequiredTitle => 'UPDATE REQUIRED';
@@ -93,7 +93,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your app version is outdated. Download the latest version from the official store to continue shopping.';
 
   @override
-  String get downloadUpdate => 'DOWNLOAD UPDATE';
+  String get downloadUpdate => 'Download update';
 
   @override
   String get myProfile => 'MY PROFILE';
@@ -162,14 +162,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Check your internet connection and try again.';
 
   @override
-  String get tryAgain => 'TRY AGAIN';
+  String get tryAgain => 'Try again';
 
   @override
   String get cartEmptyMessage =>
       'It looks like you haven\'t chosen anything yet. Your dream products are waiting!';
 
   @override
-  String get startShopping => 'START SHOPPING';
+  String get startShopping => 'Start shopping';
 
   @override
   String get freeShippingUnlocked => 'Free shipping unlocked!';
@@ -186,7 +186,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shipping => 'Shipping';
 
   @override
-  String get checkoutButton => 'PROCEED TO CHECKOUT';
+  String get checkoutButton => 'Proceed to checkout';
 
   @override
   String get voucherLabel => 'Discount code';
@@ -213,13 +213,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get editAddress => 'Edit address';
 
   @override
-  String get saveAddressButton => 'SAVE ADDRESS';
+  String get saveAddressButton => 'Save address';
 
   @override
   String get chooseAddress => 'Choose address';
 
   @override
-  String get addNewAddressButton => 'ADD NEW ADDRESS';
+  String get addNewAddressButton => 'Add new address';
 
   @override
   String get editProfileTitle => 'EDIT PROFILE';
@@ -231,7 +231,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lastName => 'Last name';
 
   @override
-  String get saveChangesButton => 'SAVE CHANGES';
+  String get saveChangesButton => 'Save changes';
 
   @override
   String get profileUpdated => 'Profile updated!';
@@ -246,10 +246,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteAddress => 'Delete address';
 
   @override
-  String get cancelButton => 'CANCEL';
+  String get cancelButton => 'Cancel';
 
   @override
-  String get deleteButton => 'DELETE';
+  String get deleteButton => 'Delete';
 
   @override
   String get regionalSettings => 'Regional settings';
@@ -264,7 +264,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wishlistEmpty => 'YOUR LIST IS EMPTY';
 
   @override
-  String get startDiscovering => 'START EXPLORING';
+  String get startDiscovering => 'Start exploring';
 
   @override
   String get orderSuccessTitle => 'SUCCESS!';
@@ -276,7 +276,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get paidBadge => 'PAID';
 
   @override
-  String get continueShopping => 'CONTINUE SHOPPING';
+  String get continueShopping => 'Continue shopping';
 
   @override
   String get warehouseMarker => 'Pharos warehouse';
@@ -324,13 +324,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rateProductsQuestion => 'HOW DO YOU RATE THE PRODUCTS?';
 
   @override
-  String get addReviewButton => 'ADD REVIEW';
+  String get addReviewButton => 'Add review';
 
   @override
   String get technicalHelp => 'TECHNICAL SUPPORT';
 
   @override
-  String get askQuestionButton => 'ASK A QUESTION';
+  String get askQuestionButton => 'Ask a question';
 
   @override
   String get recentSearches => 'RECENT SEARCHES';
@@ -345,7 +345,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileHeading => 'YOUR PHAROS PROFILE';
 
   @override
-  String get loginOrRegister => 'LOG IN OR CREATE AN ACCOUNT';
+  String get loginOrRegister => 'Log in or create an account';
 
   @override
   String get orderHistory => 'ORDER HISTORY';
@@ -387,7 +387,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reviewHeading => 'YOUR OPINION MATTERS TO US';
 
   @override
-  String get submitReview => 'SUBMIT REVIEW';
+  String get submitReview => 'Submit review';
 
   @override
   String get reviewThanks => 'Thank you for your review!';
@@ -396,13 +396,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rateProduct => 'Rate product';
 
   @override
-  String get addButton => 'ADD';
+  String get addButton => 'Add';
 
   @override
-  String get buyOnOrder => 'BUY ON ORDER';
+  String get buyOnOrder => 'Buy on order';
 
   @override
-  String get addToCartUpper => 'ADD TO CART';
+  String get addToCartUpper => 'Add to cart';
 
   @override
   String get addedOnOrder => 'Product added (on order)';
@@ -411,16 +411,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addedToCart => 'Added to cart';
 
   @override
-  String get cartUpper => 'CART';
+  String get cartUpper => 'Cart';
 
   @override
-  String get notifyAvailability => 'NOTIFY ME WHEN AVAILABLE';
+  String get notifyAvailability => 'Notify me when available';
 
   @override
   String get notifySaved => 'You will be notified when it is available!';
 
   @override
-  String get productUnavailable => 'PRODUCT UNAVAILABLE';
+  String get productUnavailable => 'Product unavailable';
 
   @override
   String get loginTitle => 'PHAROS ACCOUNT';
@@ -429,16 +429,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get password => 'Password';
 
   @override
-  String get loginButton => 'LOG IN';
+  String get loginButton => 'Log in';
 
   @override
   String get orSeparator => 'OR';
 
   @override
-  String get registerButton => 'CREATE ACCOUNT';
+  String get registerButton => 'Create account';
 
   @override
-  String get continueWithGoogle => 'CONTINUE WITH GOOGLE';
+  String get continueWithGoogle => 'Continue with Google';
 
   @override
   String get chooseLanguage => 'Choose language';
@@ -450,10 +450,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get filtering => 'FILTERS';
 
   @override
-  String get clearUpper => 'CLEAR';
+  String get clearUpper => 'Clear';
 
   @override
-  String get showResults => 'SHOW RESULTS';
+  String get showResults => 'Show results';
 
   @override
   String get catalogFetchFailed => 'Could not load the catalog';
@@ -620,7 +620,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Log in to use your saved addresses and finish your order faster.';
 
   @override
-  String get orContinueAsGuest => 'OR CONTINUE AS A GUEST';
+  String get orContinueAsGuest => 'Or continue as a guest';
 
   @override
   String get whereToShip => 'Where should we send your parcel?';
@@ -642,22 +642,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get voucherAppliedSuccess => 'Discount code applied successfully!';
 
   @override
-  String get nextDelivery => 'NEXT: DELIVERY';
+  String get nextDelivery => 'Next: delivery';
 
   @override
-  String get nextPayment => 'NEXT: PAYMENT';
+  String get nextPayment => 'Next: payment';
 
   @override
-  String get chooseAddressCta => 'CHOOSE ADDRESS';
+  String get chooseAddressCta => 'Choose address';
 
   @override
-  String get completeDetailsCta => 'COMPLETE YOUR DETAILS';
+  String get completeDetailsCta => 'Complete your details';
 
   @override
-  String get chooseDeliveryCta => 'CHOOSE DELIVERY';
+  String get chooseDeliveryCta => 'Choose delivery';
 
   @override
-  String get choosePaymentCta => 'CHOOSE PAYMENT';
+  String get choosePaymentCta => 'Choose payment';
 
   @override
   String get missingCartItems => 'products in the cart';
@@ -731,7 +731,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get voucherHint => 'Enter code...';
 
   @override
-  String get voucherUseButton => 'APPLY';
+  String get voucherUseButton => 'Apply';
 
   @override
   String payAmount(String amount) {
@@ -846,4 +846,39 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get profileGuestPrompt =>
       'Log in to track orders and use the full app.';
+
+  @override
+  String get appearanceTitle => 'Appearance';
+
+  @override
+  String get appearanceSystem => 'System';
+
+  @override
+  String get appearanceLight => 'Light';
+
+  @override
+  String get appearanceDark => 'Dark';
+
+  @override
+  String homeGreeting(String name) {
+    return 'Hi, $name';
+  }
+
+  @override
+  String get homeGreetingGuest => 'Hi';
+
+  @override
+  String get homeSearchHint => 'What are you looking for?';
+
+  @override
+  String get placeOrderWithObligation => 'Place order with obligation to pay';
+
+  @override
+  String get amountDueLabel => 'Amount due';
+
+  @override
+  String get amountDueHint => 'incl. VAT and delivery';
+
+  @override
+  String get errorPrefix => 'Error:';
 }

@@ -105,7 +105,9 @@ class SduiMapper {
 
     switch (type) {
       case HomeSectionType.BANNER_SLIDER:
-        return SliverToBoxAdapter(child: BannerSliderSection(data: data));
+        return SliverToBoxAdapter(
+          child: BannerSliderSection(data: data, onCategorySelected: onCategorySelected),
+        );
       case HomeSectionType.CATEGORY_CHIPS:
         return SliverToBoxAdapter(
           child: CategoryChipsSection(

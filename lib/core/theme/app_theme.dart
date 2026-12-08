@@ -5,17 +5,36 @@ import '../constants/pharos_layout.dart';
 import 'app_colors.dart';
 
 abstract final class AppTheme {
-  static ThemeData get dark {
+  /// Height of text fields.
+  static const double fieldHeight = 52;
+
+  static ThemeData get light => _build(Brightness.light, AppPalette.light);
+
+  static ThemeData get dark => _build(Brightness.dark, AppPalette.dark);
+
+  static ThemeData _build(Brightness brightness, AppPalette palette) {
+    final OutlineInputBorder idleBorder = _fieldBorder(palette.inputBorder, 1);
+
     return ThemeData(
       useMaterial3: true,
-      brightness: Brightness.dark,
+      brightness: brightness,
       colorScheme: ColorScheme.fromSeed(
-        seedColor: AppColors.accent,
-        brightness: Brightness.dark,
-        surface: AppColors.surface,
-        background: AppColors.background,
+        seedColor: palette.accent,
+        brightness: brightness,
+        surface: palette.surface,
+      ).copyWith(
+        primary: palette.accentText,
+        onPrimary: brightness == Brightness.dark ? palette.background : AppColors.onAccent,
+        error: palette.error,
+        onSurface: palette.text,
+        onSurfaceVariant: palette.textSecondary,
+        outline: palette.inputBorder,
+        outlineVariant: palette.border,
+        surfaceContainerHighest: palette.fill,
       ),
-      scaffoldBackgroundColor: AppColors.background,
+      scaffoldBackgroundColor: palette.background,
+      canvasColor: palette.background,
+      dividerColor: palette.divider,
       pageTransitionsTheme: const PageTransitionsTheme(
         builders: <TargetPlatform, PageTransitionsBuilder>{
           TargetPlatform.android: FadeUpwardsPageTransitionsBuilder(),
@@ -23,57 +42,77 @@ abstract final class AppTheme {
           TargetPlatform.macOS: CupertinoPageTransitionsBuilder(),
         },
       ),
-      appBarTheme: const AppBarTheme(
-        backgroundColor: AppColors.surface,
-        foregroundColor: AppColors.text,
+      appBarTheme: AppBarTheme(
+        backgroundColor: palette.background,
+        foregroundColor: palette.text,
         elevation: 0,
-        scrolledUnderElevation: 1,
+        scrolledUnderElevation: 0,
         surfaceTintColor: Colors.transparent,
         centerTitle: false,
       ),
+      drawerTheme: DrawerThemeData(backgroundColor: palette.background, surfaceTintColor: Colors.transparent),
+      bottomSheetTheme: BottomSheetThemeData(backgroundColor: palette.surface, surfaceTintColor: Colors.transparent),
+      dialogTheme: DialogThemeData(
+        backgroundColor: palette.surface,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(PharosLayout.radiusLg)),
+      ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: AppColors.surface,
-        hintStyle: TextStyle(color: AppColors.text.withValues(alpha: 0.55)),
-        contentPadding: const EdgeInsets.symmetric(horizontal: PharosLayout.spaceMd, vertical: PharosLayout.spaceSm),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(PharosLayout.radiusMd),
-          borderSide: BorderSide(color: AppColors.black.withValues(alpha: 0.35)),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(PharosLayout.radiusMd),
-          borderSide: BorderSide(color: AppColors.black.withValues(alpha: 0.35)),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(PharosLayout.radiusMd),
-          borderSide: const BorderSide(color: AppColors.accent, width: 1.6),
-        ),
+        fillColor: palette.fill,
+        hintStyle: TextStyle(color: palette.textMuted),
+        labelStyle: TextStyle(color: palette.textSecondary),
+        constraints: const BoxConstraints(minHeight: fieldHeight),
+        // Vertical padding keeps single line fields at the 52 px height of the design.
+        contentPadding: const EdgeInsets.symmetric(horizontal: PharosLayout.spaceMd, vertical: 15),
+        border: idleBorder,
+        enabledBorder: idleBorder,
+        disabledBorder: _fieldBorder(palette.border, 1),
+        focusedBorder: _fieldBorder(palette.accentText, 2),
+        errorBorder: _fieldBorder(palette.error, 1.5),
+        focusedErrorBorder: _fieldBorder(palette.error, 2),
+        errorStyle: TextStyle(color: palette.error),
       ),
       cardTheme: CardThemeData(
-        color: AppColors.surface,
+        color: palette.surface,
         elevation: 0,
+        shadowColor: palette.shadow.withValues(alpha: brightness == Brightness.dark ? 0.35 : 0.10),
+        surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-          side: BorderSide(color: AppColors.black.withValues(alpha: 0.35)),
+          borderRadius: BorderRadius.circular(PharosLayout.radiusLg),
+          side: BorderSide(color: palette.border),
         ),
       ),
-      dividerTheme: DividerThemeData(color: AppColors.text.withValues(alpha: 0.12)),
-      progressIndicatorTheme: const ProgressIndicatorThemeData(
-        color: AppColors.accent,
+      chipTheme: ChipThemeData(
+        backgroundColor: palette.fill,
+        side: BorderSide(color: palette.border),
+        labelStyle: TextStyle(color: palette.text),
       ),
+      dividerTheme: DividerThemeData(color: palette.divider),
+      listTileTheme: ListTileThemeData(iconColor: palette.textSecondary, textColor: palette.text),
+      iconTheme: IconThemeData(color: palette.text),
+      progressIndicatorTheme: ProgressIndicatorThemeData(color: palette.accentText),
       snackBarTheme: SnackBarThemeData(
-        backgroundColor: AppColors.accent,
-        contentTextStyle: const TextStyle(color: AppColors.text, fontWeight: FontWeight.w600),
+        backgroundColor: palette.accent,
+        contentTextStyle: const TextStyle(color: AppColors.onAccent, fontWeight: FontWeight.w600),
         behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(PharosLayout.radiusMd)),
       ),
-      textTheme: const TextTheme(
-        bodyLarge: TextStyle(color: AppColors.text),
-        bodyMedium: TextStyle(color: AppColors.text),
-        bodySmall: TextStyle(color: AppColors.text),
-        titleLarge: TextStyle(color: AppColors.text, fontWeight: FontWeight.bold),
-        titleMedium: TextStyle(color: AppColors.text, fontWeight: FontWeight.w600),
-        titleSmall: TextStyle(color: AppColors.text),
+      textTheme: TextTheme(
+        bodyLarge: TextStyle(color: palette.text),
+        bodyMedium: TextStyle(color: palette.text),
+        bodySmall: TextStyle(color: palette.text),
+        titleLarge: TextStyle(color: palette.text, fontWeight: FontWeight.bold),
+        titleMedium: TextStyle(color: palette.text, fontWeight: FontWeight.w600),
+        titleSmall: TextStyle(color: palette.text),
       ),
+    );
+  }
+
+  static OutlineInputBorder _fieldBorder(Color color, double width) {
+    return OutlineInputBorder(
+      borderRadius: BorderRadius.circular(PharosLayout.radiusMd),
+      borderSide: BorderSide(color: color, width: width),
     );
   }
 }

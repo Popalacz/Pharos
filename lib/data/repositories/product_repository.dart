@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:fpdart/fpdart.dart';
 import '../../core/network/api_service.dart';
 import '../../core/error/failures.dart';
+import '../../core/config/platform_features.dart';
 import '../../core/services/database/local_db_service.dart';
 import '../models/product_model.dart';
 import '../../core/utils/product_list_filters.dart';
@@ -70,7 +71,7 @@ class ProductRepository implements IProductRepository {
 
     return response.fold(
       (failure) async {
-        if (failure is NetworkFailure) {
+        if (failure is NetworkFailure && PlatformFeatures.isLocalDatabaseAvailable) {
           final cached = await LocalDbService().getCachedProducts();
           if (cached.isNotEmpty) {
             return Right(ProductListFilters.apply(products: cached, selectedFilters: filters ?? {}));
@@ -84,7 +85,7 @@ class ProductRepository implements IProductRepository {
           selectedFilters: filters ?? {},
         );
 
-        if (categoryId == null) {
+        if (categoryId == null && PlatformFeatures.isLocalDatabaseAvailable) {
           await LocalDbService().cacheProducts(filteredProducts);
         }
         return Right(filteredProducts);
