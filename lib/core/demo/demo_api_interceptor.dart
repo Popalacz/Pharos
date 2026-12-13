@@ -134,6 +134,18 @@ class DemoApiInterceptor extends Interceptor {
           'phone': '+48 22 000 00 00',
           'address': 'ul. Latarniowa 1, 00-001 Warszawa',
         },
+        'contact_config': {
+          'map_enabled': true,
+          'latitude': 52.2297,
+          'longitude': 21.0122,
+          'opening_hours': {
+            'pl': [
+              {'day': 'Poniedziałek - Piątek', 'time': '9:00 - 17:00'},
+              {'day': 'Sobota', 'time': '10:00 - 14:00'},
+              {'day': 'Niedziela', 'time': 'Nieczynne'},
+            ],
+          },
+        },
         'app_config': {
           'growth_experience': {
             'recently_viewed': {'enabled': true},
