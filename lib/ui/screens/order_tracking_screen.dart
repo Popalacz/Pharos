@@ -30,6 +30,7 @@ class OrderTrackingScreen extends StatefulWidget {
 
 class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
   static const String _orderDatePattern = 'dd.MM.yyyy';
+  static const int _deliveredStepIndex = 3;
 
   late OrderModel _currentOrder;
   bool _isRefreshing = false;
@@ -396,6 +397,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
       'Dostarczone': 3,
     };
     final currentIdx = statusMap[currentStatus] ?? 0;
+    if (currentIdx == _deliveredStepIndex) return _TimelineState.completed;
     if (stepIdx < currentIdx) return _TimelineState.completed;
     if (stepIdx == currentIdx) return _TimelineState.active;
     return _TimelineState.pending;
