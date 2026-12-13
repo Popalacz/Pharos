@@ -99,7 +99,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get myProfile => 'MÓJ PROFIL';
 
   @override
-  String get drawerTagline => 'Premium E-commerce Experience';
+  String get drawerTagline => 'Zakupy w stylu premium';
 
   @override
   String get drawerHome => 'Strona główna';

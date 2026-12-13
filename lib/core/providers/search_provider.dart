@@ -101,9 +101,9 @@ class SearchProvider extends ChangeNotifier {
         name: 'Cena',
         allowMultiple: false,
         values: [
-          FilterValue(id: 'p1', name: '0 - 100 PLN'),
-          FilterValue(id: 'p2', name: '100 - 500 PLN'),
-          FilterValue(id: 'p3', name: 'Powyżej 500 PLN'),
+          FilterValue(id: 'p1', name: '0 - 100 zł'),
+          FilterValue(id: 'p2', name: '100 - 500 zł'),
+          FilterValue(id: 'p3', name: 'Powyżej 500 zł'),
         ],
       ),
     ];
