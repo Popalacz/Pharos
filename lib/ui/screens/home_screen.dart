@@ -28,7 +28,7 @@ import 'package:pharos/ui/widgets/pharos_product_card.dart';
 import 'package:pharos/ui/widgets/pharos_navigation_drawer.dart';
 import 'package:pharos/ui/widgets/localization_selector.dart';
 import 'package:pharos/ui/widgets/network_error_state.dart';
-import 'package:lottie/lottie.dart';
+import 'package:pharos/ui/widgets/animated_illustration.dart';
 import 'package:pharos/l10n/app_localizations.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -659,11 +659,7 @@ class _HomeScreenState extends State<HomeScreen> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Lottie.network(
-            'https://assets9.lottiefiles.com/packages/lf20_ghp9v6m3.json',
-            height: 200,
-            errorBuilder: (context, error, stackTrace) => Icon(Icons.wifi_off_rounded, size: 80, color: AppColors.textMuted),
-          ),
+          AnimatedIllustration(icon: Icons.wifi_off_rounded, color: AppColors.textMuted, size: 120),
           const SizedBox(height: AppSpacing.s16),
           Text(l10n.syncErrorTitle, 
             style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: AppColors.text)),

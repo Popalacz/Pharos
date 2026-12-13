@@ -12,7 +12,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:pharos/core/providers/localization_provider.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
 import 'package:permission_handler/permission_handler.dart';
-import 'package:lottie/lottie.dart';
+import 'package:pharos/ui/widgets/animated_illustration.dart';
 import 'package:pharos/ui/widgets/product_shimmer.dart';
 import 'package:pharos/l10n/app_localizations.dart';
 
@@ -93,11 +93,7 @@ class _SearchScreenState extends State<SearchScreen> {
             Stack(
               alignment: Alignment.center,
               children: [
-                Lottie.network(
-                  'https://assets2.lottiefiles.com/packages/lf20_6p8ov8.json',
-                  height: 120,
-                  repeat: true,
-                ),
+                AnimatedIllustration(icon: Icons.graphic_eq, color: AppColors.accentText, size: 120),
                 Icon(Icons.mic, color: AppColors.accentText, size: 40),
               ],
             ),
@@ -293,12 +289,7 @@ class _SearchScreenState extends State<SearchScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Lottie.network(
-              'https://assets9.lottiefiles.com/private_files/lf30_cg9qtpre.json',
-              height: 180,
-              repeat: true,
-              errorBuilder: (context, error, stackTrace) => Icon(icon, size: 80, color: AppColors.text.withOpacity(0.05)),
-            ),
+            AnimatedIllustration(icon: icon, color: AppColors.accentText, size: 120),
             const SizedBox(height: AppSpacing.s24),
             Text(
               message.toUpperCase(),

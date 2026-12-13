@@ -14,7 +14,7 @@ import 'package:pharos/ui/screens/checkout_screen.dart';
 import 'package:pharos/ui/screens/login_screen.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:pharos/l10n/app_localizations.dart';
-import 'package:lottie/lottie.dart';
+import 'package:pharos/ui/widgets/animated_illustration.dart';
 import 'package:pharos/ui/widgets/pharos_button.dart';
 
 class CartScreen extends StatefulWidget {
@@ -85,12 +85,7 @@ class _CartScreenState extends State<CartScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Lottie.network(
-              'https://assets5.lottiefiles.com/packages/lf20_qh5z2fdq.json', 
-              height: 200,
-              repeat: true,
-              errorBuilder: (context, error, stackTrace) => Icon(Icons.shopping_basket_outlined, size: 100, color: AppColors.textMuted),
-            ),
+            AnimatedIllustration(icon: Icons.shopping_basket_outlined, color: AppColors.accentText, size: 140),
             const SizedBox(height: AppSpacing.s24),
             Text(l10n.cartEmpty, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
             const SizedBox(height: AppSpacing.s12),
