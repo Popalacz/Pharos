@@ -317,6 +317,18 @@ abstract class AppLocalizations {
   /// **'Could not load calendar.'**
   String get calendarLoadError;
 
+  /// No description provided for @calendarOpenExternal.
+  ///
+  /// In en, this message translates to:
+  /// **'Open calendar in browser'**
+  String get calendarOpenExternal;
+
+  /// No description provided for @calendarWebMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The events calendar opens in a new browser tab.'**
+  String get calendarWebMessage;
+
   /// No description provided for @retry.
   ///
   /// In en, this message translates to:

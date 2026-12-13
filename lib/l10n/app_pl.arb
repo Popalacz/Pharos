@@ -37,6 +37,8 @@
   "calendar": "Wydarzenia",
   "calendarUnavailable": "Kalendarz jest obecnie niedostępny.",
   "calendarLoadError": "Nie udało się wczytać kalendarza.",
+  "calendarOpenExternal": "Otwórz kalendarz w przeglądarce",
+  "calendarWebMessage": "Kalendarz wydarzeń otworzy się w nowej karcie przeglądarki.",
   "retry": "Spróbuj ponownie",
   "openInMaps": "Otwórz w Mapach",
   "orderStatusUpdating": "Aktualizacja...",
