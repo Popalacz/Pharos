@@ -1,5 +1,7 @@
 import 'package:pharos/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+import 'package:pharos/core/providers/localization_provider.dart';
 import 'package:pharos/core/theme/order_status_color.dart';
 import 'package:pharos/core/theme/app_spacing.dart';
 import 'package:provider/provider.dart';
@@ -204,7 +206,18 @@ class _OrderHistorySection extends StatelessWidget {
 class _OrderTile extends StatelessWidget {
   const _OrderTile({required this.order});
 
+  static const String _orderDatePattern = 'dd.MM.yyyy HH:mm';
+
   final OrderModel order;
+
+  String _formatOrderDate(String rawDate) {
+    final DateTime? parsedDate = DateTime.tryParse(rawDate);
+    if (parsedDate == null) {
+      return rawDate;
+    }
+
+    return DateFormat(_orderDatePattern).format(parsedDate);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -234,14 +247,14 @@ class _OrderTile extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(AppLocalizations.of(context)!.orderNumber(order.reference), style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.text)),
-                      Text(order.date, style: TextStyle(color: AppColors.textMuted, fontSize: 12)),
+                      Text(_formatOrderDate(order.date), style: TextStyle(color: AppColors.textMuted, fontSize: 12)),
                     ],
                   ),
                 ),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    Text('${order.totalPaid.toStringAsFixed(2)} PLN', style: TextStyle(fontWeight: FontWeight.w900, color: AppColors.text)),
+                    Text(context.watch<LocalizationProvider>().formatPrice(order.totalPaid), style: TextStyle(fontWeight: FontWeight.w900, color: AppColors.text)),
                     Text(order.status.toUpperCase(), style: TextStyle(color: OrderStatusColor.of(order.status), fontSize: 12, fontWeight: FontWeight.bold)),
                   ],
                 )

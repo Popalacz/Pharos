@@ -14,6 +14,9 @@ import 'package:pharos/core/providers/orders_provider.dart';
 import 'package:pharos/data/repositories/order_repository.dart';
 import 'package:pharos/ui/screens/review_form_screen.dart';
 import 'dart:async';
+import 'package:intl/intl.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:pharos/ui/widgets/osm_tile_map.dart';
 import 'package:pharos/l10n/app_localizations.dart';
 
 class OrderTrackingScreen extends StatefulWidget {
@@ -26,6 +29,8 @@ class OrderTrackingScreen extends StatefulWidget {
 }
 
 class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
+  static const String _orderDatePattern = 'dd.MM.yyyy';
+
   late OrderModel _currentOrder;
   bool _isRefreshing = false;
   late final IOrderRepository _orderRepository;
@@ -209,18 +214,32 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
         border: Border.all(color: AppColors.text.withOpacity(0.05)),
         boxShadow: [BoxShadow(color: AppColors.shadow.withOpacity(AppColors.shadowOpacity), blurRadius: 15, offset: const Offset(0, 8))],
       ),
-      child: GoogleMap(
-        initialCameraPosition: const CameraPosition(target: _courierLoc, zoom: 14),
-        markers: _markers,
-        polylines: _polylines,
-        myLocationButtonEnabled: false,
-        zoomControlsEnabled: false,
-        onMapCreated: (GoogleMapController controller) {
-          _mapController.complete(controller);
-          controller.setMapStyle(_mapDarkStyle);
-        },
-      ),
+      // The Google Maps web SDK needs an API key script; without it the map fails with "Unexpected error".
+      child: kIsWeb
+          ? OsmTileMap(latitude: _courierLoc.latitude, longitude: _courierLoc.longitude)
+          : GoogleMap(
+              initialCameraPosition: const CameraPosition(target: _courierLoc, zoom: 14),
+              markers: _markers,
+              polylines: _polylines,
+              myLocationButtonEnabled: false,
+              zoomControlsEnabled: false,
+              onMapCreated: (GoogleMapController controller) {
+                _mapController.complete(controller);
+                if (AppColors.isDark) {
+                  controller.setMapStyle(_mapDarkStyle);
+                }
+              },
+            ),
     );
+  }
+
+  String _formatOrderDate(String rawDate) {
+    final DateTime? parsedDate = DateTime.tryParse(rawDate);
+    if (parsedDate == null) {
+      return rawDate.split(' ')[0];
+    }
+
+    return DateFormat(_orderDatePattern).format(parsedDate);
   }
 
   Widget _buildTimelineHeader() {
@@ -229,11 +248,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
       children: [
         Text(
           AppLocalizations.of(context)!.fulfillmentHistory,
-          style: TextStyle(fontSize: 12, fontWeight: FontWeight.w900, letterSpacing: 1.5, color: AppColors.border),
-        ),
-        Text(
-          'DZIŚ, ${DateTime.now().hour}:${DateTime.now().minute.toString().padLeft(2, '0')}',
-          style: TextStyle(fontSize: 12, color: AppColors.divider),
+          style: TextStyle(fontSize: 12, fontWeight: FontWeight.w900, letterSpacing: 1.5, color: AppColors.textSecondary),
         ),
       ],
     );
@@ -277,7 +292,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              _briefItem('DATA', _currentOrder.date.split(' ')[0]),
+              _briefItem('DATA', _formatOrderDate(_currentOrder.date)),
               _briefItem('KWOTA', loc.formatPrice(_currentOrder.totalPaid)),
               _briefItem('STATUS', AppLocalizations.of(context)!.paidBadge),
             ],
@@ -374,6 +389,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
       'Oczekiwanie': 0,
       'W przygotowaniu': 1,
       'Wysłano': 2,
+      'W drodze': 2,
       'Dostarczono': 3,
     };
     final currentIdx = statusMap[currentStatus] ?? 0;
@@ -430,9 +446,9 @@ class _OrderTimelineTile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const SizedBox(height: AppSpacing.s4),
-                Text(title, style: TextStyle(fontWeight: FontWeight.w900, fontSize: 13, color: state == _TimelineState.pending ? AppColors.divider : AppColors.text)),
+                Text(title, style: TextStyle(fontWeight: FontWeight.w900, fontSize: 13, color: state == _TimelineState.pending ? AppColors.textSecondary : AppColors.text)),
                 const SizedBox(height: AppSpacing.s4),
-                Text(description, style: TextStyle(fontSize: 12, color: state == _TimelineState.pending ? AppColors.text.withOpacity(0.02) : AppColors.textSecondary)),
+                Text(description, style: TextStyle(fontSize: 12, color: state == _TimelineState.pending ? AppColors.textMuted : AppColors.textSecondary)),
                 const SizedBox(height: AppSpacing.s24),
               ],
             ),
