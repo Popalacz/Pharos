@@ -172,8 +172,8 @@ class _AddressFormScreenState extends State<AddressFormScreen> {
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                   ),
                   child: _isSaving 
-                    ? CircularProgressIndicator(color: AppColors.text)
-                    : Text(AppLocalizations.of(context)!.saveAddressButton, style: TextStyle(color: AppColors.text, fontWeight: FontWeight.bold, fontSize: 16)),
+                    ? CircularProgressIndicator(color: AppColors.onAccent)
+                    : Text(AppLocalizations.of(context)!.saveAddressButton, style: TextStyle(color: AppColors.onAccent, fontWeight: FontWeight.bold, fontSize: 16)),
                 ),
               ),
             ],

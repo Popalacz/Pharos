@@ -187,7 +187,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                           );
                         }),
                         const SizedBox(height: AppSpacing.s32),
-                        if (_currentOrder.status == 'Dostarczono') ...[
+                        if (_isDelivered) ...[
                           _buildReviewButton(),
                           const SizedBox(height: AppSpacing.s16),
                         ],
@@ -232,6 +232,8 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
             ),
     );
   }
+
+  bool get _isDelivered => _currentOrder.status == 'Dostarczono' || _currentOrder.status == 'Dostarczone';
 
   String _formatOrderDate(String rawDate) {
     final DateTime? parsedDate = DateTime.tryParse(rawDate);
@@ -391,6 +393,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
       'Wysłano': 2,
       'W drodze': 2,
       'Dostarczono': 3,
+      'Dostarczone': 3,
     };
     final currentIdx = statusMap[currentStatus] ?? 0;
     if (stepIdx < currentIdx) return _TimelineState.completed;
