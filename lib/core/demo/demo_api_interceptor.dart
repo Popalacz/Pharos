@@ -159,6 +159,8 @@ class DemoApiInterceptor extends Interceptor {
           ],
           'currencies': [
             {'id': 1, 'name': 'Złoty', 'iso_code': 'PLN', 'symbol': 'zł', 'conversion_rate': 1.0},
+            {'id': 2, 'name': 'Euro', 'iso_code': 'EUR', 'symbol': '€', 'conversion_rate': 0.23},
+            {'id': 3, 'name': 'Dolar amerykański', 'iso_code': 'USD', 'symbol': '\$', 'conversion_rate': 0.25},
           ],
           'current_language_id': 1,
           'current_currency_id': 1,

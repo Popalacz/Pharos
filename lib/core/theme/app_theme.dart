@@ -50,6 +50,9 @@ abstract final class AppTheme {
         surfaceTintColor: Colors.transparent,
         centerTitle: false,
       ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(foregroundColor: AppColors.onAccent),
+      ),
       drawerTheme: DrawerThemeData(backgroundColor: palette.background, surfaceTintColor: Colors.transparent),
       bottomSheetTheme: BottomSheetThemeData(backgroundColor: palette.surface, surfaceTintColor: Colors.transparent),
       dialogTheme: DialogThemeData(
