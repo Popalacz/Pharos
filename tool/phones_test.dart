@@ -1,5 +1,6 @@
-// Simulates guest checkout on two phone sizes (Pixel 7, iPhone 13) for both checkout variants.
+// Simulates checkout on two phone sizes (Pixel 7, iPhone 13) for both checkout variants and three journeys.
 // Drives the real CheckoutScreen on mock data, counts the user's actions and saves screenshots and a JSON summary.
+// Also runs Flutter accessibility guidelines (tap target size, labels, contrast) on the first screen of each variant.
 // Requires locally ApiConfig.forceMockData = true.
 // Run: SHOT_OUT=out FLUTTER_FONTS=<flutter>/bin/cache/artifacts/material_fonts flutter test tool/phones_test.dart
 // This is a widget-test simulation, not a recording from a device.
@@ -240,6 +241,21 @@ void main() {
           });
         });
       }
+    }
+  }
+
+  for (final variant in CheckoutVariant.values) {
+    for (final journey in [_Journey.guest, _Journey.loggedIn]) {
+      testWidgets('accessibility ${variant.name} ${journey.name}', (tester) async {
+        final handle = tester.ensureSemantics();
+        await _pumpCheckout(tester, _phones.first, variant, journey);
+
+        await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+        await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
+        await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+        await expectLater(tester, meetsGuideline(textContrastGuideline));
+        handle.dispose();
+      });
     }
   }
 }
