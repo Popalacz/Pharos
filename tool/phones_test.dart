@@ -17,7 +17,11 @@ import 'package:pharos/core/providers/cart_provider.dart';
 import 'package:pharos/core/providers/localization_provider.dart';
 import 'package:pharos/core/providers/user_provider.dart';
 import 'package:pharos/core/theme/app_theme.dart';
+import 'package:fpdart/fpdart.dart';
+import 'package:pharos/core/error/failures.dart';
+import 'package:pharos/data/models/address_model.dart';
 import 'package:pharos/data/models/product_model.dart';
+import 'package:pharos/data/repositories/address_repository.dart';
 import 'package:pharos/data/repositories/cart_repository.dart';
 import 'package:pharos/data/repositories/user_repository.dart';
 import 'package:pharos/l10n/app_localizations.dart';
@@ -51,6 +55,34 @@ const List<String> _guestValues = [
   '500100200',
 ];
 
+enum _Journey { guest, guestWithAccount, loggedIn }
+
+class _SavedAddressRepository implements IAddressRepository {
+  @override
+  Future<Either<Failure, List<AddressModel>>> getAddresses(int customerId) async => Right([
+        AddressModel(
+          id: 1,
+          alias: 'Dom',
+          firstname: 'Anna',
+          lastname: 'Kowalska',
+          address1: 'Testowa 1',
+          postcode: '30-001',
+          city: 'Kraków',
+          country: 'Polska',
+          phone: '500100200',
+        ),
+      ]);
+
+  @override
+  Future<Either<Failure, Map<String, dynamic>>> addAddress(int customerId, AddressModel address) async => const Right({});
+
+  @override
+  Future<Either<Failure, Map<String, dynamic>>> updateAddress(AddressModel address) async => const Right({});
+
+  @override
+  Future<Either<Failure, bool>> deleteAddress(int addressId) async => const Right(true);
+}
+
 final GlobalKey _repaintKey = GlobalKey();
 final List<Map<String, Object>> _results = [];
 
@@ -80,7 +112,7 @@ Future<void> _settle(WidgetTester tester) async {
   await tester.pump(const Duration(seconds: 1));
 }
 
-Future<void> _pumpCheckout(WidgetTester tester, _Phone phone, CheckoutVariant variant) async {
+Future<void> _pumpCheckout(WidgetTester tester, _Phone phone, CheckoutVariant variant, _Journey journey) async {
   tester.view.physicalSize = Size(phone.width * 2, phone.height * 2);
   tester.view.devicePixelRatio = 2;
   addTearDown(tester.view.reset);
@@ -88,7 +120,15 @@ Future<void> _pumpCheckout(WidgetTester tester, _Phone phone, CheckoutVariant va
   final api = ApiService();
   final cart = CartProvider(repository: CartRepository(apiService: api, useMockData: true), apiService: api);
   cart.addItem(const ProductModel(id: 1, name: 'Zegarek Pharos Classic', price: 249.0, stockQuantity: 10, allowOutOfStockOrders: true));
-  final user = UserProvider(apiService: api, repository: UserRepository(apiService: api, useMockData: true));
+  final user = UserProvider(
+    apiService: api,
+    repository: UserRepository(apiService: api, useMockData: true),
+    addressRepository: _SavedAddressRepository(),
+  );
+
+  if (journey == _Journey.loggedIn) {
+    await tester.runAsync(() => user.login('anna.kowalska@example.com', 'demo-password'));
+  }
 
   await tester.pumpWidget(MultiProvider(
     providers: [
@@ -128,67 +168,78 @@ void main() {
 
   for (final phone in _phones) {
     for (final variant in CheckoutVariant.values) {
-      testWidgets('guest checkout ${variant.name} on ${phone.name}', (tester) async {
-        Directory(_outputDirectory).createSync(recursive: true);
-        await _pumpCheckout(tester, phone, variant);
+      for (final journey in _Journey.values) {
+        testWidgets('${journey.name} checkout ${variant.name} on ${phone.name}', (tester) async {
+          Directory(_outputDirectory).createSync(recursive: true);
+          await _pumpCheckout(tester, phone, variant, journey);
 
-        int taps = 0;
-        int typedCharacters = 0;
-        int screens = 1;
-        final prefix = '${phone.name}-${variant.name}';
+          int taps = 0;
+          int typedCharacters = 0;
+          int screens = 1;
+          final isGuest = journey != _Journey.loggedIn;
+          final prefix = '${phone.name}-${variant.name}-${journey.name}';
 
-        Future<void> tapText(String text) async {
-          final finder = find.textContaining(text).last;
-          await tester.ensureVisible(finder);
-          await tester.tap(finder);
-          taps++;
-          await _settle(tester);
-        }
+          Future<void> tapText(String text) async {
+            final finder = find.textContaining(text).last;
+            await tester.ensureVisible(finder);
+            await tester.tap(finder);
+            taps++;
+            await _settle(tester);
+          }
 
-        await _snapshot(tester, '$prefix-1-start');
+          await _snapshot(tester, '$prefix-1-start');
 
-        final fields = find.byType(TextFormField);
-        expect(fields, findsNWidgets(_guestValues.length));
+          final fields = find.byType(TextFormField);
 
-        for (int index = 0; index < _guestValues.length; index++) {
-          await tester.ensureVisible(fields.at(index));
-          await tester.tap(fields.at(index));
-          taps++;
-          await tester.enterText(fields.at(index), _guestValues[index]);
-          typedCharacters += _guestValues[index].length;
-          await tester.pump(const Duration(milliseconds: 200));
-        }
+          if (isGuest) {
+            expect(fields, findsNWidgets(_guestValues.length));
 
-        await _snapshot(tester, '$prefix-2-form-filled');
+            for (int index = 0; index < _guestValues.length; index++) {
+              await tester.ensureVisible(fields.at(index));
+              await tester.tap(fields.at(index));
+              taps++;
+              await tester.enterText(fields.at(index), _guestValues[index]);
+              typedCharacters += _guestValues[index].length;
+              await tester.pump(const Duration(milliseconds: 200));
+            }
+          }
 
-        if (variant == CheckoutVariant.stepped) {
-          await tapText('DALEJ: DOSTAWA');
-          screens++;
-          await _snapshot(tester, '$prefix-3-delivery');
-          await tapText('Google Express');
-          await tapText('DALEJ: PŁATNOŚĆ');
-          screens++;
-          await _snapshot(tester, '$prefix-4-payment');
-          await tapText('BLIK');
-        } else {
-          await tapText('Google Express');
-          await tapText('BLIK');
-        }
+          if (journey == _Journey.guestWithAccount) {
+            await tapText('założyć konto');
+          }
 
-        expect(find.textContaining('ZAMAWIAM I PŁACĘ'), findsOneWidget);
-        await _snapshot(tester, '$prefix-5-ready-to-order');
+          await _snapshot(tester, '$prefix-2-form-filled');
 
-        _results.add({
-          'phone': phone.name,
-          'viewport': '${phone.width.toInt()}x${phone.height.toInt()}',
-          'variant': variant.code,
-          'screens': screens,
-          'fields': _guestValues.length,
-          'taps': taps,
-          'typedCharacters': typedCharacters,
-          'finalButtonShown': true,
+          if (variant == CheckoutVariant.stepped) {
+            await tapText(isGuest ? 'Dalej: dostawa' : 'Dalej');
+            screens++;
+            await _snapshot(tester, '$prefix-3-delivery');
+            await tapText('Google Express');
+            await tapText('Dalej: płatność');
+            screens++;
+            await _snapshot(tester, '$prefix-4-payment');
+            await tapText('BLIK');
+          } else {
+            await tapText('Google Express');
+            await tapText('BLIK');
+          }
+
+          expect(find.textContaining('Zamawiam z obowiązkiem zapłaty'), findsOneWidget);
+          await _snapshot(tester, '$prefix-5-ready-to-order');
+
+          _results.add({
+            'phone': phone.name,
+            'viewport': '${phone.width.toInt()}x${phone.height.toInt()}',
+            'variant': variant.code,
+            'journey': journey.name,
+            'screens': screens,
+            'fields': isGuest ? _guestValues.length : 0,
+            'taps': taps,
+            'typedCharacters': typedCharacters,
+            'finalButtonShown': true,
+          });
         });
-      });
+      }
     }
   }
 }
