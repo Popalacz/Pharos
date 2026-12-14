@@ -62,7 +62,7 @@ class _ReviewFormScreenState extends State<ReviewFormScreen> {
             ),
             const SizedBox(height: AppSpacing.s8),
             Text(
-              'Podziel się swoimi wrażeniami z innymi klientami.',
+              AppLocalizations.of(context)!.reviewFormIntro,
               textAlign: TextAlign.center,
               style: TextStyle(color: AppColors.textMuted),
             ),
@@ -142,11 +142,11 @@ class _ReviewFormScreenState extends State<ReviewFormScreen> {
   }
 
   String _getRatingLabel() {
-    if (_rating >= 5) return 'REWELACJA!';
-    if (_rating >= 4) return 'BARDZO DOBRZE';
-    if (_rating >= 3) return 'MOŻE BYĆ';
-    if (_rating >= 2) return 'SŁABO';
-    return 'BARDZO SŁABO';
+    if (_rating >= 5) return AppLocalizations.of(context)!.ratingExcellent;
+    if (_rating >= 4) return AppLocalizations.of(context)!.ratingVeryGood;
+    if (_rating >= 3) return AppLocalizations.of(context)!.ratingOkay;
+    if (_rating >= 2) return AppLocalizations.of(context)!.ratingPoor;
+    return AppLocalizations.of(context)!.ratingVeryPoor;
   }
 
   void _submitReview() async {

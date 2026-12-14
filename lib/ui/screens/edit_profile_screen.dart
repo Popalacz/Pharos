@@ -159,7 +159,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
     showValidationSnackBar(
       context,
-      userProvider.authError ?? 'Nie udało się zaktualizować profilu. Sprawdź wprowadzone dane.',
+      userProvider.authError ?? AppLocalizations.of(context)!.profileUpdateFailedFallback,
     );
   }
 }

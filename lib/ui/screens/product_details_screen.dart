@@ -94,7 +94,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          _buildSectionTitle('OPINIE KLIENTÓW'),
+                          _buildSectionTitle(AppLocalizations.of(context)!.customerReviewsHeading),
                           if (context.watch<UserProvider>().isLoggedIn)
                             TextButton.icon(
                               onPressed: () {
@@ -244,11 +244,11 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
   Widget _buildBadges() {
     return Row(
       children: [
-        _badge(Icons.verified_user_outlined, 'Oryginalny'),
+        _badge(Icons.verified_user_outlined, AppLocalizations.of(context)!.productBadgeOriginal),
         const SizedBox(width: AppSpacing.s12),
-        _badge(Icons.local_shipping_outlined, 'Szybka wysyłka'),
+        _badge(Icons.local_shipping_outlined, AppLocalizations.of(context)!.productBadgeFastShipping),
         const SizedBox(width: AppSpacing.s12),
-        if (_product.isLowStock) _badge(Icons.flash_on, 'Ostatnie sztuki', badgeColor: AppColors.error),
+        if (_product.isLowStock) _badge(Icons.flash_on, AppLocalizations.of(context)!.productBadgeLastItems, badgeColor: AppColors.error),
       ],
     );
   }
@@ -272,9 +272,9 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
   Widget _buildTechnicalDetails() {
     return Column(
       children: [
-        _detailRow('Nr referencyjny', _product.reference),
-        _detailRow('Dostępność', _product.isAvailable ? 'W magazynie' : (_product.availableLaterLabel.isNotEmpty ? _product.availableLaterLabel : 'Na zamówienie')),
-        _detailRow('Minimalna ilość', _product.minimalQuantity.toString()),
+        _detailRow(AppLocalizations.of(context)!.productDetailReference, _product.reference),
+        _detailRow(AppLocalizations.of(context)!.productDetailAvailability, _product.isAvailable ? AppLocalizations.of(context)!.productDetailInStock : (_product.availableLaterLabel.isNotEmpty ? _product.availableLaterLabel : AppLocalizations.of(context)!.productDetailOnOrder)),
+        _detailRow(AppLocalizations.of(context)!.productDetailMinimumQuantity, _product.minimalQuantity.toString()),
       ],
     );
   }
