@@ -1,6 +1,7 @@
 // Simulates checkout on two phone sizes (Pixel 7, iPhone 13) for both checkout variants and three journeys.
 // Drives the real CheckoutScreen on mock data, counts the user's actions and saves screenshots and a JSON summary.
-// Also runs Flutter accessibility guidelines (tap target size, labels, contrast) on the first screen of each variant.
+// Also runs Flutter accessibility guidelines: tap target size, labels and contrast on the first screen of each variant,
+// tap target size and labels on the later steps of the stepped variant and with validation errors shown.
 // Requires locally ApiConfig.forceMockData = true.
 // Run: SHOT_OUT=out FLUTTER_FONTS=<flutter>/bin/cache/artifacts/material_fonts flutter test tool/phones_test.dart
 // This is a widget-test simulation, not a recording from a device.
@@ -244,18 +245,67 @@ void main() {
     }
   }
 
+  // The contrast rule also reads semantics nodes that are in the tree but not painted (inactive steps, content scrolled
+  // out of view) and reports them as low contrast, so it is checked only on the first screen of each variant.
+  Future<void> expectAccessible(WidgetTester tester, {bool checkContrast = true}) async {
+    await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+    await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
+    await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+    if (checkContrast) await expectLater(tester, meetsGuideline(textContrastGuideline));
+  }
+
+  Future<void> tapVisibleText(WidgetTester tester, String text) async {
+    final finder = find.textContaining(text).last;
+    await tester.ensureVisible(finder);
+    await tester.tap(finder);
+    await _settle(tester);
+  }
+
+  Future<void> fillGuestForm(WidgetTester tester) async {
+    final fields = find.byType(TextFormField);
+
+    for (int index = 0; index < _guestValues.length; index++) {
+      await tester.ensureVisible(fields.at(index));
+      await tester.enterText(fields.at(index), _guestValues[index]);
+      await tester.pump(const Duration(milliseconds: 200));
+    }
+  }
+
   for (final variant in CheckoutVariant.values) {
     for (final journey in [_Journey.guest, _Journey.loggedIn]) {
       testWidgets('accessibility ${variant.name} ${journey.name}', (tester) async {
         final handle = tester.ensureSemantics();
         await _pumpCheckout(tester, _phones.first, variant, journey);
 
-        await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
-        await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
-        await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
-        await expectLater(tester, meetsGuideline(textContrastGuideline));
+        await expectAccessible(tester);
         handle.dispose();
       });
     }
+  }
+
+  testWidgets('accessibility stepped delivery and payment steps', (tester) async {
+    final handle = tester.ensureSemantics();
+    await _pumpCheckout(tester, _phones.first, CheckoutVariant.stepped, _Journey.guest);
+    await fillGuestForm(tester);
+
+    await tapVisibleText(tester, 'Dalej: dostawa');
+    await expectAccessible(tester, checkContrast: false);
+
+    await tapVisibleText(tester, 'Google Express');
+    await tapVisibleText(tester, 'Dalej: płatność');
+    await expectAccessible(tester, checkContrast: false);
+    handle.dispose();
+  });
+
+  for (final variant in CheckoutVariant.values) {
+    testWidgets('accessibility validation errors ${variant.name}', (tester) async {
+      final handle = tester.ensureSemantics();
+      await _pumpCheckout(tester, _phones.first, variant, _Journey.guest);
+
+      await tapVisibleText(tester, 'Uzupełnij');
+      expect(find.textContaining('Uzupełnij'), findsWidgets);
+      await expectAccessible(tester, checkContrast: false);
+      handle.dispose();
+    });
   }
 }
