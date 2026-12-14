@@ -67,13 +67,30 @@ class AnalyticsService {
         {'reason': reason, 'field_count': ?fieldCount},
       );
 
-  Future<void> logPurchase(String transactionId, double value, {String currency = 'PLN', bool isGuest = false}) =>
-      _log('purchase', {
+  /// [checkoutDuration] is the time between opening the checkout screen and placing the order.
+  Future<void> logPurchase(
+    String transactionId,
+    double value, {
+    String currency = 'PLN',
+    bool isGuest = false,
+    Duration? checkoutDuration,
+  }) =>
+      _log('purchase', purchaseParameters(transactionId, value, currency, isGuest, checkoutDuration));
+
+  static Map<String, Object> purchaseParameters(
+    String transactionId,
+    double value,
+    String currency,
+    bool isGuest,
+    Duration? checkoutDuration,
+  ) =>
+      {
         'transaction_id': transactionId,
         'value': value,
         'currency': currency,
         'is_guest': isGuest ? 1 : 0,
-      });
+        'checkout_duration_s': ?checkoutDuration?.inSeconds,
+      };
 
   Future<void> logAccountCreatedAfterPurchase(String transactionId) =>
       _log('account_created_after_purchase', {'transaction_id': transactionId});

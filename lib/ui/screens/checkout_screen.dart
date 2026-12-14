@@ -61,6 +61,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   int _step = 0;
 
   final _guest = GuestFormController();
+  final Stopwatch _checkoutTimer = Stopwatch()..start();
   final _voucherController = TextEditingController();
 
   List<CarrierModel>? _carriers;
@@ -877,6 +878,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               totalAmount,
               currency: loc.currentCurrency?.isoCode ?? 'PLN',
               isGuest: user == null,
+              checkoutDuration: _checkoutTimer.elapsed,
             );
             if (user == null && _createAccount) _analytics.logAccountCreatedAfterPurchase(orderReference);
             cart.clear();
