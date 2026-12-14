@@ -99,6 +99,7 @@ flutter:
 
   assets:
     - assets/mock/products_api_response.json
+    - assets/demo/
     - logo.png
 
   # To add assets to your application, add an assets section, like this:

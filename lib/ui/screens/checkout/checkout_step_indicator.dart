@@ -75,7 +75,7 @@ class CheckoutStepIndicator extends StatelessWidget {
               ),
               alignment: Alignment.center,
               child: done
-                  ? const Icon(Icons.check_rounded, size: 18, color: AppColors.text)
+                  ? Icon(Icons.check_rounded, size: 18, color: AppColors.text)
                   : Text(
                       '${index + 1}',
                       style: TextStyle(

@@ -1,3 +1,5 @@
+
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:pharos/core/theme/app_spacing.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -5,6 +7,7 @@ import 'package:provider/provider.dart';
 import 'package:pharos/core/providers/localization_provider.dart';
 import 'package:pharos/core/providers/settings_provider.dart';
 import 'package:pharos/core/theme/app_colors.dart';
+import 'package:pharos/ui/widgets/osm_tile_map.dart';
 import 'package:pharos/core/constants/pharos_layout.dart';
 import 'package:pharos/l10n/app_localizations.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -77,8 +80,8 @@ class ContactScreen extends StatelessWidget {
             if (openingHours.isNotEmpty) ...[
               Text(
                 l10n.openingHours,
-                style: const TextStyle(
-                  color: AppColors.border,
+                style: TextStyle(
+                  color: AppColors.textSecondary,
                   fontWeight: FontWeight.bold,
                   fontSize: 12,
                   letterSpacing: 1.5,
@@ -97,7 +100,7 @@ class ContactScreen extends StatelessWidget {
                 padding: const EdgeInsets.only(top: 24),
                 child: Text(
                   l10n.contactUnavailable,
-                  style: TextStyle(color: AppColors.text.withOpacity(0.5)),
+                  style: TextStyle(color: AppColors.textSecondary),
                 ),
               ),
           ],
@@ -127,12 +130,12 @@ class ContactScreen extends StatelessWidget {
           const SizedBox(height: AppSpacing.s16),
           Text(
             settings.storeName,
-            style: const TextStyle(color: AppColors.text, fontSize: 24, fontWeight: FontWeight.w900),
+            style: TextStyle(color: AppColors.text, fontSize: 24, fontWeight: FontWeight.w900),
           ),
           const SizedBox(height: AppSpacing.s4),
           Text(
             l10n.officialMobileApp,
-            style: TextStyle(color: AppColors.text.withOpacity(0.3), fontSize: 14),
+            style: TextStyle(color: AppColors.textMuted, fontSize: 14),
           ),
         ],
       ),
@@ -149,7 +152,7 @@ class ContactScreen extends StatelessWidget {
         shape: BoxShape.circle,
         border: Border.all(color: AppColors.accent.withOpacity(0.2)),
       ),
-      child: const Icon(Icons.storefront_rounded, size: 40, color: AppColors.accentText),
+      child: Icon(Icons.storefront_rounded, size: 40, color: AppColors.accentText),
     );
   }
 
@@ -165,7 +168,7 @@ class ContactScreen extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
-          color: const Color(0xFF1A1A1A),
+          color: AppColors.surface,
           borderRadius: BorderRadius.circular(20),
           border: Border.all(color: AppColors.text.withOpacity(0.05)),
         ),
@@ -187,7 +190,7 @@ class ContactScreen extends StatelessWidget {
                   Text(
                     title,
                     style: TextStyle(
-                      color: AppColors.text.withOpacity(0.3),
+                      color: AppColors.textMuted,
                       fontSize: 12,
                       fontWeight: FontWeight.bold,
                       letterSpacing: 1,
@@ -196,13 +199,13 @@ class ContactScreen extends StatelessWidget {
                   const SizedBox(height: AppSpacing.s4),
                   Text(
                     value,
-                    style: const TextStyle(color: AppColors.text, fontSize: 15, fontWeight: FontWeight.w600),
+                    style: TextStyle(color: AppColors.text, fontSize: 15, fontWeight: FontWeight.w600),
                   ),
                 ],
               ),
             ),
             if (onTap != null)
-              const Icon(Icons.arrow_forward_ios_rounded, size: 14, color: AppColors.divider),
+              Icon(Icons.arrow_forward_ios_rounded, size: 14, color: AppColors.divider),
           ],
         ),
       ),
@@ -218,8 +221,8 @@ class ContactScreen extends StatelessWidget {
       children: [
         Text(
           l10n.followUs,
-          style: const TextStyle(
-            color: AppColors.border,
+          style: TextStyle(
+            color: AppColors.textSecondary,
             fontWeight: FontWeight.bold,
             fontSize: 12,
             letterSpacing: 1.5,
@@ -262,7 +265,7 @@ class ContactScreen extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: const Color(0xFF151515),
+        color: AppColors.fill,
         borderRadius: BorderRadius.circular(20),
       ),
       child: Column(
@@ -274,11 +277,11 @@ class ContactScreen extends StatelessWidget {
               children: [
                 Text(
                   entry.day,
-                  style: TextStyle(color: AppColors.text.withOpacity(0.6), fontSize: 13),
+                  style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
                 ),
                 Text(
                   entry.time,
-                  style: const TextStyle(color: AppColors.text, fontWeight: FontWeight.bold, fontSize: 13),
+                  style: TextStyle(color: AppColors.text, fontWeight: FontWeight.bold, fontSize: 13),
                 ),
               ],
             ),
@@ -322,18 +325,21 @@ class _ContactMapSection extends StatelessWidget {
           borderRadius: BorderRadius.circular(20),
           child: SizedBox(
             height: 220,
-            child: GoogleMap(
-              initialCameraPosition: CameraPosition(target: storeLocation, zoom: 15),
-              markers: {
-                Marker(
-                  markerId: const MarkerId('store'),
-                  position: storeLocation,
-                  infoWindow: InfoWindow(title: storeName),
-                ),
-              },
-              zoomControlsEnabled: false,
-              myLocationButtonEnabled: false,
-            ),
+            // The Google Maps web SDK needs an API key script; without it the map crashes the screen.
+            child: kIsWeb
+                ? OsmTileMap(latitude: latitude, longitude: longitude)
+                : GoogleMap(
+                    initialCameraPosition: CameraPosition(target: storeLocation, zoom: 15),
+                    markers: {
+                      Marker(
+                        markerId: const MarkerId('store'),
+                        position: storeLocation,
+                        infoWindow: InfoWindow(title: storeName),
+                      ),
+                    },
+                    zoomControlsEnabled: false,
+                    myLocationButtonEnabled: false,
+                  ),
           ),
         ),
         const SizedBox(height: AppSpacing.s12),
@@ -346,7 +352,7 @@ class _ContactMapSection extends StatelessWidget {
               await launchUrl(uri, mode: LaunchMode.externalApplication);
             }
           },
-          icon: const Icon(Icons.map_outlined, color: AppColors.accentText),
+          icon: Icon(Icons.map_outlined, color: AppColors.accentText),
           label: Text(l10n.openInMaps),
         ),
       ],

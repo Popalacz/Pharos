@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:lottie/lottie.dart';
+import 'package:pharos/ui/widgets/animated_illustration.dart';
 import '../../core/constants/pharos_layout.dart';
 import '../../core/theme/app_colors.dart';
 import 'pharos_button.dart';
@@ -16,16 +16,7 @@ class CatalogEmptyState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Lottie.network(
-              'https://assets10.lottiefiles.com/packages/lf20_dmw3t0vg.json',
-              height: 150,
-              repeat: true,
-              errorBuilder: (context, error, stackTrace) => Icon(
-                Icons.inventory_2_outlined,
-                size: 64,
-                color: AppColors.text.withValues(alpha: 0.35),
-              ),
-            ),
+            AnimatedIllustration(icon: Icons.inventory_2_outlined, color: AppColors.accentText, size: 110),
             const SizedBox(height: PharosLayout.spaceMd),
             Text(
               AppLocalizations.of(context)!.noProductsTitle,
@@ -40,7 +31,7 @@ class CatalogEmptyState extends StatelessWidget {
               'W tej kategorii nie ma obecnie żadnych dostępnych produktów. Zapraszamy wkrótce!',
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: AppColors.text.withValues(alpha: 0.5),
+                    color: AppColors.textSecondary,
                     height: 1.5,
                   ),
             ),
@@ -72,7 +63,7 @@ class CatalogNoSearchResults extends StatelessWidget {
             Icon(
               Icons.manage_search_rounded,
               size: 64,
-              color: AppColors.text.withValues(alpha: 0.35),
+              color: AppColors.textMuted,
             ),
             const SizedBox(height: PharosLayout.spaceMd),
             Text(
@@ -87,7 +78,7 @@ class CatalogNoSearchResults extends StatelessWidget {
               'Dla zapytania „$query” nie znaleziono produktów.',
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: AppColors.text.withValues(alpha: 0.72),
+                    color: AppColors.textSecondary,
                     height: 1.35,
                   ),
             ),

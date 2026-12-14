@@ -48,7 +48,7 @@ class LocalizationSelector extends StatelessWidget {
       onTap: () => _showLanguageDialog(context, loc),
       child: Row(
         children: [
-          const Icon(Icons.language, size: 16, color: AppColors.accentText),
+          Icon(Icons.language, size: 16, color: AppColors.accentText),
           const SizedBox(width: AppSpacing.s8),
           Text(
             loc.currentLanguage?.isoCode.toUpperCase() ?? '--',
@@ -64,7 +64,7 @@ class LocalizationSelector extends StatelessWidget {
       onTap: () => _showCurrencyDialog(context, loc),
       child: Row(
         children: [
-          const Icon(Icons.payments_outlined, size: 16, color: AppColors.accentText),
+          Icon(Icons.payments_outlined, size: 16, color: AppColors.accentText),
           const SizedBox(width: AppSpacing.s8),
           Text(
             loc.currentCurrency?.isoCode ?? '--',
@@ -80,7 +80,7 @@ class LocalizationSelector extends StatelessWidget {
       context: context,
       builder: (context) => AlertDialog(
         title: Text(AppLocalizations.of(context)!.chooseLanguage),
-        backgroundColor: const Color(0xFF1A1A1A),
+        backgroundColor: AppColors.surface,
         content: SizedBox(
           width: double.maxFinite,
           child: ListView.builder(
@@ -89,8 +89,8 @@ class LocalizationSelector extends StatelessWidget {
             itemBuilder: (context, index) {
               final lang = loc.languages[index];
               return ListTile(
-                title: Text(lang.name, style: const TextStyle(color: AppColors.text)),
-                trailing: loc.currentLanguage?.id == lang.id ? const Icon(Icons.check, color: AppColors.accentText) : null,
+                title: Text(lang.name, style: TextStyle(color: AppColors.text)),
+                trailing: loc.currentLanguage?.id == lang.id ? Icon(Icons.check, color: AppColors.accentText) : null,
                 onTap: () {
                   loc.setLanguage(lang);
                   Navigator.pop(context);
@@ -108,7 +108,7 @@ class LocalizationSelector extends StatelessWidget {
       context: context,
       builder: (context) => AlertDialog(
         title: Text(AppLocalizations.of(context)!.chooseCurrency),
-        backgroundColor: const Color(0xFF1A1A1A),
+        backgroundColor: AppColors.surface,
         content: SizedBox(
           width: double.maxFinite,
           child: ListView.builder(
@@ -117,8 +117,8 @@ class LocalizationSelector extends StatelessWidget {
             itemBuilder: (context, index) {
               final curr = loc.currencies[index];
               return ListTile(
-                title: Text('${curr.name} (${curr.symbol})', style: const TextStyle(color: AppColors.text)),
-                trailing: loc.currentCurrency?.id == curr.id ? const Icon(Icons.check, color: AppColors.accentText) : null,
+                title: Text('${curr.name} (${curr.symbol})', style: TextStyle(color: AppColors.text)),
+                trailing: loc.currentCurrency?.id == curr.id ? Icon(Icons.check, color: AppColors.accentText) : null,
                 onTap: () {
                   loc.setCurrency(curr);
                   Navigator.pop(context);

@@ -38,9 +38,23 @@ inzynierka/    # materiały do pracy dyplomowej
 
 1. `flutter pub get`
 2. Skonfiguruj adres sklepu i klucz w `lib/core/api/api_config.dart` oraz `GOOGLE_SERVER_CLIENT_ID` przez `--dart-define` (dodaj SHA-1 w Firebase).
-3. `flutter run`
+3. Linki do stron prawnych sklepu w kasie podaj przez `--dart-define`: `TERMS_URL`, `PRIVACY_URL`, `WITHDRAWAL_URL`. Bez nich kasa pokazuje tylko tekst informacyjny, bez linków.
+4. `flutter run`
+
+Analityka i raporty błędów (Firebase) są domyślnie wyłączone. Włączają się dopiero po zgodzie użytkownika, którą aplikacja pyta przy pierwszym uruchomieniu i którą można zmienić w profilu.
 
 Moduł `pharosapi` w wersji 1.0.2 lub nowszej musi być wdrożony **przed** aplikacją, bo aplikacja zakłada uwierzytelnianie tokenem po stronie serwera.
+
+## Prezentacja (demo)
+
+Tryb demo działa bez internetu i bez backendu PrestaShop. Wszystkie odpowiedzi API są symulowane w pamięci (`lib/core/demo/`), a koszyk, zamówienia i adresy znikają po odświeżeniu strony. Firebase, powiadomienia, lokalna baza i deeplinki są w tym trybie wyłączone. Zgoda na analitykę nadal się pokazuje.
+
+```bash
+tool/run-demo.sh          # flutter run w Chrome (hot reload)
+tool/run-demo.sh build    # flutter build web i serwowanie na http://localhost:8080 (PORT=9000 zmienia port)
+```
+
+To samo ręcznie: `flutter run -d chrome --dart-define=PHAROS_DEMO=true`. Gdy Flutter nie widzi Chrome, ustaw `CHROME_EXECUTABLE=/usr/bin/google-chrome` albo użyj `--web-browser-flag`. Kod rabatowy w demo: `DEMO10`. Logowanie przyjmuje dowolny e-mail i hasło. Zdjęcia demo odtworzysz poleceniem `python3 -I tool/generate_demo_images.py`.
 
 ## Testy
 

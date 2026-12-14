@@ -53,10 +53,10 @@ class SearchFilterDrawer extends StatelessWidget {
                 child: ElevatedButton(
                   onPressed: () => Navigator.pop(context),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.black,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                    backgroundColor: AppColors.accent,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                   ),
-                  child: Text(AppLocalizations.of(context)!.showResults, style: TextStyle(color: AppColors.text, fontWeight: FontWeight.bold)),
+                  child: Text(AppLocalizations.of(context)!.showResults, style: TextStyle(color: AppColors.onAccent, fontWeight: FontWeight.bold)),
                 ),
               ),
             )
@@ -71,7 +71,7 @@ class SearchFilterDrawer extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SizedBox(height: AppSpacing.s24),
-        Text(group.name.toUpperCase(), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, letterSpacing: 1, color: AppColors.textMuted)),
+        Text(group.name.toUpperCase(), style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13, letterSpacing: 1, color: AppColors.textMuted)),
         const SizedBox(height: AppSpacing.s12),
         Wrap(
           spacing: 12,
@@ -104,17 +104,20 @@ class SearchFilterDrawer extends StatelessWidget {
         ],
       ),
       selected: isSelected,
+      showCheckmark: false,
       onSelected: (selected) => provider.toggleFilter(groupId, value.id),
-      selectedColor: AppColors.accentText.withOpacity(0.2),
+      selectedColor: AppColors.accent,
+      backgroundColor: Colors.transparent,
       labelStyle: TextStyle(
-        color: isSelected ? AppColors.accentText : AppColors.black,
-        fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+        color: isSelected ? AppColors.onAccent : AppColors.text,
+        fontSize: 14,
+        fontWeight: FontWeight.w500,
       ),
+      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(8),
-        side: BorderSide(color: isSelected ? AppColors.accentText : AppColors.border),
+        borderRadius: BorderRadius.circular(22),
+        side: BorderSide(color: isSelected ? Colors.transparent : AppColors.inputBorder),
       ),
-      backgroundColor: AppColors.text,
     );
   }
 }

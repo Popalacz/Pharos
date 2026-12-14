@@ -23,15 +23,15 @@ class PharosNavigationDrawer extends StatelessWidget {
     final settings = context.watch<SettingsProvider>().settings;
 
     return Drawer(
-      backgroundColor: const Color(0xFF121212),
+      backgroundColor: AppColors.background,
       child: SafeArea(
         child: ListView(
           padding: EdgeInsets.zero,
           children: [
             DrawerHeader(
               padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
-              decoration: const BoxDecoration(
-                color: Color(0xFF1A1A1A),
+              decoration: BoxDecoration(
+                color: AppColors.surface,
                 border: Border(
                   bottom: BorderSide(color: AppColors.accentText, width: 2),
                 ),
@@ -42,7 +42,7 @@ class PharosNavigationDrawer extends StatelessWidget {
                 children: [
                   Text(
                     settings.storeName.toUpperCase(),
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: AppColors.text,
                       fontWeight: FontWeight.w900,
                       fontSize: 24,
@@ -52,7 +52,7 @@ class PharosNavigationDrawer extends StatelessWidget {
                   const SizedBox(height: AppSpacing.s8),
                   Text(
                     l10n.drawerTagline,
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: AppColors.textSecondary,
                       fontSize: 12,
                     ),
@@ -79,7 +79,7 @@ class PharosNavigationDrawer extends StatelessWidget {
               Navigator.pop(context);
               Navigator.push(context, MaterialPageRoute(builder: (_) => const LocalizationSettingsScreen()));
             }),
-            const Divider(color: AppColors.divider, height: 32),
+            Divider(color: AppColors.divider, height: 32),
             _buildMenuItem(context, Icons.refresh_rounded, l10n.drawerRefreshStore, () {
               Navigator.pop(context);
               onRefreshCatalog();
@@ -93,7 +93,7 @@ class PharosNavigationDrawer extends StatelessWidget {
   Widget _buildMenuItem(BuildContext context, IconData icon, String title, VoidCallback onTap, {Color? iconColor}) {
     return ListTile(
       leading: Icon(icon, color: iconColor ?? AppColors.textSecondary),
-      title: Text(title, style: const TextStyle(color: AppColors.text, fontWeight: FontWeight.w600)),
+      title: Text(title, style: TextStyle(color: AppColors.text, fontWeight: FontWeight.w600)),
       onTap: onTap,
       hoverColor: AppColors.accentText.withOpacity(0.1),
     );

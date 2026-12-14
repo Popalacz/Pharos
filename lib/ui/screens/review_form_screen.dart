@@ -53,7 +53,7 @@ class _ReviewFormScreenState extends State<ReviewFormScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-            const Icon(Icons.rate_review_outlined, size: 80, color: AppColors.accentText),
+            Icon(Icons.rate_review_outlined, size: 80, color: AppColors.accentText),
             const SizedBox(height: AppSpacing.s24),
             Text(
               AppLocalizations.of(context)!.reviewHeading,
@@ -61,10 +61,10 @@ class _ReviewFormScreenState extends State<ReviewFormScreen> {
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, letterSpacing: 1),
             ),
             const SizedBox(height: AppSpacing.s8),
-            const Text(
+            Text(
               'Podziel się swoimi wrażeniami z innymi klientami.',
               textAlign: TextAlign.center,
-              style: TextStyle(color: AppColors.textDisabled),
+              style: TextStyle(color: AppColors.textMuted),
             ),
             const SizedBox(height: AppSpacing.s48),
             
@@ -88,7 +88,7 @@ class _ReviewFormScreenState extends State<ReviewFormScreen> {
             ),
             Text(
               _getRatingLabel(),
-              style: const TextStyle(color: AppColors.accentText, fontWeight: FontWeight.bold, fontSize: 16),
+              style: TextStyle(color: AppColors.accentText, fontWeight: FontWeight.bold, fontSize: 16),
             ),
             
             const SizedBox(height: AppSpacing.s40),
@@ -97,23 +97,23 @@ class _ReviewFormScreenState extends State<ReviewFormScreen> {
               controller: _commentController,
               maxLines: 5,
               validator: (value) => FormValidation.commentField(value),
-              style: const TextStyle(color: AppColors.text),
+              style: TextStyle(color: AppColors.text),
               decoration: InputDecoration(
                 hintText: AppLocalizations.of(context)!.reviewPlaceholder,
-                hintStyle: const TextStyle(color: AppColors.divider),
+                hintStyle: TextStyle(color: AppColors.textMuted),
                 filled: true,
-                fillColor: AppColors.text.withOpacity(0.05),
+                fillColor: AppColors.fill,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(16),
                   borderSide: BorderSide.none,
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(16),
-                  borderSide: const BorderSide(color: AppColors.accentText),
+                  borderSide: BorderSide(color: AppColors.accentText),
                 ),
                 errorBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(16),
-                  borderSide: const BorderSide(color: AppColors.error),
+                  borderSide: BorderSide(color: AppColors.error),
                 ),
               ),
             ),
@@ -130,7 +130,7 @@ class _ReviewFormScreenState extends State<ReviewFormScreen> {
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                 ),
                 child: _isSubmitting 
-                  ? const CircularProgressIndicator(color: AppColors.text)
+                  ? CircularProgressIndicator(color: AppColors.text)
                   : Text(AppLocalizations.of(context)!.submitReview, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
               ),
             ),
@@ -193,12 +193,12 @@ class _ReviewFormScreenState extends State<ReviewFormScreen> {
     if (mounted) {
       if (isSuccess) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(AppLocalizations.of(context)!.reviewThanks), backgroundColor: AppColors.success),
+          SnackBar(content: Text(AppLocalizations.of(context)!.reviewThanks), backgroundColor: AppColors.successFill),
         );
         Navigator.pop(context);
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(AppLocalizations.of(context)!.reviewSendError), backgroundColor: AppColors.error),
+          SnackBar(content: Text(AppLocalizations.of(context)!.reviewSendError), backgroundColor: AppColors.errorFill),
         );
       }
     }

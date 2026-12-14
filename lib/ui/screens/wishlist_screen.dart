@@ -1,12 +1,13 @@
 import 'package:pharos/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
+import 'package:pharos/core/navigation/main_tab_controller.dart';
 import 'package:pharos/core/theme/app_spacing.dart';
 import 'package:provider/provider.dart';
 import 'package:pharos/core/providers/wishlist_provider.dart';
 import 'package:pharos/ui/widgets/product_shimmer.dart';
 import 'package:pharos/ui/widgets/pharos_product_card.dart';
 import 'package:pharos/ui/widgets/pharos_button.dart';
-import 'package:lottie/lottie.dart';
+import 'package:pharos/ui/widgets/animated_illustration.dart';
 import 'package:pharos/l10n/app_localizations.dart';
 
 class WishlistScreen extends StatelessWidget {
@@ -17,7 +18,7 @@ class WishlistScreen extends StatelessWidget {
     final wishlistProvider = context.watch<WishlistProvider>();
 
     return Scaffold(
-      backgroundColor: const Color(0xFF0F0F0F),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -31,7 +32,7 @@ class WishlistScreen extends StatelessWidget {
               : RefreshIndicator(
                   onRefresh: () => wishlistProvider.fetchWishlist(),
                   color: AppColors.accentText,
-                  backgroundColor: const Color(0xFF1A1A1A),
+                  backgroundColor: AppColors.surface,
                   child: GridView.builder(
                     padding: const EdgeInsets.all(16),
                     physics: const BouncingScrollPhysics(),
@@ -58,27 +59,21 @@ class WishlistScreen extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Lottie.network(
-              'https://assets1.lottiefiles.com/packages/lf20_v7v9z8zv.json',
-              height: 200,
-              repeat: true,
-              errorBuilder: (context, error, stackTrace) => Icon(Icons.favorite_border, size: 80, color: AppColors.text.withOpacity(0.1)),
-            ),
+            AnimatedIllustration(icon: Icons.favorite_border, color: AppColors.accentText, size: 140),
             const SizedBox(height: AppSpacing.s32),
             Text(AppLocalizations.of(context)!.wishlistEmpty, style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: AppColors.text, letterSpacing: 1)),
             const SizedBox(height: AppSpacing.s12),
             Text(
               'Zapisuj produkty, które Ci się podobają, aby wrócić do nich w dowolnym momencie.',
               textAlign: TextAlign.center,
-              style: TextStyle(color: AppColors.text.withOpacity(0.4), fontSize: 15, height: 1.5),
+              style: TextStyle(color: AppColors.textMuted, fontSize: 15, height: 1.5),
             ),
             const SizedBox(height: AppSpacing.s40),
             PharosButton(
               label: AppLocalizations.of(context)!.startDiscovering,
               onPressed: () {
-                if (Navigator.canPop(context)) {
-                  Navigator.pop(context);
-                }
+                Navigator.of(context).popUntil((route) => route.isFirst);
+                MainTabController.goTo(MainTabController.homeTab);
               },
             ),
           ],

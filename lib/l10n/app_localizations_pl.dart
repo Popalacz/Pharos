@@ -83,7 +83,7 @@ class AppLocalizationsPl extends AppLocalizations {
       'Właśnie ulepszamy nasz sklep, aby zakupy były jeszcze przyjemniejsze. Wróć do nas za chwilę!';
 
   @override
-  String get checkAgain => 'SPRAWDŹ PONOWNIE';
+  String get checkAgain => 'Sprawdź ponownie';
 
   @override
   String get updateRequiredTitle => 'WYMAGANA AKTUALIZACJA';
@@ -93,13 +93,13 @@ class AppLocalizationsPl extends AppLocalizations {
       'Twoja wersja aplikacji jest nieaktualna. Aby kontynuować zakupy, pobierz najnowszą wersję z oficjalnego sklepu.';
 
   @override
-  String get downloadUpdate => 'POBIERZ AKTUALIZACJĘ';
+  String get downloadUpdate => 'Pobierz aktualizację';
 
   @override
   String get myProfile => 'MÓJ PROFIL';
 
   @override
-  String get drawerTagline => 'Premium E-commerce Experience';
+  String get drawerTagline => 'Zakupy w stylu premium';
 
   @override
   String get drawerHome => 'Strona główna';
@@ -121,6 +121,13 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get calendarLoadError => 'Nie udało się wczytać kalendarza.';
+
+  @override
+  String get calendarOpenExternal => 'Otwórz kalendarz w przeglądarce';
+
+  @override
+  String get calendarWebMessage =>
+      'Kalendarz wydarzeń otworzy się w nowej karcie przeglądarki.';
 
   @override
   String get retry => 'Spróbuj ponownie';
@@ -162,14 +169,14 @@ class AppLocalizationsPl extends AppLocalizations {
       'Sprawdź połączenie z internetem i spróbuj ponownie.';
 
   @override
-  String get tryAgain => 'SPRÓBUJ PONOWNIE';
+  String get tryAgain => 'Spróbuj ponownie';
 
   @override
   String get cartEmptyMessage =>
       'Wygląda na to, że jeszcze nic nie wybrałeś. Twoje wymarzone produkty czekają!';
 
   @override
-  String get startShopping => 'ZACZNIJ ZAKUPY';
+  String get startShopping => 'Zacznij zakupy';
 
   @override
   String get freeShippingUnlocked => 'Darmowa dostawa odblokowana!';
@@ -186,7 +193,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get shipping => 'Dostawa';
 
   @override
-  String get checkoutButton => 'PRZEJDŹ DO KASY';
+  String get checkoutButton => 'Przejdź do kasy';
 
   @override
   String get voucherLabel => 'Kod rabatowy';
@@ -213,13 +220,13 @@ class AppLocalizationsPl extends AppLocalizations {
   String get editAddress => 'Edytuj adres';
 
   @override
-  String get saveAddressButton => 'ZAPISZ ADRES';
+  String get saveAddressButton => 'Zapisz adres';
 
   @override
   String get chooseAddress => 'Wybierz adres';
 
   @override
-  String get addNewAddressButton => 'DODAJ NOWY ADRES';
+  String get addNewAddressButton => 'Dodaj nowy adres';
 
   @override
   String get editProfileTitle => 'EDYTUJ PROFIL';
@@ -231,7 +238,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get lastName => 'Nazwisko';
 
   @override
-  String get saveChangesButton => 'ZAPISZ ZMIANY';
+  String get saveChangesButton => 'Zapisz zmiany';
 
   @override
   String get profileUpdated => 'Profil zaktualizowany!';
@@ -246,10 +253,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get deleteAddress => 'Usuń adres';
 
   @override
-  String get cancelButton => 'ANULUJ';
+  String get cancelButton => 'Anuluj';
 
   @override
-  String get deleteButton => 'USUŃ';
+  String get deleteButton => 'Usuń';
 
   @override
   String get regionalSettings => 'Ustawienia regionalne';
@@ -264,7 +271,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get wishlistEmpty => 'TWOJA LISTA JEST PUSTA';
 
   @override
-  String get startDiscovering => 'ZACZNIJ ODKRYWAĆ';
+  String get startDiscovering => 'Zacznij odkrywać';
 
   @override
   String get orderSuccessTitle => 'SUKCES!';
@@ -276,7 +283,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get paidBadge => 'OPŁACONE';
 
   @override
-  String get continueShopping => 'KONTYNUUJ ZAKUPY';
+  String get continueShopping => 'Kontynuuj zakupy';
 
   @override
   String get warehouseMarker => 'Magazyn Pharos';
@@ -324,13 +331,13 @@ class AppLocalizationsPl extends AppLocalizations {
   String get rateProductsQuestion => 'JAK OCENIASZ PRODUKTY?';
 
   @override
-  String get addReviewButton => 'DODAJ OPINIĘ';
+  String get addReviewButton => 'Dodaj opinię';
 
   @override
   String get technicalHelp => 'POMOC TECHNICZNA';
 
   @override
-  String get askQuestionButton => 'ZADAJ PYTANIE';
+  String get askQuestionButton => 'Zadaj pytanie';
 
   @override
   String get recentSearches => 'OSTATNIE WYSZUKIWANIA';
@@ -345,7 +352,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get profileHeading => 'TWÓJ PROFIL PHAROS';
 
   @override
-  String get loginOrRegister => 'ZALOGUJ SIĘ LUB ZAŁÓŻ KONTO';
+  String get loginOrRegister => 'Zaloguj się lub załóż konto';
 
   @override
   String get orderHistory => 'HISTORIA ZAMÓWIEŃ';
@@ -387,7 +394,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get reviewHeading => 'TWOJA OPINIA JEST DLA NAS WAŻNA';
 
   @override
-  String get submitReview => 'WYŚLIJ OPINIĘ';
+  String get submitReview => 'Wyślij opinię';
 
   @override
   String get reviewThanks => 'Dziękujemy za Twoją opinię!';
@@ -396,13 +403,13 @@ class AppLocalizationsPl extends AppLocalizations {
   String get rateProduct => 'Oceń produkt';
 
   @override
-  String get addButton => 'DODAJ';
+  String get addButton => 'Dodaj';
 
   @override
-  String get buyOnOrder => 'KUP NA ZAMÓWIENIE';
+  String get buyOnOrder => 'Kup na zamówienie';
 
   @override
-  String get addToCartUpper => 'DODAJ DO KOSZYKA';
+  String get addToCartUpper => 'Dodaj do koszyka';
 
   @override
   String get addedOnOrder => 'Dodano produkt (Na zamówienie)';
@@ -411,16 +418,16 @@ class AppLocalizationsPl extends AppLocalizations {
   String get addedToCart => 'Dodano do koszyka';
 
   @override
-  String get cartUpper => 'KOSZYK';
+  String get cartUpper => 'Koszyk';
 
   @override
-  String get notifyAvailability => 'POWIADOM O DOSTĘPNOŚCI';
+  String get notifyAvailability => 'Powiadom o dostępności';
 
   @override
   String get notifySaved => 'Zapisano Cię na powiadomienie o dostępności!';
 
   @override
-  String get productUnavailable => 'PRODUKT NIEDOSTĘPNY';
+  String get productUnavailable => 'Produkt niedostępny';
 
   @override
   String get loginTitle => 'KONTO PHAROS';
@@ -429,16 +436,16 @@ class AppLocalizationsPl extends AppLocalizations {
   String get password => 'Hasło';
 
   @override
-  String get loginButton => 'ZALOGUJ SIĘ';
+  String get loginButton => 'Zaloguj się';
 
   @override
   String get orSeparator => 'LUB';
 
   @override
-  String get registerButton => 'ZAŁÓŻ KONTO';
+  String get registerButton => 'Załóż konto';
 
   @override
-  String get continueWithGoogle => 'KONTYNUUJ PRZEZ GOOGLE';
+  String get continueWithGoogle => 'Kontynuuj przez Google';
 
   @override
   String get chooseLanguage => 'Wybierz język';
@@ -447,13 +454,13 @@ class AppLocalizationsPl extends AppLocalizations {
   String get chooseCurrency => 'Wybierz walutę';
 
   @override
-  String get filtering => 'FILTROWANIE';
+  String get filtering => 'Filtry';
 
   @override
-  String get clearUpper => 'WYCZYŚĆ';
+  String get clearUpper => 'Wyczyść wszystko';
 
   @override
-  String get showResults => 'POKAŻ WYNIKI';
+  String get showResults => 'Pokaż wyniki';
 
   @override
   String get catalogFetchFailed => 'Nie udało się pobrać katalogu';
@@ -619,7 +626,7 @@ class AppLocalizationsPl extends AppLocalizations {
       'Zaloguj się, aby użyć zapisanych adresów i szybciej dokończyć zamówienie.';
 
   @override
-  String get orContinueAsGuest => 'LUB KONTYNUUJ JAKO GOŚĆ';
+  String get orContinueAsGuest => 'Lub kontynuuj jako gość';
 
   @override
   String get whereToShip => 'Gdzie mamy wysłać paczkę?';
@@ -642,22 +649,22 @@ class AppLocalizationsPl extends AppLocalizations {
       'Kod rabatowy został pomyślnie naliczony!';
 
   @override
-  String get nextDelivery => 'DALEJ: DOSTAWA';
+  String get nextDelivery => 'Dalej: dostawa';
 
   @override
-  String get nextPayment => 'DALEJ: PŁATNOŚĆ';
+  String get nextPayment => 'Dalej: płatność';
 
   @override
-  String get chooseAddressCta => 'WYBIERZ ADRES';
+  String get chooseAddressCta => 'Wybierz adres';
 
   @override
-  String get completeDetailsCta => 'UZUPEŁNIJ DANE';
+  String get completeDetailsCta => 'Uzupełnij dane';
 
   @override
-  String get chooseDeliveryCta => 'WYBIERZ DOSTAWĘ';
+  String get chooseDeliveryCta => 'Wybierz dostawę';
 
   @override
-  String get choosePaymentCta => 'WYBIERZ PŁATNOŚĆ';
+  String get choosePaymentCta => 'Wybierz płatność';
 
   @override
   String get missingCartItems => 'produktów w koszyku';
@@ -731,12 +738,44 @@ class AppLocalizationsPl extends AppLocalizations {
   String get voucherHint => 'Wpisz kod...';
 
   @override
-  String get voucherUseButton => 'UŻYJ';
+  String get voucherUseButton => 'Użyj';
 
   @override
   String payAmount(String amount) {
-    return 'ZAPŁAĆ $amount';
+    return 'ZAMAWIAM I PŁACĘ $amount';
   }
+
+  @override
+  String get checkoutLegalNotice =>
+      'Składając zamówienie, potwierdzasz zapoznanie się z regulaminem i polityką prywatności sklepu. Masz 14 dni na odstąpienie od umowy bez podania przyczyny.';
+
+  @override
+  String get legalTermsLink => 'Regulamin';
+
+  @override
+  String get legalPrivacyLink => 'Polityka prywatności';
+
+  @override
+  String get legalWithdrawalLink => 'Prawo odstąpienia od umowy';
+
+  @override
+  String get consentTitle => 'Analityka i raporty błędów';
+
+  @override
+  String get consentBody =>
+      'Za Twoją zgodą aplikacja wysyła statystyki użycia i raporty błędów (Google Firebase), aby sklep mógł poprawiać jej działanie. Bez zgody niczego nie wysyłamy. Zgodę możesz zmienić w profilu w każdej chwili.';
+
+  @override
+  String get consentAccept => 'Zgadzam się';
+
+  @override
+  String get consentDecline => 'Nie zgadzam się';
+
+  @override
+  String get consentSettingTitle => 'Prywatność';
+
+  @override
+  String get consentSettingSubtitle => 'Analityka i raporty błędów';
 
   @override
   String missingFieldsMessage(String fields) {
@@ -816,4 +855,39 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get profileGuestPrompt =>
       'Zaloguj się, aby śledzić zamówienia i korzystać z pełnej funkcjonalności aplikacji.';
+
+  @override
+  String get appearanceTitle => 'Wygląd';
+
+  @override
+  String get appearanceSystem => 'Systemowy';
+
+  @override
+  String get appearanceLight => 'Jasny';
+
+  @override
+  String get appearanceDark => 'Ciemny';
+
+  @override
+  String homeGreeting(String name) {
+    return 'Cześć, $name';
+  }
+
+  @override
+  String get homeGreetingGuest => 'Cześć';
+
+  @override
+  String get homeSearchHint => 'Czego szukasz?';
+
+  @override
+  String get placeOrderWithObligation => 'Zamawiam z obowiązkiem zapłaty';
+
+  @override
+  String get amountDueLabel => 'Do zapłaty';
+
+  @override
+  String get amountDueHint => 'z VAT i dostawą';
+
+  @override
+  String get errorPrefix => 'Błąd:';
 }

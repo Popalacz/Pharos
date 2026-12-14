@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:pharos/core/theme/app_spacing.dart';
 import 'package:flutter/services.dart';
-import 'package:lottie/lottie.dart';
+import 'package:pharos/ui/widgets/animated_illustration.dart';
 import 'package:provider/provider.dart';
 import 'package:pharos/main.dart';
 import 'package:pharos/core/theme/app_colors.dart';
@@ -69,7 +69,7 @@ class _OrderConfirmationScreenState extends State<OrderConfirmationScreen> with 
                   center: Alignment.topCenter,
                   radius: 1.5,
                   colors: [
-                    AppColors.accent.withOpacity(0.1),
+                    AppColors.success.withOpacity(0.1),
                     AppColors.background,
                   ],
                 ),
@@ -95,20 +95,14 @@ class _OrderConfirmationScreenState extends State<OrderConfirmationScreen> with 
                           shape: BoxShape.circle,
                           boxShadow: [
                             BoxShadow(
-                              color: AppColors.accent.withOpacity(0.2),
+                              color: AppColors.success.withOpacity(0.2),
                               blurRadius: 60,
                               spreadRadius: 10,
                             ),
                           ],
                         ),
                       ),
-                      Lottie.network(
-                        'https://assets10.lottiefiles.com/packages/lf20_ye6m86df.json',
-                        height: 280,
-                        repeat: false,
-                        errorBuilder: (context, error, stackTrace) => 
-                          const Icon(Icons.check_circle_rounded, size: 100, color: AppColors.success),
-                      ),
+                      AnimatedIllustration(icon: Icons.check_rounded, color: AppColors.success, size: 160, repeat: false),
                     ],
                   ),
                   
@@ -132,7 +126,7 @@ class _OrderConfirmationScreenState extends State<OrderConfirmationScreen> with 
                           width: 40,
                           height: 4,
                           decoration: BoxDecoration(
-                            color: AppColors.accent,
+                            color: AppColors.success,
                             borderRadius: BorderRadius.circular(2),
                           ),
                         ),
@@ -142,7 +136,7 @@ class _OrderConfirmationScreenState extends State<OrderConfirmationScreen> with 
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: 16,
-                            color: AppColors.text.withOpacity(0.7),
+                            color: AppColors.textSecondary,
                             height: 1.5,
                             fontWeight: FontWeight.w500,
                           ),
@@ -153,7 +147,7 @@ class _OrderConfirmationScreenState extends State<OrderConfirmationScreen> with 
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: 14,
-                            color: AppColors.text.withOpacity(0.4),
+                            color: AppColors.textMuted,
                           ),
                         ),
                       ],
@@ -168,7 +162,7 @@ class _OrderConfirmationScreenState extends State<OrderConfirmationScreen> with 
                     child: Container(
                       padding: const EdgeInsets.all(24),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF1A1A1A),
+                        color: AppColors.surface,
                         borderRadius: BorderRadius.circular(PharosLayout.radiusLg),
                         border: Border.all(color: AppColors.text.withOpacity(0.05)),
                         boxShadow: [
@@ -187,13 +181,13 @@ class _OrderConfirmationScreenState extends State<OrderConfirmationScreen> with 
                               Text(
                                 AppLocalizations.of(context)!.orderValue, 
                                 style: TextStyle(
-                                  color: AppColors.text.withOpacity(0.3), 
+                                  color: AppColors.textMuted, 
                                   fontWeight: FontWeight.w800, 
                                   fontSize: 12, 
                                   letterSpacing: 1.2
                                 )
                               ),
-                              const Icon(Icons.receipt_long_rounded, size: 16, color: AppColors.border),
+                              Icon(Icons.receipt_long_rounded, size: 16, color: AppColors.border),
                             ],
                           ),
                           const SizedBox(height: AppSpacing.s8),
@@ -203,7 +197,7 @@ class _OrderConfirmationScreenState extends State<OrderConfirmationScreen> with 
                             children: [
                               Text(
                                 loc.formatPrice(widget.totalAmount),
-                                style: const TextStyle(
+                                style: TextStyle(
                                   color: AppColors.accentText, 
                                   fontWeight: FontWeight.w900, 
                                   fontSize: 32,
@@ -244,7 +238,7 @@ class _OrderConfirmationScreenState extends State<OrderConfirmationScreen> with 
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColors.accent,
-                        foregroundColor: AppColors.text,
+                        foregroundColor: AppColors.onAccent,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(PharosLayout.radiusMd),
                         ),

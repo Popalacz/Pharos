@@ -1,5 +1,6 @@
 import 'package:pharos/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
+import 'package:pharos/core/utils/html_text.dart';
 import 'package:pharos/core/theme/app_spacing.dart';
 import 'package:fpdart/fpdart.dart' hide State;
 import 'package:pharos/data/models/product_model.dart';
@@ -31,6 +32,7 @@ class ProductDetailsScreen extends StatefulWidget {
 }
 
 class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
+  late ProductModel _product;
   late Future<Either<Failure, List<ReviewModel>>> _reviewsFuture;
   late Future<Either<Failure, List<ProductModel>>> _relatedFuture;
   int _currentImageIndex = 0;
@@ -38,12 +40,22 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
   @override
   void initState() {
     super.initState();
-    _reviewsFuture = ReviewRepository(useMockData: false).getProductReviews(widget.product.id);
-    _relatedFuture = context.read<IProductRepository>().getRelatedProducts(widget.product.id);
+    _product = widget.product;
+    _loadFullDetails();
+    _reviewsFuture = ReviewRepository(useMockData: false).getProductReviews(_product.id);
+    _relatedFuture = context.read<IProductRepository>().getRelatedProducts(_product.id);
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) context.read<RecentlyViewedProvider>().addProduct(widget.product);
+      if (mounted) context.read<RecentlyViewedProvider>().addProduct(_product);
     });
+  }
+
+  /// The list endpoint returns a trimmed product; the details endpoint adds the description, large images and features.
+  Future<void> _loadFullDetails() async {
+    final result = await context.read<IProductRepository>().getProductDetails(widget.product.id);
+    if (!mounted) return;
+
+    result.fold((failure) {}, (fullProduct) => setState(() => _product = fullProduct));
   }
 
   @override
@@ -69,8 +81,8 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                       _buildSectionTitle('OPIS PRODUKTU'),
                       const SizedBox(height: AppSpacing.s12),
                       Text(
-                        widget.product.description,
-                        style: TextStyle(fontSize: 16, color: AppColors.text.withOpacity(0.7), height: 1.6)
+                        htmlToPlainText(_product.description),
+                        style: TextStyle(fontSize: 16, color: AppColors.textSecondary, height: 1.6)
                       ),
                       const SizedBox(height: AppSpacing.s32),
                       _buildTechnicalDetails(),
@@ -78,7 +90,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                       _buildSectionTitle('PODOBNE PRODUKTY'),
                       const SizedBox(height: AppSpacing.s16),
                       _buildRelatedProducts(),
-                      const Divider(height: 64, color: AppColors.divider),
+                      Divider(height: 64, color: AppColors.divider),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -90,17 +102,17 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                   context,
                                   MaterialPageRoute(
                                     builder: (_) => ReviewFormScreen(
-                                      productId: widget.product.id,
+                                      productId: _product.id,
                                       title: AppLocalizations.of(context)!.rateProduct,
                                     ),
                                   ),
                                 ).then((_) {
                                   setState(() {
-                                    _reviewsFuture = ReviewRepository(useMockData: false).getProductReviews(widget.product.id);
+                                    _reviewsFuture = ReviewRepository(useMockData: false).getProductReviews(_product.id);
                                   });
                                 });
                               },
-                              icon: const Icon(Icons.add, size: 18, color: AppColors.accentText),
+                              icon: Icon(Icons.add, size: 18, color: AppColors.accentText),
                               label: Text(AppLocalizations.of(context)!.addButton, style: TextStyle(color: AppColors.accentText, fontWeight: FontWeight.bold)),
                             ),
                         ],
@@ -122,7 +134,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
   }
 
   Widget _buildImageGallery() {
-    final sizedImages = widget.product.getSizedImages('large_default');
+    final sizedImages = _product.getSizedImages('large_default');
 
     return SliverAppBar(
       expandedHeight: 450,
@@ -141,7 +153,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                   highlightColor: AppColors.text.withOpacity(0.1),
                   child: Container(color: AppColors.black),
                 ),
-                errorWidget: (context, url, error) => const Center(child: Icon(Icons.broken_image, color: AppColors.divider, size: 40)),
+                errorWidget: (context, url, error) => Center(child: Icon(Icons.broken_image, color: AppColors.divider, size: 40)),
               ),
             ),
             if (sizedImages.length > 1)
@@ -172,10 +184,10 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (widget.product.manufacturerName.isNotEmpty)
+        if (_product.manufacturerName.isNotEmpty)
           Text(
-            widget.product.manufacturerName.toUpperCase(),
-            style: const TextStyle(color: AppColors.accentText, fontWeight: FontWeight.bold, letterSpacing: 1.5, fontSize: 12)
+            _product.manufacturerName.toUpperCase(),
+            style: TextStyle(color: AppColors.accentText, fontWeight: FontWeight.bold, letterSpacing: 1.5, fontSize: 12)
           ),
         const SizedBox(height: AppSpacing.s8),
         // Fix for bottom overflow: Product name now wrapped in a Flexible/FittedBox and uses maxLines
@@ -183,8 +195,8 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
           builder: (context, constraints) => ConstrainedBox(
             constraints: BoxConstraints(maxWidth: constraints.maxWidth),
             child: Text(
-              widget.product.name,
-              style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w900, color: AppColors.text),
+              _product.name,
+              style: TextStyle(fontSize: 28, fontWeight: FontWeight.w900, color: AppColors.text),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),
@@ -194,17 +206,17 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
         Row(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
-            Text(loc.formatPrice(widget.product.price), style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w900, color: AppColors.accentText)),
-            if (widget.product.hasDiscount && widget.product.priceOld != null) ...[
+            Text(loc.formatPrice(_product.price), style: TextStyle(fontSize: 26, fontWeight: FontWeight.w900, color: AppColors.accentText)),
+            if (_product.hasDiscount && _product.priceOld != null) ...[
               const SizedBox(width: AppSpacing.s12),
               Padding(
                 padding: const EdgeInsets.only(bottom: 4),
                 child: Text(
-                  loc.formatPrice(widget.product.priceOld!),
+                  loc.formatPrice(_product.priceOld!),
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w500,
-                    color: AppColors.text.withOpacity(0.3),
+                    color: AppColors.textMuted,
                     decoration: TextDecoration.lineThrough,
                   ),
                 ),
@@ -218,8 +230,8 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(
-                  '-${widget.product.discountPercentage ?? (((1 - widget.product.price / widget.product.priceOld!) * 100).round())}%',
-                  style: const TextStyle(color: AppColors.text, fontWeight: FontWeight.bold, fontSize: 12),
+                  '-${_product.discountPercentage ?? (((1 - _product.price / _product.priceOld!) * 100).round())}%',
+                  style: TextStyle(color: AppColors.text, fontWeight: FontWeight.bold, fontSize: 12),
                 ),
               ),
             ],
@@ -236,12 +248,14 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
         const SizedBox(width: AppSpacing.s12),
         _badge(Icons.local_shipping_outlined, 'Szybka wysyłka'),
         const SizedBox(width: AppSpacing.s12),
-        if (widget.product.isLowStock) _badge(Icons.flash_on, 'Ostatnie sztuki', color: AppColors.error),
+        if (_product.isLowStock) _badge(Icons.flash_on, 'Ostatnie sztuki', badgeColor: AppColors.error),
       ],
     );
   }
 
-  Widget _badge(IconData icon, String label, {Color color = AppColors.border}) {
+  Widget _badge(IconData icon, String label, {Color? badgeColor}) {
+    final Color color = badgeColor ?? AppColors.border;
+
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(color: color.withOpacity(0.1), borderRadius: BorderRadius.circular(8), border: Border.all(color: color.withOpacity(0.2))),
@@ -258,9 +272,9 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
   Widget _buildTechnicalDetails() {
     return Column(
       children: [
-        _detailRow('Nr referencyjny', widget.product.reference),
-        _detailRow('Dostępność', widget.product.isAvailable ? 'W magazynie' : (widget.product.availableLaterLabel.isNotEmpty ? widget.product.availableLaterLabel : 'Na zamówienie')),
-        _detailRow('Minimalna ilość', widget.product.minimalQuantity.toString()),
+        _detailRow('Nr referencyjny', _product.reference),
+        _detailRow('Dostępność', _product.isAvailable ? 'W magazynie' : (_product.availableLaterLabel.isNotEmpty ? _product.availableLaterLabel : 'Na zamówienie')),
+        _detailRow('Minimalna ilość', _product.minimalQuantity.toString()),
       ],
     );
   }
@@ -272,15 +286,15 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(label, style: TextStyle(color: AppColors.text.withOpacity(0.4))),
-          Text(value, style: const TextStyle(color: AppColors.text, fontWeight: FontWeight.w600)),
+          Text(label, style: TextStyle(color: AppColors.textMuted)),
+          Text(value, style: TextStyle(color: AppColors.text, fontWeight: FontWeight.w600)),
         ],
       ),
     );
   }
 
   Widget _buildSectionTitle(String title) {
-    return Text(title, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold, letterSpacing: 2, color: AppColors.textDisabled));
+    return Text(title, style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, letterSpacing: 2, color: AppColors.textMuted));
   }
 
   Widget _buildRelatedProducts() {
@@ -317,16 +331,16 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
     return FutureBuilder<Either<Failure, List<ReviewModel>>>(
       future: _reviewsFuture,
       builder: (context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.waiting) return const LinearProgressIndicator(color: AppColors.accentText);
+        if (snapshot.connectionState == ConnectionState.waiting) return LinearProgressIndicator(color: AppColors.accentText);
         if (snapshot.hasError || !snapshot.hasData) {
-          return Text(AppLocalizations.of(context)!.reviewsLoadError, style: TextStyle(color: AppColors.text.withOpacity(0.3)));
+          return Text(AppLocalizations.of(context)!.reviewsLoadError, style: TextStyle(color: AppColors.textMuted));
         }
 
         return snapshot.data!.fold(
-          (failure) => Text(AppLocalizations.of(context)!.reviewsFetchFailed, style: TextStyle(color: AppColors.text.withOpacity(0.3))),
+          (failure) => Text(AppLocalizations.of(context)!.reviewsFetchFailed, style: TextStyle(color: AppColors.textMuted)),
           (reviews) {
             if (reviews.isEmpty) {
-              return Text(AppLocalizations.of(context)!.noReviews, style: TextStyle(color: AppColors.text.withOpacity(0.3)));
+              return Text(AppLocalizations.of(context)!.noReviews, style: TextStyle(color: AppColors.textMuted));
             }
             return Column(
               children: reviews.map((review) => Container(
@@ -339,12 +353,12 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(review.customerName, style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.text)),
+                        Text(review.customerName, style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.text)),
                         Row(children: List.generate(5, (i) => Icon(Icons.star, size: 14, color: i < review.rating ? AppColors.warning : AppColors.divider))),
                       ],
                     ),
                     const SizedBox(height: AppSpacing.s8),
-                    Text(review.comment, style: const TextStyle(fontSize: 14, color: AppColors.textSecondary)),
+                    Text(review.comment, style: TextStyle(fontSize: 14, color: AppColors.textSecondary)),
                   ],
                 ),
               )).toList(),
@@ -369,28 +383,30 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
             children: [
               Consumer<WishlistProvider>(
                 builder: (context, wishlist, child) {
-                  final isFav = wishlist.isFavorite(widget.product.id);
+                  final isFav = wishlist.isFavorite(_product.id);
                   return IconButton(
                     tooltip: isFav ? AppLocalizations.of(context)!.a11yRemoveFromFavorites : AppLocalizations.of(context)!.a11yAddToFavorites,
                     icon: Icon(isFav ? Icons.favorite : Icons.favorite_border, color: isFav ? AppColors.error : AppColors.text),
-                    onPressed: () => wishlist.toggleWishlist(widget.product),
+                    onPressed: () => wishlist.toggleWishlist(_product),
                   );
                 },
               ),
               const SizedBox(width: AppSpacing.s16),
               Expanded(
-                child: widget.product.canBeAddedToCart
+                child: _product.canBeAddedToCart
                     ? PharosButton(
-                  label: widget.product.isOnOrder ? AppLocalizations.of(context)!.buyOnOrder : AppLocalizations.of(context)!.addToCartUpper,
+                  label: _product.isOnOrder ? AppLocalizations.of(context)!.buyOnOrder : AppLocalizations.of(context)!.addToCartUpper,
                   onPressed: () {
-                    context.read<CartProvider>().addItem(widget.product);
+                    context.read<CartProvider>().addItem(_product);
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
-                        content: Text(widget.product.isOnOrder ? AppLocalizations.of(context)!.addedOnOrder : AppLocalizations.of(context)!.addedToCart),
-                        backgroundColor: AppColors.success,
+                        content: Text(_product.isOnOrder ? AppLocalizations.of(context)!.addedOnOrder : AppLocalizations.of(context)!.addedToCart),
+                        backgroundColor: AppColors.successFill,
+                        duration: const Duration(seconds: 3),
+                        persist: false,
                         action: SnackBarAction(
                           label: AppLocalizations.of(context)!.cartUpper,
-                          textColor: AppColors.text,
+                          textColor: AppColors.onAccent,
                           onPressed: () {
                             Navigator.push(context, MaterialPageRoute(builder: (_) => const CartScreen()));
                           },
@@ -399,7 +415,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                     );
                   },
                 )
-                    : widget.product.shouldShowNotifyMe
+                    : _product.shouldShowNotifyMe
                     ? PharosButton(
                   style: PharosButtonStyle.outline,
                   label: AppLocalizations.of(context)!.notifyAvailability,
@@ -427,7 +443,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
       top: 50, left: 20,
       child: CircleAvatar(
         backgroundColor: AppColors.black.withOpacity(0.5),
-        child: IconButton(tooltip: AppLocalizations.of(context)!.a11yBack, icon: const Icon(Icons.arrow_back, color: AppColors.text), onPressed: () => Navigator.pop(context)),
+        child: IconButton(tooltip: AppLocalizations.of(context)!.a11yBack, icon: Icon(Icons.arrow_back, color: AppColors.onAccent), onPressed: () => Navigator.pop(context)),
       ),
     );
   }

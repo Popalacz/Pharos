@@ -1,6 +1,10 @@
 import 'dart:convert';
 
 class ApiConfig {
+  /// Offline presentation mode: every API request is answered by `DemoApiInterceptor`.
+  /// Enable with `--dart-define=PHAROS_DEMO=true`.
+  static const bool isDemoMode = bool.fromEnvironment('PHAROS_DEMO', defaultValue: false);
+
   static const bool forceMockData = false;
   static const String mockProductsJsonAssetPath = 'assets/mock/products_api_response.json';
 

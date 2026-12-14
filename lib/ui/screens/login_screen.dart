@@ -20,9 +20,14 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
   final _loginFormKey = GlobalKey<FormState>();
   final _registerFormKey = GlobalKey<FormState>();
   
-  final _loginEmailController = TextEditingController();
-  final _loginPasswordController = TextEditingController();
-  
+  // Presentation builds prefill a test account: --dart-define=PHAROS_TEST_EMAIL=... --dart-define=PHAROS_TEST_PASSWORD=...
+  // Both default to empty, so regular builds ship without any credentials.
+  static const String _testEmail = String.fromEnvironment('PHAROS_TEST_EMAIL');
+  static const String _testPassword = String.fromEnvironment('PHAROS_TEST_PASSWORD');
+
+  final _loginEmailController = TextEditingController(text: _testEmail);
+  final _loginPasswordController = TextEditingController(text: _testPassword);
+
   final _regEmailController = TextEditingController();
   final _regPasswordController = TextEditingController();
   final _regFirstnameController = TextEditingController();
@@ -59,7 +64,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0F0F0F),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -69,7 +74,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
           indicatorColor: AppColors.accentText,
           indicatorWeight: 3,
           labelColor: AppColors.accentText,
-          unselectedLabelColor: AppColors.textDisabled,
+          unselectedLabelColor: AppColors.textMuted,
           tabs: const [
             Tab(text: 'LOGOWANIE'),
             Tab(text: 'REJESTRACJA'),
@@ -112,7 +117,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
               validator: _passwordValidator,
               suffixIcon: IconButton(
                 tooltip: _obscurePassword ? AppLocalizations.of(context)!.a11yShowPassword : AppLocalizations.of(context)!.a11yHidePassword,
-                icon: Icon(_obscurePassword ? Icons.visibility_off : Icons.visibility, color: AppColors.textDisabled),
+                icon: Icon(_obscurePassword ? Icons.visibility_off : Icons.visibility, color: AppColors.textMuted),
                 onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
               ),
             ),
@@ -126,7 +131,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
             Row(
               children: [
                 Expanded(child: Divider(color: AppColors.divider)),
-                Padding(padding: EdgeInsets.symmetric(horizontal: 16), child: Text(AppLocalizations.of(context)!.orSeparator, style: TextStyle(color: AppColors.textDisabled, fontWeight: FontWeight.bold))),
+                Padding(padding: EdgeInsets.symmetric(horizontal: 16), child: Text(AppLocalizations.of(context)!.orSeparator, style: TextStyle(color: AppColors.textMuted, fontWeight: FontWeight.bold))),
                 Expanded(child: Divider(color: AppColors.divider)),
               ],
             ),
@@ -196,29 +201,29 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
       obscureText: obscureText,
       keyboardType: keyboardType,
       validator: validator,
-      style: const TextStyle(color: AppColors.text),
+      style: TextStyle(color: AppColors.text),
       decoration: InputDecoration(
         labelText: label,
-        labelStyle: const TextStyle(color: AppColors.textDisabled),
+        labelStyle: TextStyle(color: AppColors.textMuted),
         prefixIcon: Icon(icon, color: AppColors.accentText),
         suffixIcon: suffixIcon,
         filled: true,
-        fillColor: AppColors.text.withOpacity(0.05),
+        fillColor: AppColors.fill,
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.divider),
+          borderRadius: BorderRadius.circular(14),
+          borderSide: BorderSide(color: AppColors.inputBorder),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.accentText),
+          borderRadius: BorderRadius.circular(14),
+          borderSide: BorderSide(color: AppColors.accentText),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.error),
+          borderRadius: BorderRadius.circular(14),
+          borderSide: BorderSide(color: AppColors.error),
         ),
         focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.error, width: 2),
+          borderRadius: BorderRadius.circular(14),
+          borderSide: BorderSide(color: AppColors.error, width: 2),
         ),
       ),
     );
@@ -233,12 +238,12 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
       child: OutlinedButton(
         onPressed: userProvider.isLoading ? null : _handleGoogleSignIn,
         style: OutlinedButton.styleFrom(
-          side: const BorderSide(color: AppColors.border),
+          side: BorderSide(color: AppColors.border),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
           backgroundColor: AppColors.text.withOpacity(0.05),
         ),
         child: userProvider.isLoading 
-          ? const SizedBox(width: AppSpacing.s24, height: 24, child: CircularProgressIndicator(color: AppColors.accentText, strokeWidth: 2))
+          ? SizedBox(width: AppSpacing.s24, height: 24, child: CircularProgressIndicator(color: AppColors.accentText, strokeWidth: 2))
           : Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -246,7 +251,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
                   'https://authjs.dev/img/providers/google.svg',
                   height: 24,
                   width: 24,
-                  errorBuilder: (context, error, stackTrace) => const Icon(Icons.login, color: AppColors.text),
+                  errorBuilder: (context, error, stackTrace) => Icon(Icons.login, color: AppColors.text),
                 ),
                 const SizedBox(width: AppSpacing.s12),
                 Text(
@@ -270,7 +275,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(userProvider.authError!),
-            backgroundColor: AppColors.error,
+            backgroundColor: AppColors.errorFill,
             behavior: SnackBarBehavior.floating,
           ),
         );
@@ -304,7 +309,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(userProvider.authError ?? 'Nie udało się zalogować. Sprawdź e-mail i hasło.'),
-          backgroundColor: AppColors.error,
+          backgroundColor: AppColors.errorFill,
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -341,7 +346,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(userProvider.authError ?? 'Nie udało się utworzyć konta. Sprawdź wprowadzone dane.'),
-          backgroundColor: AppColors.error,
+          backgroundColor: AppColors.errorFill,
           behavior: SnackBarBehavior.floating,
         ),
       );

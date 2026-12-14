@@ -1,5 +1,7 @@
 import 'package:pharos/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:pharos/core/navigation/main_tab_controller.dart';
 import 'package:pharos/core/theme/app_spacing.dart';
 import 'package:provider/provider.dart';
 import 'package:pharos/core/providers/cart_provider.dart';
@@ -12,7 +14,7 @@ import 'package:pharos/ui/screens/checkout_screen.dart';
 import 'package:pharos/ui/screens/login_screen.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:pharos/l10n/app_localizations.dart';
-import 'package:lottie/lottie.dart';
+import 'package:pharos/ui/widgets/animated_illustration.dart';
 import 'package:pharos/ui/widgets/pharos_button.dart';
 
 /// Lifts floating snackbars above the checkout button so they never cover it.
@@ -49,7 +51,7 @@ class _CartScreenState extends State<CartScreen> {
         title: Text(l10n.yourCart, style: const TextStyle(fontWeight: FontWeight.bold)),
         actions: [
           if (cart.isSyncing)
-            const Padding(
+            Padding(
               padding: EdgeInsets.only(right: 16),
               child: SizedBox(
                 width: 20, height: 20, 
@@ -86,36 +88,21 @@ class _CartScreenState extends State<CartScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Lottie.network(
-              'https://assets5.lottiefiles.com/packages/lf20_qh5z2fdq.json', 
-              height: 200,
-              repeat: true,
-              errorBuilder: (context, error, stackTrace) => const Icon(Icons.shopping_basket_outlined, size: 100, color: AppColors.textMuted),
-            ),
+            AnimatedIllustration(icon: Icons.shopping_basket_outlined, color: AppColors.accentText, size: 140),
             const SizedBox(height: AppSpacing.s24),
             Text(l10n.cartEmpty, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
             const SizedBox(height: AppSpacing.s12),
             Text(
               l10n.cartEmptyMessage,
               textAlign: TextAlign.center,
-              style: const TextStyle(color: AppColors.textMuted),
+              style: TextStyle(color: AppColors.textMuted),
             ),
             const SizedBox(height: AppSpacing.s32),
             PharosButton(
               label: l10n.startShopping,
               onPressed: () {
-                final state = context.findAncestorStateOfType<State<StatefulWidget>>();
-                if (state != null && state.toString().contains('MainNavigation')) {
-                  try {
-                    (state as dynamic).setState(() {
-                      (state as dynamic)._selectedIndex = 0;
-                    });
-                  } catch (e) {
-                    Navigator.of(context).popUntil((route) => route.isFirst);
-                  }
-                } else {
-                   Navigator.of(context).popUntil((route) => route.isFirst);
-                }
+                Navigator.of(context).popUntil((route) => route.isFirst);
+                MainTabController.goTo(MainTabController.homeTab);
               },
             )
           ],
@@ -139,7 +126,7 @@ class _CartScreenState extends State<CartScreen> {
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
         color: Theme.of(context).cardTheme.color,
-        boxShadow: [BoxShadow(color: AppColors.black.withOpacity(0.2), blurRadius: 20, offset: const Offset(0, -10))],
+        boxShadow: [BoxShadow(color: AppColors.shadow.withOpacity(AppColors.shadowOpacity), blurRadius: 20, offset: const Offset(0, -10))],
         borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
       ),
       child: SafeArea(
@@ -189,7 +176,7 @@ class _CartScreenState extends State<CartScreen> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(l10n.subtotal, style: const TextStyle(color: AppColors.textMuted)),
+                Text(l10n.subtotal, style: TextStyle(color: AppColors.textMuted)),
                 Text(loc.formatPrice(cart.subtotalAmount), style: const TextStyle(fontWeight: FontWeight.bold)),
               ],
             ),
@@ -197,7 +184,7 @@ class _CartScreenState extends State<CartScreen> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(l10n.shipping, style: const TextStyle(color: AppColors.textMuted)),
+                Text(l10n.shipping, style: TextStyle(color: AppColors.textMuted)),
                 Text(
                   (showFreeShipping && cart.subtotalAmount >= threshold!) || cart.shippingAmount == 0
                       ? 'GRATIS'
@@ -217,7 +204,7 @@ class _CartScreenState extends State<CartScreen> {
               children: [
                 Text(l10n.total.toUpperCase(), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
                 Text(loc.formatPrice(cart.totalAmount),
-                  style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: AppColors.accentText)),
+                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: AppColors.accentText)),
               ],
             ),
             const SizedBox(height: AppSpacing.s24),
@@ -243,7 +230,14 @@ class _CartItemTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    final localization = context.watch<LocalizationProvider>();
+    final String itemDescription =
+        '${item.product.name}, ${localization.formatPrice(item.product.price)}, ${item.quantity} szt.';
+
+    return Semantics(
+      container: true,
+      label: itemDescription,
+      child: Container(
       margin: const EdgeInsets.only(bottom: 16),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
@@ -267,22 +261,22 @@ class _CartItemTile extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(item.product.name, style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.text), maxLines: 1),
+                Text(item.product.name, style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.text), maxLines: 1),
                 const SizedBox(height: AppSpacing.s4),
                 Wrap(
                   crossAxisAlignment: WrapCrossAlignment.center,
                   spacing: 8,
                   children: [
                     Text(
-                      context.read<LocalizationProvider>().formatPrice(item.product.price), 
-                      style: const TextStyle(color: AppColors.accentText, fontWeight: FontWeight.bold)
+                      context.watch<LocalizationProvider>().formatPrice(item.product.price), 
+                      style: TextStyle(color: AppColors.accentText, fontWeight: FontWeight.bold)
                     ),
                     if (item.product.hasDiscount && item.product.priceOld != null)
                       Text(
-                        context.read<LocalizationProvider>().formatPrice(item.product.priceOld!),
+                        context.watch<LocalizationProvider>().formatPrice(item.product.priceOld!),
                         style: TextStyle(
                           fontSize: 12, 
-                          color: AppColors.text.withOpacity(0.3),
+                          color: AppColors.textMuted,
                           decoration: TextDecoration.lineThrough,
                         ),
                       ),
@@ -292,15 +286,17 @@ class _CartItemTile extends StatelessWidget {
                 Row(
                   children: [
                     _QtyBtn(
-                      icon: Icons.remove, 
+                      icon: Icons.remove,
+                      label: AppLocalizations.of(context)!.a11yDecreaseQuantity,
                       onTap: () => context.read<CartProvider>().updateQuantity(item.key, -1)
                     ),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 12),
-                      child: Text('${item.quantity}', style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.text)),
+                      child: Text('${item.quantity}', style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.text)),
                     ),
                     _QtyBtn(
-                      icon: Icons.add, 
+                      icon: Icons.add,
+                      label: AppLocalizations.of(context)!.a11yIncreaseQuantity,
                       onTap: () => context.read<CartProvider>().updateQuantity(item.key, 1)
                     ),
                   ],
@@ -310,7 +306,7 @@ class _CartItemTile extends StatelessWidget {
           ),
           IconButton(
             tooltip: AppLocalizations.of(context)!.a11yRemove,
-            icon: const Icon(Icons.delete_outline, color: AppColors.error),
+            icon: Icon(Icons.delete_outline, color: AppColors.error),
             onPressed: () {
               context.read<CartProvider>().removeItem(item.key);
               ScaffoldMessenger.of(context).showSnackBar(
@@ -325,26 +321,45 @@ class _CartItemTile extends StatelessWidget {
           )
         ],
       ),
+    ),
     );
   }
 }
 
 class _QtyBtn extends StatelessWidget {
   final IconData icon;
+  final String label;
   final VoidCallback onTap;
-  const _QtyBtn({required this.icon, required this.onTap});
+  const _QtyBtn({required this.icon, required this.label, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.all(4),
-        decoration: BoxDecoration(
-          border: Border.all(color: AppColors.text.withOpacity(0.1)),
-          borderRadius: BorderRadius.circular(4),
+    // 44 dp touch target around a 32 dp visual button, announced to screen readers.
+    return Semantics(
+      button: true,
+      label: label,
+      excludeSemantics: true,
+      child: InkResponse(
+        onTap: () {
+          HapticFeedback.selectionClick();
+          onTap();
+        },
+        radius: 26,
+        child: SizedBox(
+          width: 44,
+          height: 44,
+          child: Center(
+            child: Container(
+              width: 32,
+              height: 32,
+              decoration: BoxDecoration(
+                border: Border.all(color: AppColors.inputBorder),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Icon(icon, size: 18, color: AppColors.text),
+            ),
+          ),
         ),
-        child: Icon(icon, size: 16, color: AppColors.text),
       ),
     );
   }
@@ -409,7 +424,7 @@ class _VoucherInputState extends State<_VoucherInput> {
               : IconButton(
                 tooltip: AppLocalizations.of(context)!.a11yApplyVoucher,
                   onPressed: _apply,
-                  icon: const Icon(Icons.check_circle_outline, color: AppColors.accentText),
+                  icon: Icon(Icons.check_circle_outline, color: AppColors.accentText),
                 ),
         ],
       ),

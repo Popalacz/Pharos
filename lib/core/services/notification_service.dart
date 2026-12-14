@@ -9,14 +9,17 @@ import 'package:pharos/core/providers/orders_provider.dart';
 import 'package:pharos/ui/screens/order_tracking_screen.dart';
 import 'package:pharos/data/models/order_model.dart';
 import 'package:pharos/core/api/api_config.dart';
+import 'package:pharos/core/config/platform_features.dart';
 import 'package:pharos/core/network/api_service.dart';
 import 'package:pharos/l10n/app_localizations.dart';
 
 class NotificationService {
-  final FirebaseMessaging _fcm = FirebaseMessaging.instance;
+  late final FirebaseMessaging _fcm = FirebaseMessaging.instance;
   String? _cachedToken;
 
   Future<void> initialize() async {
+    if (!PlatformFeatures.isFirebaseAvailable) return;
+
     try {
       final NotificationSettings settings = await _fcm.requestPermission(
         alert: true,
@@ -112,6 +115,8 @@ class NotificationService {
     int? customerId,
     int? languageId,
   }) async {
+    if (!PlatformFeatures.isFirebaseAvailable) return;
+
     try {
       _cachedToken = token;
       final dio = createHttpClient(baseUrl: ApiConfig.originUrl);
@@ -136,6 +141,8 @@ class NotificationService {
   }
 
   Future<void> resyncCurrentToken({int? customerId, int? languageId}) async {
+    if (!PlatformFeatures.isFirebaseAvailable) return;
+
     final token = _cachedToken ?? await _fcm.getToken();
     if (token == null) {
       return;

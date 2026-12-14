@@ -38,7 +38,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0F0F0F),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -72,7 +72,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                 return Center(
                   child: Text(
                     AppLocalizations.of(context)!.categoriesEmpty,
-                    style: const TextStyle(color: AppColors.textDisabled),
+                    style: TextStyle(color: AppColors.textMuted),
                   ),
                 );
               }
@@ -80,7 +80,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
               return RefreshIndicator(
                 onRefresh: () async => setState(_loadCategories),
                 color: AppColors.accentText,
-                backgroundColor: const Color(0xFF1A1A1A),
+                backgroundColor: AppColors.surface,
                 child: GridView.builder(
                   padding: const EdgeInsets.all(16),
                   physics: const BouncingScrollPhysics(),
@@ -134,7 +134,7 @@ class _CategoryCard extends StatelessWidget {
                 fit: BoxFit.cover,
                 placeholder: (context, url) => ColoredBox(
                   color: AppColors.text.withValues(alpha: 0.04),
-                  child: const Center(child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.accentText)),
+                  child: Center(child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.accentText)),
                 ),
                 errorWidget: (context, url, error) => _buildPlaceholder(),
               )
@@ -160,8 +160,8 @@ class _CategoryCard extends StatelessWidget {
                   category.name.toUpperCase(),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: AppColors.text,
+                  style: TextStyle(
+                    color: AppColors.onAccent,
                     fontWeight: FontWeight.w900,
                     letterSpacing: 1,
                     fontSize: 13,

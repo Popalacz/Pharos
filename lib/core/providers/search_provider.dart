@@ -101,9 +101,9 @@ class SearchProvider extends ChangeNotifier {
         name: 'Cena',
         allowMultiple: false,
         values: [
-          FilterValue(id: 'p1', name: '0 - 100 PLN'),
-          FilterValue(id: 'p2', name: '100 - 500 PLN'),
-          FilterValue(id: 'p3', name: 'Powyżej 500 PLN'),
+          FilterValue(id: 'p1', name: '0 - 100 zł'),
+          FilterValue(id: 'p2', name: '100 - 500 zł'),
+          FilterValue(id: 'p3', name: 'Powyżej 500 zł'),
         ],
       ),
     ];
@@ -114,6 +114,13 @@ class SearchProvider extends ChangeNotifier {
         .first
         .isSelected = true;
 
+    await _loadCategoryFilters();
+    await _loadCatalogFilters();
+    notifyListeners();
+  }
+
+  /// Category and catalog filter names come from the shop in the active language: reload them after it changes.
+  Future<void> reloadLocalizedFilters() async {
     await _loadCategoryFilters();
     await _loadCatalogFilters();
     notifyListeners();
