@@ -368,5 +368,8 @@
   "placeOrderWithObligation": "Place order with obligation to pay",
   "amountDueLabel": "Amount due",
   "amountDueHint": "incl. VAT and delivery",
-  "errorPrefix": "Error:"
+  "errorPrefix": "Error:",
+  "googleLoginInterrupted": "Google sign-in was interrupted or the configuration is incorrect.",
+  "googleLoginUnexpected": "An unexpected error occurred during Google sign-in.",
+  "biometricReason": "Confirm your identity with fingerprint, Face ID or the device PIN"
 }

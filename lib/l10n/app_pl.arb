@@ -361,5 +361,8 @@
   "placeOrderWithObligation": "Zamawiam z obowiązkiem zapłaty",
   "amountDueLabel": "Do zapłaty",
   "amountDueHint": "z VAT i dostawą",
-  "errorPrefix": "Błąd:"
+  "errorPrefix": "Błąd:",
+  "googleLoginInterrupted": "Logowanie Google zostało przerwane lub wystąpił błąd konfiguracji.",
+  "googleLoginUnexpected": "Wystąpił nieoczekiwany błąd podczas logowania przez Google.",
+  "biometricReason": "Potwierdź tożsamość odciskiem, Face ID lub PIN urządzenia"
 }

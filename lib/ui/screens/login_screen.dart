@@ -271,10 +271,16 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
     if (mounted) {
       if (userProvider.isLoggedIn) {
         Navigator.pop(context);
-      } else if (userProvider.authError != null) {
+      } else if (userProvider.authError != null || userProvider.googleLoginIssue != null) {
+        final l10n = AppLocalizations.of(context)!;
+        final message = userProvider.authError ??
+            switch (userProvider.googleLoginIssue!) {
+              GoogleLoginIssue.interrupted => l10n.googleLoginInterrupted,
+              GoogleLoginIssue.unexpected => l10n.googleLoginUnexpected,
+            };
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(userProvider.authError!),
+            content: Text(message),
             backgroundColor: AppColors.errorFill,
             behavior: SnackBarBehavior.floating,
           ),

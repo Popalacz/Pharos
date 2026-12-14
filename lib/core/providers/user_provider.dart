@@ -15,6 +15,9 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:local_auth/local_auth.dart';
 import '../error/failures.dart';
 
+/// Why Google sign-in did not finish. The view turns it into a text in the user's language.
+enum GoogleLoginIssue { interrupted, unexpected }
+
 class UserProvider extends ChangeNotifier {
   final GoogleCalendarService _googleService = GoogleCalendarService();
   final IAddressRepository _addressRepository;
@@ -26,6 +29,7 @@ class UserProvider extends ChangeNotifier {
   bool _isLoading = false;
   bool _isLoadingAddresses = false;
   String? _authError;
+  GoogleLoginIssue? _googleLoginIssue;
   String? _addressError;
 
   UserModel? get user => _user;
@@ -34,6 +38,7 @@ class UserProvider extends ChangeNotifier {
   bool get isLoading => _isLoading;
   bool get isLoadingAddresses => _isLoadingAddresses;
   String? get authError => _authError;
+  GoogleLoginIssue? get googleLoginIssue => _googleLoginIssue;
   String? get addressError => _addressError;
 
   UserProvider({ApiService? apiService, IUserRepository? repository}) 
@@ -63,7 +68,7 @@ class UserProvider extends ChangeNotifier {
           notifyListeners();
           return true;
         }
-        _authError = data['message'] ?? 'Błąd logowania.';
+        _authError = data['message']?.toString();
         _isLoading = false;
         notifyListeners();
         return false;
@@ -104,7 +109,7 @@ class UserProvider extends ChangeNotifier {
           notifyListeners();
           return true;
         }
-        _authError = data['message'] ?? 'Błąd rejestracji.';
+        _authError = data['message']?.toString();
         _isLoading = false;
         notifyListeners();
         return false;
@@ -115,6 +120,7 @@ class UserProvider extends ChangeNotifier {
   Future<void> signInWithGoogle() async {
     _isLoading = true;
     _authError = null;
+    _googleLoginIssue = null;
     notifyListeners();
     
     try {
@@ -146,11 +152,11 @@ class UserProvider extends ChangeNotifier {
         await _syncFcmToken();
         await fetchAddresses();
       } else {
-        _authError = 'Logowanie Google zostało przerwane lub wystąpił błąd konfiguracji.';
+        _googleLoginIssue = GoogleLoginIssue.interrupted;
       }
     } catch (e) {
       AppLog.e('Google Sign-In Exception: $e');
-      _authError = 'Wystąpił nieoczekiwany błąd podczas logowania przez Google.';
+      _googleLoginIssue = GoogleLoginIssue.unexpected;
     }
 
     _isLoading = false;
@@ -198,7 +204,7 @@ class UserProvider extends ChangeNotifier {
           await fetchAddresses();
           return true;
         }
-        _addressError = data['message'] ?? 'Nie udało się zapisać adresu.';
+        _addressError = data['message']?.toString();
         return false;
       },
     );
@@ -218,7 +224,7 @@ class UserProvider extends ChangeNotifier {
           await fetchAddresses();
           return true;
         }
-        _addressError = data['message'] ?? 'Nie udało się zaktualizować adresu.';
+        _addressError = data['message']?.toString();
         return false;
       },
     );
@@ -289,7 +295,7 @@ class UserProvider extends ChangeNotifier {
     }
   }
 
-  Future<bool> authenticateBiometrically() async {
+  Future<bool> authenticateBiometrically({required String reason}) async {
     if (!PlatformFeatures.isBiometricAvailable) return true;
 
     try {
@@ -299,7 +305,7 @@ class UserProvider extends ChangeNotifier {
       if (!canAuthenticate) return true;
 
       return await _localAuth.authenticate(
-        localizedReason: 'Potwierdź tożsamość odciskiem, Face ID lub PIN urządzenia',
+        localizedReason: reason,
         options: const AuthenticationOptions(
           stickyAuth: true,
           biometricOnly: false,
