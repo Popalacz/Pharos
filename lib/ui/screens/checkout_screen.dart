@@ -816,7 +816,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
 
     try {
       if (user != null) {
-        final authenticated = await context.read<UserProvider>().authenticateBiometrically();
+        final authenticated = await context.read<UserProvider>().authenticateBiometrically(reason: _l10n.biometricReason);
         if (!authenticated) {
           setState(() => _isProcessing = false);
           showValidationSnackBar(context, _l10n.biometricCancelled);

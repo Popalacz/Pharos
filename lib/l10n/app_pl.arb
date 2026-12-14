@@ -397,5 +397,8 @@
   "checkoutErrorNoPaymentMethod": "Wybierz metodę płatności.",
   "checkoutErrorIncompleteSteps": "Uzupełnij wszystkie kroki zamówienia.",
   "checkoutErrorCartChanged": "Ceny lub dostępność produktów uległy zmianie. Sprawdź koszyk.",
-  "voucherRejected": "Nie udało się zastosować kodu."
+  "voucherRejected": "Nie udało się zastosować kodu.",
+  "googleLoginInterrupted": "Logowanie Google zostało przerwane lub wystąpił błąd konfiguracji.",
+  "googleLoginUnexpected": "Wystąpił nieoczekiwany błąd podczas logowania przez Google.",
+  "biometricReason": "Potwierdź tożsamość odciskiem, Face ID lub PIN urządzenia"
 }

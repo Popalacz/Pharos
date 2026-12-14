@@ -1948,6 +1948,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The code could not be applied.'**
   String get voucherRejected;
+
+  /// No description provided for @googleLoginInterrupted.
+  ///
+  /// In en, this message translates to:
+  /// **'Google sign-in was interrupted or the configuration is incorrect.'**
+  String get googleLoginInterrupted;
+
+  /// No description provided for @googleLoginUnexpected.
+  ///
+  /// In en, this message translates to:
+  /// **'An unexpected error occurred during Google sign-in.'**
+  String get googleLoginUnexpected;
+
+  /// No description provided for @biometricReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm your identity with fingerprint, Face ID or the device PIN'**
+  String get biometricReason;
 }
 
 class _AppLocalizationsDelegate

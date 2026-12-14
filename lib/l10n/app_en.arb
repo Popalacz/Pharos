@@ -407,5 +407,8 @@
   "checkoutErrorNoPaymentMethod": "Choose a payment method.",
   "checkoutErrorIncompleteSteps": "Complete all checkout steps.",
   "checkoutErrorCartChanged": "Prices or availability of products have changed. Check your cart.",
-  "voucherRejected": "The code could not be applied."
+  "voucherRejected": "The code could not be applied.",
+  "googleLoginInterrupted": "Google sign-in was interrupted or the configuration is incorrect.",
+  "googleLoginUnexpected": "An unexpected error occurred during Google sign-in.",
+  "biometricReason": "Confirm your identity with fingerprint, Face ID or the device PIN"
 }

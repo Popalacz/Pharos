@@ -1015,4 +1015,16 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get voucherRejected => 'Nie udało się zastosować kodu.';
+
+  @override
+  String get googleLoginInterrupted =>
+      'Logowanie Google zostało przerwane lub wystąpił błąd konfiguracji.';
+
+  @override
+  String get googleLoginUnexpected =>
+      'Wystąpił nieoczekiwany błąd podczas logowania przez Google.';
+
+  @override
+  String get biometricReason =>
+      'Potwierdź tożsamość odciskiem, Face ID lub PIN urządzenia';
 }

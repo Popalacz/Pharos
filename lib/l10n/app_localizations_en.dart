@@ -1011,4 +1011,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get voucherRejected => 'The code could not be applied.';
+
+  @override
+  String get googleLoginInterrupted =>
+      'Google sign-in was interrupted or the configuration is incorrect.';
+
+  @override
+  String get googleLoginUnexpected =>
+      'An unexpected error occurred during Google sign-in.';
+
+  @override
+  String get biometricReason =>
+      'Confirm your identity with fingerprint, Face ID or the device PIN';
 }
