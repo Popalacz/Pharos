@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:pharos/core/theme/app_spacing.dart';
 import 'package:flutter/services.dart';
-import 'package:lottie/lottie.dart';
+import 'package:pharos/ui/widgets/animated_illustration.dart';
 import 'package:provider/provider.dart';
 import 'package:pharos/main.dart';
 import 'package:pharos/core/theme/app_colors.dart';
@@ -102,13 +102,7 @@ class _OrderConfirmationScreenState extends State<OrderConfirmationScreen> with 
                           ],
                         ),
                       ),
-                      Lottie.network(
-                        'https://assets10.lottiefiles.com/packages/lf20_ye6m86df.json',
-                        height: 280,
-                        repeat: false,
-                        errorBuilder: (context, error, stackTrace) => 
-                          Icon(Icons.check_circle_rounded, size: 100, color: AppColors.success),
-                      ),
+                      AnimatedIllustration(icon: Icons.check_rounded, color: AppColors.success, size: 160, repeat: false),
                     ],
                   ),
                   

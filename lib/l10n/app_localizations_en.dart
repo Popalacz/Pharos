@@ -123,6 +123,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get calendarLoadError => 'Could not load calendar.';
 
   @override
+  String get calendarOpenExternal => 'Open calendar in browser';
+
+  @override
+  String get calendarWebMessage =>
+      'The events calendar opens in a new browser tab.';
+
+  @override
   String get retry => 'Retry';
 
   @override

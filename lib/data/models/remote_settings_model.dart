@@ -109,8 +109,6 @@ class RemoteSettings {
 
   bool get hasContactMap =>
       contactMapEnabled &&
-      googleMapsEnabled &&
-      _hasUrl(googleMapsApiKey) &&
       latitude != null &&
       longitude != null &&
       latitude != 0 &&
