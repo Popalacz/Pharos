@@ -391,5 +391,11 @@
   "loginFailedFallback": "Nie udało się zalogować. Sprawdź e-mail i hasło.",
   "registerFailedFallback": "Nie udało się utworzyć konta. Sprawdź wprowadzone dane.",
   "profileUpdateFailedFallback": "Nie udało się zaktualizować profilu. Sprawdź wprowadzone dane.",
-  "addressSaveFailedFallback": "Nie udało się zapisać adresu. Sprawdź wprowadzone dane."
+  "addressSaveFailedFallback": "Nie udało się zapisać adresu. Sprawdź wprowadzone dane.",
+  "checkoutErrorIncompleteAddress": "Uzupełnij poprawny adres dostawy.",
+  "checkoutErrorNoShippingMethod": "Wybierz metodę dostawy.",
+  "checkoutErrorNoPaymentMethod": "Wybierz metodę płatności.",
+  "checkoutErrorIncompleteSteps": "Uzupełnij wszystkie kroki zamówienia.",
+  "checkoutErrorCartChanged": "Ceny lub dostępność produktów uległy zmianie. Sprawdź koszyk.",
+  "voucherRejected": "Nie udało się zastosować kodu."
 }

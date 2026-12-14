@@ -401,5 +401,11 @@
   "loginFailedFallback": "Could not log in. Check your email and password.",
   "registerFailedFallback": "Could not create the account. Check the entered data.",
   "profileUpdateFailedFallback": "Could not update the profile. Check the entered data.",
-  "addressSaveFailedFallback": "Could not save the address. Check the entered data."
+  "addressSaveFailedFallback": "Could not save the address. Check the entered data.",
+  "checkoutErrorIncompleteAddress": "Complete a valid delivery address.",
+  "checkoutErrorNoShippingMethod": "Choose a delivery method.",
+  "checkoutErrorNoPaymentMethod": "Choose a payment method.",
+  "checkoutErrorIncompleteSteps": "Complete all checkout steps.",
+  "checkoutErrorCartChanged": "Prices or availability of products have changed. Check your cart.",
+  "voucherRejected": "The code could not be applied."
 }

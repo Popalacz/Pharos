@@ -10,6 +10,16 @@ import 'package:pharos/core/network/api_service.dart';
 import 'package:flutter/services.dart';
 import 'dart:async';
 
+enum VoucherFailureReason { emptyCode, emptyCart, rejected }
+
+/// Why a voucher was not applied. [serverMessage] is the shop's own text and, when present, is shown as it is.
+class VoucherFailure {
+  const VoucherFailure(this.reason, {this.serverMessage});
+
+  final VoucherFailureReason reason;
+  final String? serverMessage;
+}
+
 class CartProvider extends ChangeNotifier {
   final ICartRepository _repository;
   final AnalyticsService? _analytics;
@@ -115,19 +125,19 @@ class CartProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<String?> applyVoucher(String code) async {
-    if (code.trim().isEmpty) return 'Wpisz kod rabatowy.';
-    if (_idCart == null) return 'Dodaj produkty do koszyka, zanim użyjesz kodu rabatowego.';
+  Future<VoucherFailure?> applyVoucher(String code) async {
+    if (code.trim().isEmpty) return const VoucherFailure(VoucherFailureReason.emptyCode);
+    if (_idCart == null) return const VoucherFailure(VoucherFailureReason.emptyCart);
     final result = await _repository.applyVoucher(cartId: _idCart!, code: code.trim());
     return result.fold(
-      (failure) => failure.message,
+      (failure) => VoucherFailure(VoucherFailureReason.rejected, serverMessage: failure.message),
       (data) {
         if (data['success'] == true) {
           _updateTotalsFromResponse(data);
           notifyListeners();
           return null;
         }
-        return data['message']?.toString() ?? 'Nie udało się zastosować kodu.';
+        return VoucherFailure(VoucherFailureReason.rejected, serverMessage: data['message']?.toString());
       },
     );
   }

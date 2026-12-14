@@ -1912,6 +1912,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not save the address. Check the entered data.'**
   String get addressSaveFailedFallback;
+
+  /// No description provided for @checkoutErrorIncompleteAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete a valid delivery address.'**
+  String get checkoutErrorIncompleteAddress;
+
+  /// No description provided for @checkoutErrorNoShippingMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a delivery method.'**
+  String get checkoutErrorNoShippingMethod;
+
+  /// No description provided for @checkoutErrorNoPaymentMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a payment method.'**
+  String get checkoutErrorNoPaymentMethod;
+
+  /// No description provided for @checkoutErrorIncompleteSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete all checkout steps.'**
+  String get checkoutErrorIncompleteSteps;
+
+  /// No description provided for @checkoutErrorCartChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices or availability of products have changed. Check your cart.'**
+  String get checkoutErrorCartChanged;
+
+  /// No description provided for @voucherRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'The code could not be applied.'**
+  String get voucherRejected;
 }
 
 class _AppLocalizationsDelegate

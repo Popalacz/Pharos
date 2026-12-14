@@ -991,4 +991,24 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get addressSaveFailedFallback =>
       'Could not save the address. Check the entered data.';
+
+  @override
+  String get checkoutErrorIncompleteAddress =>
+      'Complete a valid delivery address.';
+
+  @override
+  String get checkoutErrorNoShippingMethod => 'Choose a delivery method.';
+
+  @override
+  String get checkoutErrorNoPaymentMethod => 'Choose a payment method.';
+
+  @override
+  String get checkoutErrorIncompleteSteps => 'Complete all checkout steps.';
+
+  @override
+  String get checkoutErrorCartChanged =>
+      'Prices or availability of products have changed. Check your cart.';
+
+  @override
+  String get voucherRejected => 'The code could not be applied.';
 }

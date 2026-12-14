@@ -14,6 +14,7 @@ import 'package:pharos/ui/screens/checkout_screen.dart';
 import 'package:pharos/ui/screens/login_screen.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:pharos/l10n/app_localizations.dart';
+import 'package:pharos/ui/screens/checkout/checkout_error_texts.dart';
 import 'package:pharos/ui/widgets/animated_illustration.dart';
 import 'package:pharos/ui/widgets/pharos_button.dart';
 
@@ -391,7 +392,7 @@ class _VoucherInputState extends State<_VoucherInput> {
     setState(() => _isApplying = false);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(error ?? l10n.voucherApplied),
+        content: Text(error?.text(l10n) ?? l10n.voucherApplied),
         backgroundColor: error == null ? AppColors.success : AppColors.error,
         behavior: SnackBarBehavior.floating,
         margin: _snackBarMarginAboveCheckoutButton,
