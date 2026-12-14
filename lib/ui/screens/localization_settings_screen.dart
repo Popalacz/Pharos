@@ -35,13 +35,13 @@ class LocalizationSettingsScreen extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       if (locProvider.showLanguageSelector) ...[
-                        _buildSectionHeader('WYBIERZ JĘZYK'),
+                        _buildSectionHeader(AppLocalizations.of(context)!.chooseLanguage.toUpperCase()),
                         const SizedBox(height: AppSpacing.s12),
                         _buildLanguageList(context, locProvider),
                         const SizedBox(height: AppSpacing.s40),
                       ],
                       if (locProvider.showCurrencySelector) ...[
-                        _buildSectionHeader('WYBIERZ WALUTĘ'),
+                        _buildSectionHeader(AppLocalizations.of(context)!.chooseCurrency.toUpperCase()),
                         const SizedBox(height: AppSpacing.s12),
                         _buildCurrencyList(context, locProvider),
                         const SizedBox(height: AppSpacing.s40),

@@ -28,7 +28,7 @@ class CatalogEmptyState extends StatelessWidget {
             ),
             const SizedBox(height: PharosLayout.spaceSm),
             Text(
-              'W tej kategorii nie ma obecnie żadnych dostępnych produktów. Zapraszamy wkrótce!',
+              AppLocalizations.of(context)!.catalogEmptyCategory,
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: AppColors.textSecondary,
@@ -75,7 +75,7 @@ class CatalogNoSearchResults extends StatelessWidget {
             ),
             const SizedBox(height: PharosLayout.spaceXs),
             Text(
-              'Dla zapytania „$query” nie znaleziono produktów.',
+              AppLocalizations.of(context)!.catalogNoResultsForQuery(query),
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: AppColors.textSecondary,

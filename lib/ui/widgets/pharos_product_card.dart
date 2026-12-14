@@ -121,9 +121,9 @@ class _PharosProductCardState extends State<PharosProductCard> {
             ),
           ),
           _buildWishlistButton(),
-          if (!widget.product.isAvailable) _buildStatusBadge('BRAK', AppColors.errorFill)
-          else if (widget.product.isOnOrder) _buildStatusBadge('NA ZAMÓWIENIE', AppColors.infoFill)
-          else if (widget.product.isLowStock) _buildStatusBadge('OSTATNIE', AppColors.inProgressFill),
+          if (!widget.product.isAvailable) _buildStatusBadge(AppLocalizations.of(context)!.productCardBadgeOutOfStock, AppColors.errorFill)
+          else if (widget.product.isOnOrder) _buildStatusBadge(AppLocalizations.of(context)!.productCardBadgeOnOrder, AppColors.infoFill)
+          else if (widget.product.isLowStock) _buildStatusBadge(AppLocalizations.of(context)!.productCardBadgeLast, AppColors.inProgressFill),
           _buildQuickAddButton(context),
         ],
       ),

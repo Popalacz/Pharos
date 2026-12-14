@@ -890,6 +890,109 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorPrefix => 'Error:';
 
   @override
+  String get catalogEmptyCategory =>
+      'There are no products available in this category right now. Please check back soon!';
+
+  @override
+  String catalogNoResultsForQuery(String query) {
+    return 'No products found for “$query”.';
+  }
+
+  @override
+  String get wishlistEmptyHint =>
+      'Save the products you like to come back to them at any time.';
+
+  @override
+  String orderPlacedMessage(String reference) {
+    return 'Your order #$reference has been accepted for processing.';
+  }
+
+  @override
+  String get orderConfirmationEmailSent =>
+      'We have sent the confirmation to your email address.';
+
+  @override
+  String get searchStartTyping => 'Start typing to find products';
+
+  @override
+  String searchNoResultsForQuery(String query) {
+    return 'We could not find products matching \"$query\"';
+  }
+
+  @override
+  String get productBadgeOriginal => 'Original';
+
+  @override
+  String get productBadgeFastShipping => 'Fast shipping';
+
+  @override
+  String get productBadgeLastItems => 'Last items';
+
+  @override
+  String get productDetailReference => 'Reference no.';
+
+  @override
+  String get productDetailAvailability => 'Availability';
+
+  @override
+  String get productDetailInStock => 'In stock';
+
+  @override
+  String get productDetailOnOrder => 'On order';
+
+  @override
+  String get productDetailMinimumQuantity => 'Minimum quantity';
+
+  @override
+  String get productCardBadgeOutOfStock => 'OUT';
+
+  @override
+  String get productCardBadgeOnOrder => 'ON ORDER';
+
+  @override
+  String get productCardBadgeLast => 'LAST';
+
+  @override
+  String get customerReviewsHeading => 'CUSTOMER REVIEWS';
+
+  @override
+  String get trackingFeedbackHint => 'Your feedback helps us build Pharos.';
+
+  @override
+  String get reviewFormIntro => 'Share your experience with other customers.';
+
+  @override
+  String get ratingExcellent => 'AMAZING!';
+
+  @override
+  String get ratingVeryGood => 'VERY GOOD';
+
+  @override
+  String get ratingOkay => 'OKAY';
+
+  @override
+  String get ratingPoor => 'POOR';
+
+  @override
+  String get ratingVeryPoor => 'VERY POOR';
+
+  @override
+  String get loginFailedFallback =>
+      'Could not log in. Check your email and password.';
+
+  @override
+  String get registerFailedFallback =>
+      'Could not create the account. Check the entered data.';
+
+  @override
+  String get profileUpdateFailedFallback =>
+      'Could not update the profile. Check the entered data.';
+
+  @override
+  String get addressSaveFailedFallback =>
+      'Could not save the address. Check the entered data.';
+
+  @override
   String get checkoutErrorIncompleteAddress =>
       'Complete a valid delivery address.';
 
