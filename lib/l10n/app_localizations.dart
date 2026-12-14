@@ -1733,6 +1733,222 @@ abstract class AppLocalizations {
   /// **'Error:'**
   String get errorPrefix;
 
+  /// No description provided for @catalogEmptyCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no products available in this category right now. Please check back soon!'**
+  String get catalogEmptyCategory;
+
+  /// No description provided for @catalogNoResultsForQuery.
+  ///
+  /// In en, this message translates to:
+  /// **'No products found for “{query}”.'**
+  String catalogNoResultsForQuery(String query);
+
+  /// No description provided for @wishlistEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the products you like to come back to them at any time.'**
+  String get wishlistEmptyHint;
+
+  /// No description provided for @orderPlacedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your order #{reference} has been accepted for processing.'**
+  String orderPlacedMessage(String reference);
+
+  /// No description provided for @orderConfirmationEmailSent.
+  ///
+  /// In en, this message translates to:
+  /// **'We have sent the confirmation to your email address.'**
+  String get orderConfirmationEmailSent;
+
+  /// No description provided for @searchStartTyping.
+  ///
+  /// In en, this message translates to:
+  /// **'Start typing to find products'**
+  String get searchStartTyping;
+
+  /// No description provided for @searchNoResultsForQuery.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not find products matching \"{query}\"'**
+  String searchNoResultsForQuery(String query);
+
+  /// No description provided for @productBadgeOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'Original'**
+  String get productBadgeOriginal;
+
+  /// No description provided for @productBadgeFastShipping.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast shipping'**
+  String get productBadgeFastShipping;
+
+  /// No description provided for @productBadgeLastItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Last items'**
+  String get productBadgeLastItems;
+
+  /// No description provided for @productDetailReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference no.'**
+  String get productDetailReference;
+
+  /// No description provided for @productDetailAvailability.
+  ///
+  /// In en, this message translates to:
+  /// **'Availability'**
+  String get productDetailAvailability;
+
+  /// No description provided for @productDetailInStock.
+  ///
+  /// In en, this message translates to:
+  /// **'In stock'**
+  String get productDetailInStock;
+
+  /// No description provided for @productDetailOnOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'On order'**
+  String get productDetailOnOrder;
+
+  /// No description provided for @productDetailMinimumQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum quantity'**
+  String get productDetailMinimumQuantity;
+
+  /// No description provided for @productCardBadgeOutOfStock.
+  ///
+  /// In en, this message translates to:
+  /// **'OUT'**
+  String get productCardBadgeOutOfStock;
+
+  /// No description provided for @productCardBadgeOnOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'ON ORDER'**
+  String get productCardBadgeOnOrder;
+
+  /// No description provided for @productCardBadgeLast.
+  ///
+  /// In en, this message translates to:
+  /// **'LAST'**
+  String get productCardBadgeLast;
+
+  /// No description provided for @customerReviewsHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'CUSTOMER REVIEWS'**
+  String get customerReviewsHeading;
+
+  /// No description provided for @trackingFeedbackHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your feedback helps us build Pharos.'**
+  String get trackingFeedbackHint;
+
+  /// No description provided for @reviewFormIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your experience with other customers.'**
+  String get reviewFormIntro;
+
+  /// No description provided for @ratingExcellent.
+  ///
+  /// In en, this message translates to:
+  /// **'AMAZING!'**
+  String get ratingExcellent;
+
+  /// No description provided for @ratingVeryGood.
+  ///
+  /// In en, this message translates to:
+  /// **'VERY GOOD'**
+  String get ratingVeryGood;
+
+  /// No description provided for @ratingOkay.
+  ///
+  /// In en, this message translates to:
+  /// **'OKAY'**
+  String get ratingOkay;
+
+  /// No description provided for @ratingPoor.
+  ///
+  /// In en, this message translates to:
+  /// **'POOR'**
+  String get ratingPoor;
+
+  /// No description provided for @ratingVeryPoor.
+  ///
+  /// In en, this message translates to:
+  /// **'VERY POOR'**
+  String get ratingVeryPoor;
+
+  /// No description provided for @loginFailedFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not log in. Check your email and password.'**
+  String get loginFailedFallback;
+
+  /// No description provided for @registerFailedFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not create the account. Check the entered data.'**
+  String get registerFailedFallback;
+
+  /// No description provided for @profileUpdateFailedFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update the profile. Check the entered data.'**
+  String get profileUpdateFailedFallback;
+
+  /// No description provided for @addressSaveFailedFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the address. Check the entered data.'**
+  String get addressSaveFailedFallback;
+
+  /// No description provided for @checkoutErrorIncompleteAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete a valid delivery address.'**
+  String get checkoutErrorIncompleteAddress;
+
+  /// No description provided for @checkoutErrorNoShippingMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a delivery method.'**
+  String get checkoutErrorNoShippingMethod;
+
+  /// No description provided for @checkoutErrorNoPaymentMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a payment method.'**
+  String get checkoutErrorNoPaymentMethod;
+
+  /// No description provided for @checkoutErrorIncompleteSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete all checkout steps.'**
+  String get checkoutErrorIncompleteSteps;
+
+  /// No description provided for @checkoutErrorCartChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices or availability of products have changed. Check your cart.'**
+  String get checkoutErrorCartChanged;
+
+  /// No description provided for @voucherRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'The code could not be applied.'**
+  String get voucherRejected;
+
   /// No description provided for @googleLoginInterrupted.
   ///
   /// In en, this message translates to:

@@ -333,7 +333,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
           Text(AppLocalizations.of(context)!.rateProductsQuestion, style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 1, fontSize: 14)),
           const SizedBox(height: AppSpacing.s8),
           Text(
-            'Twoja opinia pomaga nam budować Pharos.',
+            AppLocalizations.of(context)!.trackingFeedbackHint,
             textAlign: TextAlign.center,
             style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
           ),

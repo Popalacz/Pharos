@@ -14,8 +14,12 @@ import 'package:pharos/ui/screens/checkout_screen.dart';
 import 'package:pharos/ui/screens/login_screen.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:pharos/l10n/app_localizations.dart';
+import 'package:pharos/ui/screens/checkout/checkout_error_texts.dart';
 import 'package:pharos/ui/widgets/animated_illustration.dart';
 import 'package:pharos/ui/widgets/pharos_button.dart';
+
+/// Lifts floating snackbars above the checkout button so they never cover it.
+const EdgeInsets _snackBarMarginAboveCheckoutButton = EdgeInsets.fromLTRB(16, 0, 16, 96);
 
 class CartScreen extends StatefulWidget {
   const CartScreen({super.key});
@@ -311,6 +315,7 @@ class _CartItemTile extends StatelessWidget {
                   content: Text(AppLocalizations.of(context)!.removedFromCart),
                   duration: const Duration(seconds: 1),
                   behavior: SnackBarBehavior.floating,
+                  margin: _snackBarMarginAboveCheckoutButton,
                 ),
               );
             },
@@ -387,9 +392,10 @@ class _VoucherInputState extends State<_VoucherInput> {
     setState(() => _isApplying = false);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(error ?? l10n.voucherApplied),
+        content: Text(error?.text(l10n) ?? l10n.voucherApplied),
         backgroundColor: error == null ? AppColors.success : AppColors.error,
         behavior: SnackBarBehavior.floating,
+        margin: _snackBarMarginAboveCheckoutButton,
       ),
     );
     if (error == null) _controller.clear();

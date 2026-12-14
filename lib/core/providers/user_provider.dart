@@ -41,9 +41,9 @@ class UserProvider extends ChangeNotifier {
   GoogleLoginIssue? get googleLoginIssue => _googleLoginIssue;
   String? get addressError => _addressError;
 
-  UserProvider({ApiService? apiService, IUserRepository? repository}) 
+  UserProvider({ApiService? apiService, IUserRepository? repository, IAddressRepository? addressRepository})
     : _userRepository = repository ?? UserRepository(apiService: apiService),
-      _addressRepository = AddressRepository(apiService: apiService);
+      _addressRepository = addressRepository ?? AddressRepository(apiService: apiService);
 
   Future<bool> login(String email, String password) async {
     _isLoading = true;

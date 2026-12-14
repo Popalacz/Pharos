@@ -172,7 +172,7 @@ class _SearchScreenState extends State<SearchScreen> {
             if (searchProvider.recentSearches.isNotEmpty) {
               return _buildRecentSearches(searchProvider);
             }
-            return _buildEmptyState('Zacznij pisać, aby znaleźć produkty', icon: Icons.search_rounded);
+            return _buildEmptyState(AppLocalizations.of(context)!.searchStartTyping, icon: Icons.search_rounded);
           }
 
           // Show Autocomplete suggestions if full results are not yet loaded
@@ -181,7 +181,7 @@ class _SearchScreenState extends State<SearchScreen> {
           }
 
           if (searchProvider.searchResults.isEmpty && !searchProvider.isSuggesting) {
-            return _buildEmptyState('Nie znaleźliśmy produktów pasujących do "${searchProvider.query}"');
+            return _buildEmptyState(AppLocalizations.of(context)!.searchNoResultsForQuery(searchProvider.query));
           }
 
           return GridView.builder(
