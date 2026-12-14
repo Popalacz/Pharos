@@ -109,7 +109,7 @@ class _AddressFormScreenState extends State<AddressFormScreen> {
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(userProvider.addressError ?? 'Nie udało się zapisać adresu. Sprawdź wprowadzone dane.'),
+            content: Text(userProvider.addressError ?? AppLocalizations.of(context)!.addressSaveFailedFallback),
             backgroundColor: AppColors.errorFill,
             behavior: SnackBarBehavior.floating,
           ),

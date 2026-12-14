@@ -308,7 +308,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
     } else if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(userProvider.authError ?? 'Nie udało się zalogować. Sprawdź e-mail i hasło.'),
+          content: Text(userProvider.authError ?? AppLocalizations.of(context)!.loginFailedFallback),
           backgroundColor: AppColors.errorFill,
           behavior: SnackBarBehavior.floating,
         ),
@@ -345,7 +345,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
     } else if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(userProvider.authError ?? 'Nie udało się utworzyć konta. Sprawdź wprowadzone dane.'),
+          content: Text(userProvider.authError ?? AppLocalizations.of(context)!.registerFailedFallback),
           backgroundColor: AppColors.errorFill,
           behavior: SnackBarBehavior.floating,
         ),

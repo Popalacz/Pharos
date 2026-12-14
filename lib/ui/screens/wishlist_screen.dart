@@ -64,7 +64,7 @@ class WishlistScreen extends StatelessWidget {
             Text(AppLocalizations.of(context)!.wishlistEmpty, style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: AppColors.text, letterSpacing: 1)),
             const SizedBox(height: AppSpacing.s12),
             Text(
-              'Zapisuj produkty, które Ci się podobają, aby wrócić do nich w dowolnym momencie.',
+              AppLocalizations.of(context)!.wishlistEmptyHint,
               textAlign: TextAlign.center,
               style: TextStyle(color: AppColors.textMuted, fontSize: 15, height: 1.5),
             ),

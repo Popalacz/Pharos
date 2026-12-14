@@ -132,7 +132,7 @@ class _OrderConfirmationScreenState extends State<OrderConfirmationScreen> with 
                         ),
                         const SizedBox(height: AppSpacing.s24),
                         Text(
-                          'Twoje zamówienie #${widget.orderReference} zostało przyjęte do realizacji.',
+                          AppLocalizations.of(context)!.orderPlacedMessage(widget.orderReference),
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: 16,
@@ -143,7 +143,7 @@ class _OrderConfirmationScreenState extends State<OrderConfirmationScreen> with 
                         ),
                         const SizedBox(height: AppSpacing.s8),
                         Text(
-                          'Potwierdzenie wysłaliśmy na Twój adres e-mail.',
+                          AppLocalizations.of(context)!.orderConfirmationEmailSent,
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: 14,

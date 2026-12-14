@@ -890,4 +890,108 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get errorPrefix => 'Błąd:';
+
+  @override
+  String get catalogEmptyCategory =>
+      'W tej kategorii nie ma obecnie żadnych dostępnych produktów. Zapraszamy wkrótce!';
+
+  @override
+  String catalogNoResultsForQuery(String query) {
+    return 'Dla zapytania „$query” nie znaleziono produktów.';
+  }
+
+  @override
+  String get wishlistEmptyHint =>
+      'Zapisuj produkty, które Ci się podobają, aby wrócić do nich w dowolnym momencie.';
+
+  @override
+  String orderPlacedMessage(String reference) {
+    return 'Twoje zamówienie #$reference zostało przyjęte do realizacji.';
+  }
+
+  @override
+  String get orderConfirmationEmailSent =>
+      'Potwierdzenie wysłaliśmy na Twój adres e-mail.';
+
+  @override
+  String get searchStartTyping => 'Zacznij pisać, aby znaleźć produkty';
+
+  @override
+  String searchNoResultsForQuery(String query) {
+    return 'Nie znaleźliśmy produktów pasujących do \"$query\"';
+  }
+
+  @override
+  String get productBadgeOriginal => 'Oryginalny';
+
+  @override
+  String get productBadgeFastShipping => 'Szybka wysyłka';
+
+  @override
+  String get productBadgeLastItems => 'Ostatnie sztuki';
+
+  @override
+  String get productDetailReference => 'Nr referencyjny';
+
+  @override
+  String get productDetailAvailability => 'Dostępność';
+
+  @override
+  String get productDetailInStock => 'W magazynie';
+
+  @override
+  String get productDetailOnOrder => 'Na zamówienie';
+
+  @override
+  String get productDetailMinimumQuantity => 'Minimalna ilość';
+
+  @override
+  String get productCardBadgeOutOfStock => 'BRAK';
+
+  @override
+  String get productCardBadgeOnOrder => 'NA ZAMÓWIENIE';
+
+  @override
+  String get productCardBadgeLast => 'OSTATNIE';
+
+  @override
+  String get customerReviewsHeading => 'OPINIE KLIENTÓW';
+
+  @override
+  String get trackingFeedbackHint => 'Twoja opinia pomaga nam budować Pharos.';
+
+  @override
+  String get reviewFormIntro =>
+      'Podziel się swoimi wrażeniami z innymi klientami.';
+
+  @override
+  String get ratingExcellent => 'REWELACJA!';
+
+  @override
+  String get ratingVeryGood => 'BARDZO DOBRZE';
+
+  @override
+  String get ratingOkay => 'MOŻE BYĆ';
+
+  @override
+  String get ratingPoor => 'SŁABO';
+
+  @override
+  String get ratingVeryPoor => 'BARDZO SŁABO';
+
+  @override
+  String get loginFailedFallback =>
+      'Nie udało się zalogować. Sprawdź e-mail i hasło.';
+
+  @override
+  String get registerFailedFallback =>
+      'Nie udało się utworzyć konta. Sprawdź wprowadzone dane.';
+
+  @override
+  String get profileUpdateFailedFallback =>
+      'Nie udało się zaktualizować profilu. Sprawdź wprowadzone dane.';
+
+  @override
+  String get addressSaveFailedFallback =>
+      'Nie udało się zapisać adresu. Sprawdź wprowadzone dane.';
 }
