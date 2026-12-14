@@ -71,10 +71,11 @@ class PharosNavigationDrawer extends StatelessWidget {
               Navigator.pop(context);
               Navigator.push(context, MaterialPageRoute(builder: (_) => const WishlistScreen()));
             }),
-            _buildMenuItem(context, Icons.calendar_month_outlined, l10n.calendar, () {
-              Navigator.pop(context);
-              Navigator.push(context, MaterialPageRoute(builder: (_) => const EventsScreen()));
-            }),
+            if (settings.hasPublicCalendar)
+              _buildMenuItem(context, Icons.calendar_month_outlined, settings.publicCalendarTitleFor(Localizations.localeOf(context).languageCode), () {
+                Navigator.pop(context);
+                Navigator.push(context, MaterialPageRoute(builder: (_) => const EventsScreen()));
+              }),
             _buildMenuItem(context, Icons.language_outlined, l10n.drawerLanguageCurrency, () {
               Navigator.pop(context);
               Navigator.push(context, MaterialPageRoute(builder: (_) => const LocalizationSettingsScreen()));

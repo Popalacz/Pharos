@@ -134,6 +134,11 @@ class DemoApiInterceptor extends Interceptor {
           'phone': '+48 22 000 00 00',
           'address': 'ul. Latarniowa 1, 00-001 Warszawa',
         },
+        'public_calendar': {
+          'enabled': true,
+          'embed_url': 'https://calendar.google.com/calendar/embed?src=6e67e8f88d83544199fb89c68454ba7c48aadf1f85e1fc86e0c56be537dc9670%40group.calendar.google.com&ctz=Europe%2FWarsaw',
+          'title': {'pl': 'Kalendarz wydarzeń', 'en': 'Events calendar'},
+        },
         'contact_config': {
           'map_enabled': true,
           'latitude': 52.2297,
