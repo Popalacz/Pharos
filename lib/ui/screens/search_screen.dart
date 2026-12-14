@@ -79,8 +79,8 @@ class _SearchScreenState extends State<SearchScreen> {
       backgroundColor: Colors.transparent,
       builder: (context) => Container(
         height: 300,
-        decoration: const BoxDecoration(
-          color: Color(0xFF1A1A1A),
+        decoration: BoxDecoration(
+          color: AppColors.surface,
           borderRadius: BorderRadius.vertical(top: Radius.circular(32)),
         ),
         child: Column(
@@ -98,13 +98,13 @@ class _SearchScreenState extends State<SearchScreen> {
                   height: 120,
                   repeat: true,
                 ),
-                const Icon(Icons.mic, color: AppColors.accentText, size: 40),
+                Icon(Icons.mic, color: AppColors.accentText, size: 40),
               ],
             ),
             const Spacer(),
             TextButton(
               onPressed: _stopListening,
-              child: Text(AppLocalizations.of(context)!.cancelButton, style: TextStyle(color: AppColors.border, fontWeight: FontWeight.bold)),
+              child: Text(AppLocalizations.of(context)!.cancelButton, style: TextStyle(color: AppColors.textSecondary, fontWeight: FontWeight.bold)),
             ),
             const SizedBox(height: 20),
           ],
@@ -132,7 +132,7 @@ class _SearchScreenState extends State<SearchScreen> {
           controller: _controller,
           autofocus: true,
           textInputAction: TextInputAction.search,
-          style: const TextStyle(color: AppColors.text),
+          style: TextStyle(color: AppColors.text),
           onChanged: (val) => context.read<SearchProvider>().onQueryChanged(val),
           onSubmitted: (_) => context.read<SearchProvider>().performFullSearch(),
           decoration: InputDecoration(
@@ -140,14 +140,14 @@ class _SearchScreenState extends State<SearchScreen> {
             border: InputBorder.none,
             enabledBorder: InputBorder.none,
             focusedBorder: InputBorder.none,
-            hintStyle: TextStyle(color: AppColors.text.withOpacity(0.3)),
+            hintStyle: TextStyle(color: AppColors.textMuted),
             filled: false,
           ),
         ),
         actions: [
           IconButton(
             tooltip: AppLocalizations.of(context)!.a11yVoiceSearch,
-            icon: const Icon(Icons.mic_none_rounded, color: AppColors.accentText),
+            icon: Icon(Icons.mic_none_rounded, color: AppColors.accentText),
             onPressed: _startListening,
           ),
           IconButton(
@@ -218,7 +218,7 @@ class _SearchScreenState extends State<SearchScreen> {
             children: [
               Text(
                 AppLocalizations.of(context)!.recentSearches,
-                style: TextStyle(color: AppColors.border, fontWeight: FontWeight.bold, fontSize: 12, letterSpacing: 1.2),
+                style: TextStyle(color: AppColors.textSecondary, fontWeight: FontWeight.bold, fontSize: 12, letterSpacing: 1.2),
               ),
               TextButton(
                 onPressed: () => searchProvider.clearRecentSearches(),
@@ -229,11 +229,11 @@ class _SearchScreenState extends State<SearchScreen> {
           ),
         ),
         ...searchProvider.recentSearches.map((query) => ListTile(
-          leading: const Icon(Icons.history, color: AppColors.border, size: 20),
-          title: Text(query, style: const TextStyle(color: AppColors.textSecondary, fontSize: 14)),
+          leading: Icon(Icons.history, color: AppColors.border, size: 20),
+          title: Text(query, style: TextStyle(color: AppColors.textSecondary, fontSize: 14)),
           trailing: IconButton(
             tooltip: AppLocalizations.of(context)!.a11yClose,
-            icon: const Icon(Icons.close, size: 16, color: AppColors.border),
+            icon: Icon(Icons.close, size: 16, color: AppColors.border),
             onPressed: () => searchProvider.removeRecentSearch(query),
           ),
           onTap: () {
@@ -250,11 +250,11 @@ class _SearchScreenState extends State<SearchScreen> {
     return ListView(
       children: [
         if (searchProvider.isSuggesting)
-          const LinearProgressIndicator(minHeight: 2, color: AppColors.accentText, backgroundColor: Colors.transparent),
+          LinearProgressIndicator(minHeight: 2, color: AppColors.accentText, backgroundColor: Colors.transparent),
         
         Padding(
           padding: EdgeInsets.fromLTRB(16, 24, 16, 8),
-          child: Text(AppLocalizations.of(context)!.suggestions, style: TextStyle(color: AppColors.border, fontWeight: FontWeight.bold, fontSize: 12, letterSpacing: 1.2)),
+          child: Text(AppLocalizations.of(context)!.suggestions, style: TextStyle(color: AppColors.textSecondary, fontWeight: FontWeight.bold, fontSize: 12, letterSpacing: 1.2)),
         ),
         
         ...searchProvider.suggestions.map((product) => ListTile(
@@ -264,9 +264,9 @@ class _SearchScreenState extends State<SearchScreen> {
             clipBehavior: Clip.antiAlias,
             child: CachedNetworkImage(imageUrl: product.imageUrl, fit: BoxFit.cover),
           ),
-          title: Text(product.name, style: const TextStyle(color: AppColors.text, fontSize: 14)),
-          subtitle: Text(product.manufacturerName, style: const TextStyle(color: AppColors.textDisabled, fontSize: 12)),
-          trailing: const Icon(Icons.north_west, size: 16, color: AppColors.border),
+          title: Text(product.name, style: TextStyle(color: AppColors.text, fontSize: 14)),
+          subtitle: Text(product.manufacturerName, style: TextStyle(color: AppColors.textMuted, fontSize: 12)),
+          trailing: Icon(Icons.north_west, size: 16, color: AppColors.border),
           onTap: () {
             Navigator.push(context, MaterialPageRoute(builder: (_) => ProductDetailsScreen(product: product)));
           },
@@ -303,7 +303,7 @@ class _SearchScreenState extends State<SearchScreen> {
             Text(
               message.toUpperCase(),
               textAlign: TextAlign.center,
-              style: TextStyle(color: AppColors.text.withOpacity(0.5), fontSize: 14, fontWeight: FontWeight.w900, letterSpacing: 1.5),
+              style: TextStyle(color: AppColors.textSecondary, fontSize: 14, fontWeight: FontWeight.w900, letterSpacing: 1.5),
             ),
           ],
         ),

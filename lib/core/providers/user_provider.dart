@@ -9,6 +9,7 @@ import 'package:pharos/data/repositories/address_repository.dart';
 import 'package:pharos/data/models/user_model.dart';
 import 'package:pharos/data/repositories/user_repository.dart';
 import 'package:pharos/core/network/api_service.dart';
+import 'package:pharos/core/config/platform_features.dart';
 import 'package:pharos/core/services/notification_service.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:local_auth/local_auth.dart';
@@ -272,6 +273,8 @@ class UserProvider extends ChangeNotifier {
   }
 
   Future<void> logisticsAutomation({required String orderId, required double amount}) async {
+    if (!PlatformFeatures.isFirebaseAvailable) return;
+
     try {
       // Pobieramy dane o zamówieniu (w prawdziwej apce z PrestaShop)
       // Tutaj używamy naszego serwisu Google Calendar (Twój Cel nr 5)
@@ -287,6 +290,8 @@ class UserProvider extends ChangeNotifier {
   }
 
   Future<bool> authenticateBiometrically() async {
+    if (!PlatformFeatures.isBiometricAvailable) return true;
+
     try {
       final bool canAuthenticateWithBiometrics = await _localAuth.canCheckBiometrics;
       final bool canAuthenticate = canAuthenticateWithBiometrics || await _localAuth.isDeviceSupported();
@@ -307,7 +312,7 @@ class UserProvider extends ChangeNotifier {
   }
 
   Future<void> _syncFcmToken() async {
-    if (_user == null) return;
+    if (_user == null || !PlatformFeatures.isFirebaseAvailable) return;
     try {
       final token = await FirebaseMessaging.instance.getToken();
       if (token != null) {

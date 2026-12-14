@@ -13,4 +13,11 @@ class GoogleConfig {
   );
 
   static bool get hasServerClientId => serverClientId.isNotEmpty;
+
+  /// Google Places API key for address suggestions in checkout. A separate key, restricted in Google Cloud
+  /// to the app package and to the Places API. Empty: suggestions are switched off.
+  static const String placesApiKey = String.fromEnvironment(
+    'GOOGLE_PLACES_API_KEY',
+    defaultValue: '',
+  );
 }

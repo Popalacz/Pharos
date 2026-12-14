@@ -39,12 +39,12 @@ class PharosButton extends StatelessWidget {
 
   Widget _buildButton(BuildContext context, bool isEnabled) {
     final content = isLoading
-        ? const SizedBox(
+        ? SizedBox(
             width: 24,
             height: 24,
             child: CircularProgressIndicator(
               strokeWidth: 2.5,
-              valueColor: AlwaysStoppedAnimation<Color>(AppColors.text),
+              valueColor: AlwaysStoppedAnimation<Color>(AppColors.onAccent),
             ),
           )
         : Row(
@@ -56,11 +56,10 @@ class PharosButton extends StatelessWidget {
                 const SizedBox(width: 10),
               ],
               Text(
-                label.toUpperCase(),
+                label,
                 style: const TextStyle(
-                  fontWeight: FontWeight.w900,
-                  fontSize: 15,
-                  letterSpacing: 1.5,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 16,
                 ),
               ),
             ],
@@ -79,9 +78,9 @@ class PharosButton extends StatelessWidget {
           onPressed: wrappedOnPressed,
           style: ElevatedButton.styleFrom(
             backgroundColor: AppColors.accent,
-            foregroundColor: AppColors.text,
-            disabledBackgroundColor: AppColors.divider,
-            disabledForegroundColor: AppColors.border,
+            foregroundColor: AppColors.onAccent,
+            disabledBackgroundColor: AppColors.fill,
+            disabledForegroundColor: AppColors.textDisabled,
             elevation: 0,
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           ),
@@ -123,7 +122,7 @@ class PharosButton extends StatelessWidget {
           onPressed: wrappedOnPressed,
           style: ElevatedButton.styleFrom(
             backgroundColor: AppColors.errorFill,
-            foregroundColor: AppColors.text,
+            foregroundColor: AppColors.onAccent,
             elevation: 0,
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           ),

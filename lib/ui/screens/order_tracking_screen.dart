@@ -1,5 +1,6 @@
 import 'package:pharos/core/utils/app_logger.dart';
 import 'package:flutter/material.dart';
+import 'package:pharos/core/theme/order_status_color.dart';
 import 'package:pharos/core/theme/app_spacing.dart';
 import 'package:flutter/services.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -144,8 +145,8 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
           IconButton(
             tooltip: AppLocalizations.of(context)!.a11yRefresh,
             icon: _isRefreshing 
-                ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.accentText))
-                : const Icon(Icons.refresh_rounded, color: AppColors.text),
+                ? SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.accentText))
+                : Icon(Icons.refresh_rounded, color: AppColors.text),
             onPressed: _isRefreshing ? null : _refreshOrder,
           )
         ],
@@ -206,7 +207,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(24),
         border: Border.all(color: AppColors.text.withOpacity(0.05)),
-        boxShadow: [BoxShadow(color: AppColors.black.withOpacity(0.5), blurRadius: 15, offset: const Offset(0, 8))],
+        boxShadow: [BoxShadow(color: AppColors.shadow.withOpacity(AppColors.shadowOpacity), blurRadius: 15, offset: const Offset(0, 8))],
       ),
       child: GoogleMap(
         initialCameraPosition: const CameraPosition(target: _courierLoc, zoom: 14),
@@ -232,7 +233,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
         ),
         Text(
           'DZIŚ, ${DateTime.now().hour}:${DateTime.now().minute.toString().padLeft(2, '0')}',
-          style: const TextStyle(fontSize: 12, color: AppColors.divider),
+          style: TextStyle(fontSize: 12, color: AppColors.divider),
         ),
       ],
     );
@@ -242,7 +243,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
     return Container(
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: const Color(0xFF1A1A1A),
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(24),
         border: Border.all(color: AppColors.text.withOpacity(0.05)),
       ),
@@ -254,25 +255,25 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(AppLocalizations.of(context)!.referenceLabel, style: TextStyle(color: AppColors.border, fontSize: 12, fontWeight: FontWeight.bold, letterSpacing: 1)),
+                  Text(AppLocalizations.of(context)!.referenceLabel, style: TextStyle(color: AppColors.textSecondary, fontSize: 12, fontWeight: FontWeight.bold, letterSpacing: 1)),
                   const SizedBox(height: AppSpacing.s4),
-                  Text(_currentOrder.reference, style: const TextStyle(color: AppColors.text, fontWeight: FontWeight.w900, fontSize: 18)),
+                  Text(_currentOrder.reference, style: TextStyle(color: AppColors.text, fontWeight: FontWeight.w900, fontSize: 18)),
                 ],
               ),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
-                  color: AppColors.accent.withOpacity(0.15),
-                  borderRadius: BorderRadius.circular(6),
+                  color: OrderStatusColor.of(_currentOrder.status).withOpacity(0.15),
+                  borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(
                   _currentOrder.status.toUpperCase(),
-                  style: const TextStyle(color: AppColors.accentText, fontSize: 12, fontWeight: FontWeight.bold),
+                  style: TextStyle(color: OrderStatusColor.of(_currentOrder.status), fontSize: 12, fontWeight: FontWeight.bold),
                 ),
               ),
             ],
           ),
-          const Padding(padding: EdgeInsets.symmetric(vertical: 20), child: Divider(color: AppColors.divider, height: 1)),
+          Padding(padding: EdgeInsets.symmetric(vertical: 20), child: Divider(color: AppColors.divider, height: 1)),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -290,9 +291,9 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: const TextStyle(color: AppColors.border, fontSize: 12, fontWeight: FontWeight.bold)),
+        Text(label, style: TextStyle(color: AppColors.textSecondary, fontSize: 12, fontWeight: FontWeight.bold)),
         const SizedBox(height: AppSpacing.s4),
-        Text(value, style: const TextStyle(color: AppColors.text, fontWeight: FontWeight.bold, fontSize: 12)),
+        Text(value, style: TextStyle(color: AppColors.text, fontWeight: FontWeight.bold, fontSize: 12)),
       ],
     );
   }
@@ -309,11 +310,11 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
       ),
       child: Column(
         children: [
-          const Icon(Icons.star_rounded, color: AppColors.success, size: 40),
+          Icon(Icons.star_rounded, color: AppColors.success, size: 40),
           const SizedBox(height: AppSpacing.s12),
           Text(AppLocalizations.of(context)!.rateProductsQuestion, style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 1, fontSize: 14)),
           const SizedBox(height: AppSpacing.s8),
-          const Text(
+          Text(
             'Twoja opinia pomaga nam budować Pharos.',
             textAlign: TextAlign.center,
             style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
@@ -326,7 +327,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
               onPressed: () {
                 Navigator.push(context, MaterialPageRoute(builder: (_) => ReviewFormScreen(orderId: _currentOrder.id, title: AppLocalizations.of(context)!.reviewTitle)));
               },
-              style: ElevatedButton.styleFrom(backgroundColor: AppColors.success, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
+              style: ElevatedButton.styleFrom(backgroundColor: AppColors.successFill, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
               child: Text(AppLocalizations.of(context)!.addReviewButton, style: TextStyle(fontWeight: FontWeight.bold)),
             ),
           )
@@ -346,7 +347,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
       ),
       child: Column(
         children: [
-          const Icon(Icons.support_agent_rounded, color: AppColors.accentText, size: 32),
+          Icon(Icons.support_agent_rounded, color: AppColors.accentText, size: 32),
           const SizedBox(height: AppSpacing.s12),
           Text(AppLocalizations.of(context)!.technicalHelp, style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 1, fontSize: 14)),
           const SizedBox(height: AppSpacing.s16),
@@ -357,7 +358,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
               onPressed: () {},
               style: OutlinedButton.styleFrom(
                 foregroundColor: AppColors.accentText,
-                side: const BorderSide(color: AppColors.accent),
+                side: BorderSide(color: AppColors.accent),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
               ),
               child: Text(AppLocalizations.of(context)!.askQuestionButton, style: TextStyle(fontWeight: FontWeight.bold)),
@@ -409,7 +410,7 @@ class _OrderTimelineTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = state == _TimelineState.completed ? AppColors.success : (state == _TimelineState.active ? AppColors.accent : AppColors.text.withOpacity(0.05));
+    final color = state == _TimelineState.completed ? AppColors.success : (state == _TimelineState.active ? AppColors.inProgress : AppColors.textDisabled);
     return IntrinsicHeight(
       child: Row(
         children: [

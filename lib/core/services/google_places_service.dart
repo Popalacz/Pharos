@@ -1,5 +1,6 @@
 import 'package:pharos/core/utils/app_logger.dart';
 import 'package:dio/dio.dart';
+import 'package:pharos/core/api/api_config.dart';
 import 'package:pharos/core/network/http_client.dart';
 
 class GooglePlacesService {
@@ -9,7 +10,7 @@ class GooglePlacesService {
   GooglePlacesService(this._apiKey);
 
   Future<List<dynamic>> getSuggestions(String query) async {
-    if (query.isEmpty) return [];
+    if (query.isEmpty || _apiKey.isEmpty || ApiConfig.isDemoMode) return [];
     
     try {
       final response = await _dio.get(

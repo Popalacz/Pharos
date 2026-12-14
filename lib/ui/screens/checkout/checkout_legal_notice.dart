@@ -30,7 +30,7 @@ class CheckoutLegalNotice extends StatelessWidget {
       children: [
         Text(
           l10n.checkoutLegalNotice,
-          style: TextStyle(fontSize: 12, height: 1.4, color: AppColors.text.withOpacity(0.6)),
+          style: TextStyle(fontSize: 12, height: 1.4, color: AppColors.textSecondary),
         ),
         if (links.isNotEmpty)
           Wrap(

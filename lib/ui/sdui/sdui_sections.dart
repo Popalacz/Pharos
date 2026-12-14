@@ -2,6 +2,7 @@ import 'package:pharos/core/theme/app_colors.dart';
 import 'package:pharos/core/utils/app_logger.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:pharos/core/theme/app_spacing.dart';
 import 'package:pharos/data/models/category_model.dart';
 import 'package:pharos/data/models/product_model.dart';
 import 'package:pharos/ui/widgets/pharos_product_card.dart';
@@ -22,48 +23,147 @@ List<ProductModel> _parseProductItems(List items) {
   return products;
 }
 
-class BannerSliderSection extends StatelessWidget {
+class BannerSliderSection extends StatefulWidget {
   final Map<String, dynamic> data;
+  final ValueChanged<int?>? onCategorySelected;
 
-  const BannerSliderSection({super.key, required this.data});
+  const BannerSliderSection({super.key, required this.data, this.onCategorySelected});
+
+  @override
+  State<BannerSliderSection> createState() => _BannerSliderSectionState();
+}
+
+class _BannerSliderSectionState extends State<BannerSliderSection> {
+  static const double _bannerHeight = 160;
+
+  final PageController _pageController = PageController(viewportFraction: 0.94);
+  int _currentPage = 0;
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    final items = data['items'] as List? ?? [];
-    if (items.isEmpty) return const SizedBox.shrink();
+    final banners = (widget.data['items'] as List? ?? [])
+        .whereType<Map>()
+        .map((item) => Map<String, dynamic>.from(item))
+        .toList();
+    if (banners.isEmpty) return const SizedBox.shrink();
 
-    return SizedBox(
-      height: 200,
-      child: PageView.builder(
-        itemCount: items.length,
-        itemBuilder: (context, index) {
-          final item = items[index] as Map<String, dynamic>;
-          final imageUrl = item['image']?.toString() ?? '';
-          if (imageUrl.isEmpty) return const SizedBox.shrink();
+    return Column(
+      children: [
+        SizedBox(
+          height: _bannerHeight + AppSpacing.s16,
+          child: PageView.builder(
+            controller: _pageController,
+            itemCount: banners.length,
+            onPageChanged: (page) => setState(() => _currentPage = page),
+            itemBuilder: (context, index) => _buildBanner(banners[index]),
+          ),
+        ),
+        if (banners.length > 1) _buildPageDots(banners.length),
+      ],
+    );
+  }
 
-          return Container(
-            margin: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(20),
-              image: DecorationImage(image: NetworkImage(imageUrl), fit: BoxFit.cover),
-            ),
-            child: Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(20),
-                gradient: LinearGradient(
-                  begin: Alignment.bottomCenter,
-                  colors: [AppColors.black.withOpacity(0.6), Colors.transparent],
+  Widget _buildBanner(Map<String, dynamic> banner) {
+    final kicker = banner['kicker']?.toString() ?? '';
+    final title = banner['title']?.toString() ?? '';
+    final subtitle = banner['subtitle']?.toString() ?? '';
+    final imageUrl = banner['image']?.toString() ?? '';
+    final categoryId = int.tryParse(banner['category_id']?.toString() ?? '');
+    final fallback = DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(colors: [AppColors.accent, AppColors.accentText]),
+      ),
+    );
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: AppSpacing.s8),
+      child: Semantics(
+        button: categoryId != null,
+        label: [kicker, title, subtitle].where((text) => text.isNotEmpty).join('. '),
+        child: Material(
+          color: Colors.transparent,
+          borderRadius: BorderRadius.circular(24),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: categoryId == null ? null : () => widget.onCategorySelected?.call(categoryId),
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                if (imageUrl.isEmpty)
+                  fallback
+                else
+                  Image.network(
+                    imageUrl,
+                    fit: BoxFit.cover,
+                    excludeFromSemantics: true,
+                    errorBuilder: (context, error, stackTrace) => fallback,
+                    loadingBuilder: (context, child, progress) => progress == null ? child : fallback,
+                  ),
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.centerLeft,
+                      end: Alignment.centerRight,
+                      colors: [AppColors.black.withOpacity(0.55), Colors.transparent],
+                    ),
+                  ),
                 ),
-              ),
-              padding: const EdgeInsets.all(20),
-              alignment: Alignment.bottomLeft,
-              child: Text(
-                item['title']?.toString() ?? '',
-                style: const TextStyle(color: AppColors.text, fontSize: 22, fontWeight: FontWeight.bold),
-              ),
+                Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (kicker.isNotEmpty)
+                        Text(kicker, style: const TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w600)),
+                      if (title.isNotEmpty)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 2, bottom: 6),
+                          child: Text(
+                            title,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(color: Colors.white, fontSize: 26, fontWeight: FontWeight.w700, height: 1.15),
+                          ),
+                        ),
+                      if (subtitle.isNotEmpty)
+                        Text(subtitle, style: const TextStyle(color: Colors.white, fontSize: 14)),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildPageDots(int count) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppSpacing.s8),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: List.generate(count, (index) {
+          final isActive = index == _currentPage;
+
+          return AnimatedContainer(
+            duration: const Duration(milliseconds: 200),
+            margin: const EdgeInsets.symmetric(horizontal: 3),
+            width: isActive ? 20 : 8,
+            height: 8,
+            decoration: BoxDecoration(
+              color: isActive ? AppColors.accentText : AppColors.inputBorder,
+              borderRadius: BorderRadius.circular(4),
             ),
           );
-        },
+        }),
       ),
     );
   }
@@ -119,8 +219,8 @@ class CategoryChipsSection extends StatelessWidget {
         selected: isSelected,
         onSelected: (_) => onCategorySelected(id),
         selectedColor: AppColors.accent,
-        backgroundColor: AppColors.text.withOpacity(0.05),
-        labelStyle: TextStyle(color: isSelected ? AppColors.text : AppColors.textSecondary, fontWeight: FontWeight.bold),
+        backgroundColor: AppColors.fill,
+        labelStyle: TextStyle(color: isSelected ? AppColors.onAccent : AppColors.textSecondary, fontWeight: FontWeight.bold),
         showCheckmark: false,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20), side: BorderSide.none),
       ),
@@ -142,7 +242,7 @@ class SectionHeaderWidget extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(title, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: AppColors.text)),
+          Text(title, style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: AppColors.text)),
           if (onSeeAll != null)
             InkWell(
               onTap: onSeeAll,

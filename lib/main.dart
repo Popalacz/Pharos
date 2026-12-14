@@ -12,6 +12,9 @@ import 'package:pharos/core/providers/settings_provider.dart';
 import 'package:pharos/core/providers/consent_provider.dart';
 import 'package:pharos/ui/widgets/consent_dialog.dart';
 import 'package:pharos/core/theme/app_theme.dart';
+import 'package:pharos/core/theme/app_colors.dart';
+import 'package:pharos/core/theme/theme_rebuilder.dart';
+import 'package:pharos/core/providers/theme_provider.dart';
 import 'package:pharos/ui/screens/home_screen.dart';
 import 'package:pharos/ui/screens/profile_screen.dart';
 import 'package:pharos/ui/screens/cart_screen.dart';
@@ -30,6 +33,7 @@ import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:pharos/core/api/api_config.dart';
+import 'package:pharos/core/config/platform_features.dart';
 import 'package:pharos/core/network/api_service.dart';
 import 'package:pharos/data/repositories/cart_repository.dart';
 import 'package:pharos/data/repositories/user_repository.dart';
@@ -39,22 +43,25 @@ import 'package:version/version.dart' as v;
 import 'package:url_launcher/url_launcher.dart';
 import 'package:pharos/core/config/google_config.dart';
 import 'package:pharos/core/utils/form_validation.dart';
+import 'package:pharos/core/navigation/main_tab_controller.dart';
 import 'package:pharos/l10n/app_localizations.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   
-  try {
-    await Firebase.initializeApp();
-    if (!GoogleConfig.hasServerClientId) {
-      AppLog.w(
-        'Google Sign-In: brak GOOGLE_SERVER_CLIENT_ID. '
-        'Dodaj SHA-1 w Firebase, pobierz google-services.json '
-        'i uruchom z --dart-define=GOOGLE_SERVER_CLIENT_ID=...',
-      );
+  if (PlatformFeatures.isFirebaseAvailable) {
+    try {
+      await Firebase.initializeApp();
+      if (!GoogleConfig.hasServerClientId) {
+        AppLog.w(
+          'Google Sign-In: brak GOOGLE_SERVER_CLIENT_ID. '
+          'Dodaj SHA-1 w Firebase, pobierz google-services.json '
+          'i uruchom z --dart-define=GOOGLE_SERVER_CLIENT_ID=...',
+        );
+      }
+    } catch (e) {
+      AppLog.e('Firebase Init Error: $e');
     }
-  } catch (e) {
-    AppLog.e('Firebase Init Error: $e');
   }
 
   final consentProvider = ConsentProvider();
@@ -63,13 +70,15 @@ void main() async {
   final apiService = ApiService();
   final settingsProvider = SettingsProvider(apiService: apiService);
 
-  FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
-  PlatformDispatcher.instance.onError = (error, stack) {
-    FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
-    return true;
-  };
+  if (PlatformFeatures.isFirebaseAvailable) {
+    FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
+    PlatformDispatcher.instance.onError = (error, stack) {
+      FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
+      return true;
+    };
 
-  NotificationService().initialize();
+    NotificationService().initialize();
+  }
   
   runApp(
     MultiProvider(
@@ -77,6 +86,7 @@ void main() async {
         Provider<ApiService>.value(value: apiService),
         ChangeNotifierProvider.value(value: settingsProvider),
         ChangeNotifierProvider.value(value: consentProvider),
+        ChangeNotifierProvider(create: (_) => ThemeProvider()),
         Provider<ISystemRepository>(
           create: (_) => SystemRepository(apiService: apiService),
         ),
@@ -144,8 +154,8 @@ class PharosApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Consumer2<SettingsProvider, LocalizationProvider>(
-      builder: (context, settingsProvider, localizationProvider, child) {
+    return Consumer3<SettingsProvider, LocalizationProvider, ThemeProvider>(
+      builder: (context, settingsProvider, localizationProvider, themeProvider, child) {
         final l10n = AppLocalizations.of(context);
 
         if (settingsProvider.settings.appDebug) {
@@ -170,7 +180,9 @@ class PharosApp extends StatelessWidget {
           navigatorKey: navigatorKey,
           debugShowCheckedModeBanner: false,
           title: settingsProvider.settings.storeName,
-          theme: AppTheme.dark,
+          theme: AppTheme.light,
+          darkTheme: AppTheme.dark,
+          themeMode: themeProvider.themeMode,
           locale: localizationProvider.locale,
           supportedLocales: AppLocalizations.supportedLocales,
           localizationsDelegates: const [
@@ -181,7 +193,7 @@ class PharosApp extends StatelessWidget {
           ],
           builder: (context, child) {
             FormValidation.l10n = AppLocalizations.of(context);
-            return child ?? const SizedBox.shrink();
+            return ThemeRebuilder(child: child ?? const SizedBox.shrink());
           },
           home: const UpdateCheckWrapper(child: ConsentGate(child: MainNavigation())),
         );
@@ -351,8 +363,16 @@ class _MainNavigationState extends State<MainNavigation> with WidgetsBindingObse
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    MainTabController.requests.addListener(_onTabRequested);
     DeepLinkService().initialize(context);
     WidgetsBinding.instance.addPostFrameCallback((_) => _syncNotificationLanguage());
+  }
+
+  void _onTabRequested() {
+    final request = MainTabController.requests.value;
+    if (request == null || !mounted) return;
+
+    setState(() => _selectedIndex = request.tabIndex);
   }
 
   Future<void> _syncNotificationLanguage() async {
@@ -367,6 +387,7 @@ class _MainNavigationState extends State<MainNavigation> with WidgetsBindingObse
 
   @override
   void dispose() {
+    MainTabController.requests.removeListener(_onTabRequested);
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
@@ -425,7 +446,7 @@ class _MainNavigationState extends State<MainNavigation> with WidgetsBindingObse
         ),
         bottomNavigationBar: Container(
           decoration: BoxDecoration(
-            boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 10)],
+            boxShadow: [BoxShadow(color: AppColors.shadow.withOpacity(AppColors.shadowOpacity), blurRadius: 12)],
           ),
           child: BottomNavigationBar(
             currentIndex: _selectedIndex,
@@ -435,12 +456,12 @@ class _MainNavigationState extends State<MainNavigation> with WidgetsBindingObse
                 _refreshOrdersIfLoggedIn();
               }
             },
-            selectedItemColor: Colors.orange,
-            unselectedItemColor: Colors.grey,
+            selectedItemColor: AppColors.accentText,
+            unselectedItemColor: AppColors.textMuted,
             showSelectedLabels: true,
             showUnselectedLabels: true,
             type: BottomNavigationBarType.fixed,
-            backgroundColor: Colors.white,
+            backgroundColor: AppColors.surface,
             elevation: 0,
             items: [
               BottomNavigationBarItem(icon: const Icon(Icons.home_outlined), activeIcon: const Icon(Icons.home), label: l10n.home),
