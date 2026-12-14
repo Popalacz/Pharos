@@ -361,5 +361,11 @@
   "placeOrderWithObligation": "Zamawiam z obowiązkiem zapłaty",
   "amountDueLabel": "Do zapłaty",
   "amountDueHint": "z VAT i dostawą",
-  "errorPrefix": "Błąd:"
+  "errorPrefix": "Błąd:",
+  "checkoutErrorIncompleteAddress": "Uzupełnij poprawny adres dostawy.",
+  "checkoutErrorNoShippingMethod": "Wybierz metodę dostawy.",
+  "checkoutErrorNoPaymentMethod": "Wybierz metodę płatności.",
+  "checkoutErrorIncompleteSteps": "Uzupełnij wszystkie kroki zamówienia.",
+  "checkoutErrorCartChanged": "Ceny lub dostępność produktów uległy zmianie. Sprawdź koszyk.",
+  "voucherRejected": "Nie udało się zastosować kodu."
 }

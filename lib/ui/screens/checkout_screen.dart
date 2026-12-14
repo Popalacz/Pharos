@@ -18,6 +18,7 @@ import 'package:pharos/core/constants/pharos_layout.dart';
 import 'package:pharos/core/services/analytics_service.dart';
 import 'package:pharos/core/services/google_places_service.dart';
 import 'package:pharos/ui/screens/checkout/checkout_chrome.dart';
+import 'package:pharos/ui/screens/checkout/checkout_error_texts.dart';
 import 'package:pharos/ui/screens/checkout/checkout_guest_form.dart';
 import 'package:pharos/ui/screens/checkout/checkout_legal_notice.dart';
 import 'package:pharos/ui/screens/checkout/checkout_option_cards.dart';
@@ -604,7 +605,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       setState(() => _isApplyingVoucher = false);
       if (error != null) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(error), backgroundColor: AppColors.errorFill, behavior: SnackBarBehavior.floating),
+          SnackBar(content: Text(error.text(_l10n)), backgroundColor: AppColors.errorFill, behavior: SnackBarBehavior.floating),
         );
       } else {
         _voucherController.clear();
@@ -836,7 +837,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       );
 
       if (prepared == null) {
-        throw Exception(_checkoutNotifier.errorMessage ?? _l10n.cartVerifyFailed);
+        throw Exception(_checkoutNotifier.error?.text(_l10n) ?? _l10n.cartVerifyFailed);
       }
 
       if (cart.idCart == null) {

@@ -890,4 +890,25 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get errorPrefix => 'Błąd:';
+
+  @override
+  String get checkoutErrorIncompleteAddress =>
+      'Uzupełnij poprawny adres dostawy.';
+
+  @override
+  String get checkoutErrorNoShippingMethod => 'Wybierz metodę dostawy.';
+
+  @override
+  String get checkoutErrorNoPaymentMethod => 'Wybierz metodę płatności.';
+
+  @override
+  String get checkoutErrorIncompleteSteps =>
+      'Uzupełnij wszystkie kroki zamówienia.';
+
+  @override
+  String get checkoutErrorCartChanged =>
+      'Ceny lub dostępność produktów uległy zmianie. Sprawdź koszyk.';
+
+  @override
+  String get voucherRejected => 'Nie udało się zastosować kodu.';
 }

@@ -368,5 +368,11 @@
   "placeOrderWithObligation": "Place order with obligation to pay",
   "amountDueLabel": "Amount due",
   "amountDueHint": "incl. VAT and delivery",
-  "errorPrefix": "Error:"
+  "errorPrefix": "Error:",
+  "checkoutErrorIncompleteAddress": "Complete a valid delivery address.",
+  "checkoutErrorNoShippingMethod": "Choose a delivery method.",
+  "checkoutErrorNoPaymentMethod": "Choose a payment method.",
+  "checkoutErrorIncompleteSteps": "Complete all checkout steps.",
+  "checkoutErrorCartChanged": "Prices or availability of products have changed. Check your cart.",
+  "voucherRejected": "The code could not be applied."
 }

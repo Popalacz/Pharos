@@ -7,6 +7,9 @@ import 'package:pharos/data/repositories/checkout_repository.dart';
 
 enum CheckoutStep { address, shipping, payment, review, placingOrder, success }
 
+/// Reasons the checkout cannot move on. The view turns them into texts in the user's language.
+enum CheckoutError { incompleteAddress, noShippingMethod, noPaymentMethod, incompleteSteps, cartChanged }
+
 class CheckoutNotifier extends ChangeNotifier {
   CheckoutNotifier({
     required CheckoutRepository checkoutRepository,
@@ -28,7 +31,7 @@ class CheckoutNotifier extends ChangeNotifier {
   bool paymentsError = false;
   bool isLoadingOptions = false;
   bool isPlacingOrder = false;
-  String? errorMessage;
+  CheckoutError? error;
   double? shippingCost;
 
   bool get hasValidAddress => selectedAddress != null;
@@ -126,25 +129,25 @@ class CheckoutNotifier extends ChangeNotifier {
   }
 
   void goToNextStep({required bool guestAddressValid}) {
-    errorMessage = null;
+    error = null;
     switch (step) {
       case CheckoutStep.address:
         if (!validateCurrentStep(guestAddressValid: guestAddressValid)) {
-          errorMessage = 'Uzupełnij poprawny adres dostawy.';
+          error = CheckoutError.incompleteAddress;
           break;
         }
         step = (carriers?.isNotEmpty ?? false) ? CheckoutStep.shipping : CheckoutStep.payment;
         break;
       case CheckoutStep.shipping:
         if (!hasValidShipping) {
-          errorMessage = 'Wybierz metodę dostawy.';
+          error = CheckoutError.noShippingMethod;
           break;
         }
         step = (payments?.isNotEmpty ?? false) ? CheckoutStep.payment : CheckoutStep.review;
         break;
       case CheckoutStep.payment:
         if (!hasValidPayment) {
-          errorMessage = 'Wybierz metodę płatności.';
+          error = CheckoutError.noPaymentMethod;
           break;
         }
         step = CheckoutStep.review;
@@ -158,7 +161,7 @@ class CheckoutNotifier extends ChangeNotifier {
   }
 
   void goToPreviousStep() {
-    errorMessage = null;
+    error = null;
     switch (step) {
       case CheckoutStep.shipping:
         step = CheckoutStep.address;
@@ -187,7 +190,7 @@ class CheckoutNotifier extends ChangeNotifier {
     int? customerId,
   }) async {
     if (!validateCurrentStep(guestAddressValid: guestAddressValid)) {
-      errorMessage = 'Uzupełnij wszystkie kroki checkoutu.';
+      error = CheckoutError.incompleteSteps;
       notifyListeners();
       return null;
     }
@@ -200,7 +203,7 @@ class CheckoutNotifier extends ChangeNotifier {
 
     final isValid = await verifyPricesAndStock(cart, customerId: customerId);
     if (!isValid) {
-      errorMessage = 'Ceny lub dostępność produktów uległy zmianie. Sprawdź koszyk.';
+      error = CheckoutError.cartChanged;
       step = CheckoutStep.address;
       isPlacingOrder = false;
       notifyListeners();
