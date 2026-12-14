@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:pharos/core/theme/app_spacing.dart';
 import 'package:provider/provider.dart';
 import 'package:pharos/core/providers/localization_provider.dart';
+import 'package:pharos/core/providers/settings_provider.dart';
 import 'package:pharos/core/theme/app_colors.dart';
 import 'package:pharos/l10n/app_localizations.dart';
 import 'package:shimmer/shimmer.dart';
@@ -23,22 +24,26 @@ class _EventsScreenState extends State<EventsScreen> {
   bool _isLoading = true;
   bool _hasError = false;
   bool _isInitialized = false;
+  String? _calendarUrl;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (!_isInitialized) {
       _isInitialized = true;
+      final settings = context.read<SettingsProvider>().settings;
+      _calendarUrl = settings.hasPublicCalendar ? settings.publicCalendarEmbedUrl : null;
       if (!kIsWeb) {
         _initializeWebView();
       }
     }
   }
 
-  static const String _calendarUrl = "https://calendar.google.com/calendar/embed?src=6e67e8f88d83544199fb89c68454ba7c48aadf1f85e1fc86e0c56be537dc9670%40group.calendar.google.com&ctz=Europe%2FWarsaw";
-
   Future<void> _openCalendarInBrowser() async {
-    await launchUrl(Uri.parse(_calendarUrl), mode: LaunchMode.externalApplication);
+    final calendarUrl = _calendarUrl;
+    if (calendarUrl == null) return;
+
+    await launchUrl(Uri.parse(calendarUrl), mode: LaunchMode.externalApplication);
   }
 
   Widget _buildWebFallback(BuildContext context) {
@@ -64,7 +69,8 @@ class _EventsScreenState extends State<EventsScreen> {
   }
 
   void _initializeWebView() {
-    const String calendarUrl = _calendarUrl;
+    final calendarUrl = _calendarUrl;
+    if (calendarUrl == null) return;
 
     _webViewController = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
@@ -84,19 +90,25 @@ class _EventsScreenState extends State<EventsScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final settings = context.watch<SettingsProvider>().settings;
+    final title = _calendarUrl == null
+        ? l10n.calendar
+        : settings.publicCalendarTitleFor(Localizations.localeOf(context).languageCode);
 
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
         title: Text(
-          l10n.calendar.toUpperCase(), // "WYDARZENIA" w ARB
+          title.toUpperCase(),
           style: const TextStyle(fontWeight: FontWeight.w900, letterSpacing: 2, fontSize: 16),
         ),
         centerTitle: true,
         backgroundColor: Colors.transparent,
         elevation: 0,
       ),
-      body: kIsWeb
+      body: _calendarUrl == null
+          ? Center(child: Text(l10n.calendarUnavailable, style: TextStyle(color: AppColors.textMuted)))
+          : kIsWeb
           ? _buildWebFallback(context)
           : _hasError
           ? _buildErrorState(context)
