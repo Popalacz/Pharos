@@ -1966,6 +1966,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Confirm your identity with fingerprint, Face ID or the device PIN'**
   String get biometricReason;
+
+  /// No description provided for @remindersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Replacement reminders'**
+  String get remindersTitle;
+
+  /// No description provided for @remindersTileSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Products that wear out and need replacing'**
+  String get remindersTileSubtitle;
+
+  /// No description provided for @remindersTileDueSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Due for replacement soon: {count}'**
+  String remindersTileDueSoon(int count);
+
+  /// No description provided for @remindersEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no reminders yet. They appear after you buy products with a set replacement time, such as water filters.'**
+  String get remindersEmpty;
+
+  /// No description provided for @remindersLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load reminders.'**
+  String get remindersLoadError;
+
+  /// No description provided for @reminderDueIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{Replace today} =1{Replace tomorrow} other{Replace in {days} days}}'**
+  String reminderDueIn(int days);
+
+  /// No description provided for @reminderOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{Overdue by 1 day} other{Overdue by {days} days}}'**
+  String reminderOverdue(int days);
+
+  /// No description provided for @reminderLastPurchase.
+  ///
+  /// In en, this message translates to:
+  /// **'Last purchase: {date}'**
+  String reminderLastPurchase(String date);
+
+  /// No description provided for @reminderBuyAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy again'**
+  String get reminderBuyAgain;
 }
 
 class _AppLocalizationsDelegate

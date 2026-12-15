@@ -410,5 +410,18 @@
   "voucherRejected": "The code could not be applied.",
   "googleLoginInterrupted": "Google sign-in was interrupted or the configuration is incorrect.",
   "googleLoginUnexpected": "An unexpected error occurred during Google sign-in.",
-  "biometricReason": "Confirm your identity with fingerprint, Face ID or the device PIN"
+  "biometricReason": "Confirm your identity with fingerprint, Face ID or the device PIN",
+  "remindersTitle": "Replacement reminders",
+  "remindersTileSubtitle": "Products that wear out and need replacing",
+  "remindersTileDueSoon": "Due for replacement soon: {count}",
+  "@remindersTileDueSoon": {"placeholders": {"count": {"type": "int"}}},
+  "remindersEmpty": "You have no reminders yet. They appear after you buy products with a set replacement time, such as water filters.",
+  "remindersLoadError": "Could not load reminders.",
+  "reminderDueIn": "{days, plural, =0{Replace today} =1{Replace tomorrow} other{Replace in {days} days}}",
+  "@reminderDueIn": {"placeholders": {"days": {"type": "int"}}},
+  "reminderOverdue": "{days, plural, =1{Overdue by 1 day} other{Overdue by {days} days}}",
+  "@reminderOverdue": {"placeholders": {"days": {"type": "int"}}},
+  "reminderLastPurchase": "Last purchase: {date}",
+  "@reminderLastPurchase": {"placeholders": {"date": {"type": "String"}}},
+  "reminderBuyAgain": "Buy again"
 }

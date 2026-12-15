@@ -73,6 +73,8 @@ class DemoApiInterceptor extends Interceptor {
         return _address(action, query, body);
       case 'wishlist':
         return _wishlist(action, query, body);
+      case 'reminders':
+        return _reminders();
       case 'reviews':
         return _reviews(action, query, body);
       case 'fcmtoken':
@@ -560,6 +562,30 @@ class DemoApiInterceptor extends Interceptor {
     }
 
     return null;
+  }
+
+  /// Two demo reminders: one due soon and one overdue, counted from today so they always look current.
+  Map<String, dynamic> _reminders() {
+    final today = DateTime.now();
+    final seeds = <({int productId, int intervalDays, int daysLeft})>[
+      (productId: 5, intervalDays: 365, daysLeft: 12),
+      (productId: 4, intervalDays: 180, daysLeft: -5),
+    ];
+    String isoDate(DateTime date) => '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
+
+    return _success({
+      'reminders': [
+        for (final seed in seeds)
+          if (DemoCatalog.findProduct(seed.productId) case final DemoProduct product)
+            {
+              'product': product.toJson(),
+              'last_purchase': isoDate(today.add(Duration(days: seed.daysLeft - seed.intervalDays))),
+              'interval_days': seed.intervalDays,
+              'due_date': isoDate(today.add(Duration(days: seed.daysLeft))),
+              'days_left': seed.daysLeft,
+            },
+      ],
+    });
   }
 
   Map<String, dynamic>? _wishlist(String action, Map<String, dynamic> query, Map<String, dynamic> body) {
