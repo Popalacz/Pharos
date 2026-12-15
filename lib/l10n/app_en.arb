@@ -423,5 +423,10 @@
   "@reminderOverdue": {"placeholders": {"days": {"type": "int"}}},
   "reminderLastPurchase": "Last purchase: {date}",
   "@reminderLastPurchase": {"placeholders": {"date": {"type": "String"}}},
-  "reminderBuyAgain": "Buy again"
+  "reminderBuyAgain": "Buy again",
+  "reminderNotificationTitle": "Time to replace a product",
+  "reminderNotificationSoon": "The replacement date is coming up: {name}",
+  "@reminderNotificationSoon": {"placeholders": {"name": {"type": "String"}}},
+  "reminderNotificationToday": "Today is the replacement date: {name}",
+  "@reminderNotificationToday": {"placeholders": {"name": {"type": "String"}}}
 }

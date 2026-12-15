@@ -23,6 +23,7 @@ import 'package:pharos/ui/screens/contact_screen.dart';
 import 'package:pharos/core/providers/wishlist_provider.dart';
 import 'package:pharos/core/providers/orders_provider.dart';
 import 'package:pharos/core/providers/reminders_provider.dart';
+import 'package:pharos/core/services/reminder_notifier.dart';
 import 'package:pharos/data/repositories/reminder_repository.dart';
 import 'package:add_to_cart_animation/add_to_cart_animation.dart';
 import 'package:pharos/core/providers/recently_viewed_provider.dart';
@@ -131,6 +132,7 @@ void main() async {
         ChangeNotifierProxyProvider<UserProvider, RemindersProvider>(
           create: (_) => RemindersProvider(
             repository: ReminderRepository(apiService: apiService, useMockData: ApiConfig.forceMockData),
+            notifier: PlatformFeatures.isLocalNotificationAvailable ? LocalReminderNotifier() : null,
           ),
           update: (_, user, reminders) => reminders!..updateUser(user),
         ),
@@ -374,6 +376,12 @@ class _MainNavigationState extends State<MainNavigation> with WidgetsBindingObse
     MainTabController.requests.addListener(_onTabRequested);
     DeepLinkService().initialize(context);
     WidgetsBinding.instance.addPostFrameCallback((_) => _syncNotificationLanguage());
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    context.read<RemindersProvider>().updateLocalizations(AppLocalizations.of(context)!);
   }
 
   void _onTabRequested() {

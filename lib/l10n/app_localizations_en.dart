@@ -1073,4 +1073,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reminderBuyAgain => 'Buy again';
+
+  @override
+  String get reminderNotificationTitle => 'Time to replace a product';
+
+  @override
+  String reminderNotificationSoon(String name) {
+    return 'The replacement date is coming up: $name';
+  }
+
+  @override
+  String reminderNotificationToday(String name) {
+    return 'Today is the replacement date: $name';
+  }
 }
