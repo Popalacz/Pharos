@@ -409,5 +409,8 @@
   "reminderDueIn": "{days, plural, =0{Wymiana dzisiaj} =1{Wymiana jutro} other{Wymiana za {days} dni}}",
   "reminderOverdue": "{days, plural, =1{Po terminie o 1 dzień} other{Po terminie o {days} dni}}",
   "reminderLastPurchase": "Ostatni zakup: {date}",
-  "reminderBuyAgain": "Kup ponownie"
+  "reminderBuyAgain": "Kup ponownie",
+  "reminderNotificationTitle": "Czas na wymianę produktu",
+  "reminderNotificationSoon": "Zbliża się termin wymiany: {name}",
+  "reminderNotificationToday": "Dziś mija termin wymiany: {name}"
 }

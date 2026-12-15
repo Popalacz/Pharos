@@ -2020,6 +2020,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Buy again'**
   String get reminderBuyAgain;
+
+  /// No description provided for @reminderNotificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Time to replace a product'**
+  String get reminderNotificationTitle;
+
+  /// No description provided for @reminderNotificationSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'The replacement date is coming up: {name}'**
+  String reminderNotificationSoon(String name);
+
+  /// No description provided for @reminderNotificationToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today is the replacement date: {name}'**
+  String reminderNotificationToday(String name);
 }
 
 class _AppLocalizationsDelegate

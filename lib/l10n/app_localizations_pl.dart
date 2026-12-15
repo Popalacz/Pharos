@@ -1077,4 +1077,17 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get reminderBuyAgain => 'Kup ponownie';
+
+  @override
+  String get reminderNotificationTitle => 'Czas na wymianę produktu';
+
+  @override
+  String reminderNotificationSoon(String name) {
+    return 'Zbliża się termin wymiany: $name';
+  }
+
+  @override
+  String reminderNotificationToday(String name) {
+    return 'Dziś mija termin wymiany: $name';
+  }
 }

@@ -14,6 +14,9 @@ class PlatformFeatures {
 
   static bool get isDeepLinkAvailable => !kIsWeb && !ApiConfig.isDemoMode;
 
+  /// Local notifications (replacement reminders) are not available on the web build.
+  static bool get isLocalNotificationAvailable => !kIsWeb;
+
   /// Biometric confirmation is not available on the web or in the demo.
   static bool get isBiometricAvailable => !kIsWeb && !ApiConfig.isDemoMode;
 }
