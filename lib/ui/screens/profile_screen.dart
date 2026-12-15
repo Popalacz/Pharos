@@ -14,6 +14,8 @@ import 'package:pharos/ui/screens/login_screen.dart';
 import 'package:pharos/data/models/user_model.dart';
 import 'package:pharos/ui/screens/edit_profile_screen.dart';
 import 'package:pharos/ui/screens/address_management_screen.dart';
+import 'package:pharos/ui/screens/reminders_screen.dart';
+import 'package:pharos/core/providers/reminders_provider.dart';
 import 'package:pharos/ui/widgets/list_shimmer.dart';
 import 'package:pharos/l10n/app_localizations.dart';
 import 'package:pharos/ui/widgets/pharos_button.dart';
@@ -156,6 +158,14 @@ class _LoggedInProfileContent extends StatelessWidget {
           title: AppLocalizations.of(context)!.myData,
           subtitle: AppLocalizations.of(context)!.myDataSubtitle,
           onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const EditProfileScreen())),
+        ),
+        _ProfileMenuTile(
+          icon: Icons.notifications_active_outlined,
+          title: AppLocalizations.of(context)!.remindersTitle,
+          subtitle: context.watch<RemindersProvider>().dueSoonCount > 0
+              ? AppLocalizations.of(context)!.remindersTileDueSoon(context.watch<RemindersProvider>().dueSoonCount)
+              : AppLocalizations.of(context)!.remindersTileSubtitle,
+          onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const RemindersScreen())),
         ),
         _ProfileMenuTile(
           icon: Icons.privacy_tip_outlined,

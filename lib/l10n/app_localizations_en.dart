@@ -1023,4 +1023,54 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get biometricReason =>
       'Confirm your identity with fingerprint, Face ID or the device PIN';
+
+  @override
+  String get remindersTitle => 'Replacement reminders';
+
+  @override
+  String get remindersTileSubtitle =>
+      'Products that wear out and need replacing';
+
+  @override
+  String remindersTileDueSoon(int count) {
+    return 'Due for replacement soon: $count';
+  }
+
+  @override
+  String get remindersEmpty =>
+      'You have no reminders yet. They appear after you buy products with a set replacement time, such as water filters.';
+
+  @override
+  String get remindersLoadError => 'Could not load reminders.';
+
+  @override
+  String reminderDueIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Replace in $days days',
+      one: 'Replace tomorrow',
+      zero: 'Replace today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reminderOverdue(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Overdue by $days days',
+      one: 'Overdue by 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reminderLastPurchase(String date) {
+    return 'Last purchase: $date';
+  }
+
+  @override
+  String get reminderBuyAgain => 'Buy again';
 }

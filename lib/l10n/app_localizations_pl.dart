@@ -1027,4 +1027,54 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get biometricReason =>
       'Potwierdź tożsamość odciskiem, Face ID lub PIN urządzenia';
+
+  @override
+  String get remindersTitle => 'Przypomnienia o wymianie';
+
+  @override
+  String get remindersTileSubtitle =>
+      'Produkty, które się zużywają i wymagają wymiany';
+
+  @override
+  String remindersTileDueSoon(int count) {
+    return 'Do wymiany wkrótce: $count';
+  }
+
+  @override
+  String get remindersEmpty =>
+      'Nie masz jeszcze przypomnień. Pojawią się po zakupie produktów z okresem wymiany, np. filtrów do wody.';
+
+  @override
+  String get remindersLoadError => 'Nie udało się pobrać przypomnień.';
+
+  @override
+  String reminderDueIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Wymiana za $days dni',
+      one: 'Wymiana jutro',
+      zero: 'Wymiana dzisiaj',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reminderOverdue(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Po terminie o $days dni',
+      one: 'Po terminie o 1 dzień',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reminderLastPurchase(String date) {
+    return 'Ostatni zakup: $date';
+  }
+
+  @override
+  String get reminderBuyAgain => 'Kup ponownie';
 }

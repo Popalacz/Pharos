@@ -400,5 +400,14 @@
   "voucherRejected": "Nie udało się zastosować kodu.",
   "googleLoginInterrupted": "Logowanie Google zostało przerwane lub wystąpił błąd konfiguracji.",
   "googleLoginUnexpected": "Wystąpił nieoczekiwany błąd podczas logowania przez Google.",
-  "biometricReason": "Potwierdź tożsamość odciskiem, Face ID lub PIN urządzenia"
+  "biometricReason": "Potwierdź tożsamość odciskiem, Face ID lub PIN urządzenia",
+  "remindersTitle": "Przypomnienia o wymianie",
+  "remindersTileSubtitle": "Produkty, które się zużywają i wymagają wymiany",
+  "remindersTileDueSoon": "Do wymiany wkrótce: {count}",
+  "remindersEmpty": "Nie masz jeszcze przypomnień. Pojawią się po zakupie produktów z okresem wymiany, np. filtrów do wody.",
+  "remindersLoadError": "Nie udało się pobrać przypomnień.",
+  "reminderDueIn": "{days, plural, =0{Wymiana dzisiaj} =1{Wymiana jutro} other{Wymiana za {days} dni}}",
+  "reminderOverdue": "{days, plural, =1{Po terminie o 1 dzień} other{Po terminie o {days} dni}}",
+  "reminderLastPurchase": "Ostatni zakup: {date}",
+  "reminderBuyAgain": "Kup ponownie"
 }
