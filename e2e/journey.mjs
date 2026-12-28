@@ -140,7 +140,7 @@ await step('checkout: guest fills the 7 fields, picks delivery and payment', asy
   await shot('checkout-filled');
   await page.getByRole('radio', { name: /DPD Kurier/ }).first().click({ timeout: 8000 });
   await wait(1500);
-  await page.getByRole('button', { name: /Cash on delivery/ }).first().click({ timeout: 8000 });
+  await page.getByRole('button', { name: /Cash on delivery|Płatność przy odbiorze/ }).first().click({ timeout: 8000 });
   await wait(1500);
   await shot('checkout-ready');
   const text = await pageText();
