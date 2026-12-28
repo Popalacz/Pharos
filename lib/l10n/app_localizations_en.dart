@@ -623,11 +623,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get haveAccountQuestion => 'Already have an account?';
 
   @override
-  String get loginForSavedAddresses =>
-      'Log in to use your saved addresses and finish your order faster.';
-
-  @override
-  String get orContinueAsGuest => 'Or continue as a guest';
+  String get guestCheckoutTitle => 'Guest checkout';
 
   @override
   String get whereToShip => 'Where should we send your parcel?';

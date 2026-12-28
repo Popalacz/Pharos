@@ -622,11 +622,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get haveAccountQuestion => 'Masz już konto?';
 
   @override
-  String get loginForSavedAddresses =>
-      'Zaloguj się, aby użyć zapisanych adresów i szybciej dokończyć zamówienie.';
-
-  @override
-  String get orContinueAsGuest => 'Lub kontynuuj jako gość';
+  String get guestCheckoutTitle => 'Zakupy bez rejestracji';
 
   @override
   String get whereToShip => 'Gdzie mamy wysłać paczkę?';

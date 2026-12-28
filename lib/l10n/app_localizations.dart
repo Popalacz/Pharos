@@ -1271,17 +1271,11 @@ abstract class AppLocalizations {
   /// **'Already have an account?'**
   String get haveAccountQuestion;
 
-  /// No description provided for @loginForSavedAddresses.
+  /// No description provided for @guestCheckoutTitle.
   ///
   /// In en, this message translates to:
-  /// **'Log in to use your saved addresses and finish your order faster.'**
-  String get loginForSavedAddresses;
-
-  /// No description provided for @orContinueAsGuest.
-  ///
-  /// In en, this message translates to:
-  /// **'Or continue as a guest'**
-  String get orContinueAsGuest;
+  /// **'Guest checkout'**
+  String get guestCheckoutTitle;
 
   /// No description provided for @whereToShip.
   ///
