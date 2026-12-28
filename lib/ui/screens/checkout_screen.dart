@@ -418,8 +418,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       key: const ValueKey('guest_checkout'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _buildGuestLoginPrompt(),
-        const SizedBox(height: AppSpacing.s16),
+        _buildGuestCheckoutHeader(),
+        const SizedBox(height: AppSpacing.s8),
         _buildGuestForm(),
       ],
     );
@@ -437,59 +437,20 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     );
   }
 
-  Widget _buildGuestLoginPrompt() {
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(PharosLayout.radiusLg),
-        border: Border.all(color: AppColors.accent.withOpacity(0.25)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            _l10n.haveAccountQuestion,
-            style: TextStyle(color: AppColors.text, fontWeight: FontWeight.bold, fontSize: 16),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            _l10n.loginForSavedAddresses,
-            style: TextStyle(color: AppColors.textSecondary, fontSize: 13, height: 1.4),
-          ),
-          const SizedBox(height: AppSpacing.s16),
-          OutlinedButton.icon(
-            onPressed: _openLoginFromCheckout,
-            icon: const Icon(Icons.login_rounded, size: 18),
-            label: Text(_l10n.loginButton),
-            style: OutlinedButton.styleFrom(
-              foregroundColor: AppColors.accentText,
-              side: BorderSide(color: AppColors.accent.withOpacity(0.6)),
-              padding: const EdgeInsets.symmetric(vertical: 14),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(PharosLayout.radiusMd)),
-            ),
-          ),
-          const SizedBox(height: AppSpacing.s16),
-          Row(
-            children: [
-              Expanded(child: Divider(color: AppColors.text.withOpacity(0.08))),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 12),
-                child: Text(
-                  _l10n.orContinueAsGuest,
-                  style: TextStyle(
-                    color: AppColors.textMuted,
-                    fontSize: 12,
-                    fontWeight: FontWeight.bold,
-                    letterSpacing: 1,
-                  ),
-                ),
-              ),
-              Expanded(child: Divider(color: AppColors.text.withOpacity(0.08))),
-            ],
-          ),
-        ],
-      ),
+  Widget _buildGuestCheckoutHeader() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          _l10n.guestCheckoutTitle,
+          style: TextStyle(color: AppColors.text, fontWeight: FontWeight.bold, fontSize: 18),
+        ),
+        TextButton(
+          onPressed: _openLoginFromCheckout,
+          style: TextButton.styleFrom(foregroundColor: AppColors.accentText, padding: EdgeInsets.zero),
+          child: Text('${_l10n.haveAccountQuestion} ${_l10n.loginButton}'),
+        ),
+      ],
     );
   }
 
