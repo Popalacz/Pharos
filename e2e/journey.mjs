@@ -128,7 +128,7 @@ await step('checkout: opens from cart', async () => {
 });
 
 await step('checkout: guest fills the 7 fields, picks delivery and payment', async () => {
-  await page.mouse.click(195, 458);
+  await page.getByRole('textbox').first().click({ timeout: 8000 });
   await wait(500);
   const fields = ['e2e.test@pharos-api.tech', 'Ewa', 'Testowa', 'ul. Testowa 1', '00-001', 'Warszawa', '500600700'];
   for (const value of fields) {
