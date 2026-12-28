@@ -177,7 +177,8 @@ void main() {
 
           int taps = 0;
           int typedCharacters = 0;
-          int screens = 1;
+          // The cart is the first screen, the same way other shops are counted.
+          int screens = 2;
           final isGuest = journey != _Journey.loggedIn;
           final prefix = '${phone.name}-${variant.name}-${journey.name}';
 
