@@ -2,25 +2,27 @@ import 'package:pharos/core/api/api_config.dart';
 
 /// Store legal data shown in the checkout and on the legal screens.
 ///
-/// Set at build time via --dart-define, e.g.:
+/// The URLs default to the CMS pages of the configured shop. Another shop can override them, e.g.:
 /// flutter run --dart-define=TERMS_URL=https://shop.example/terms
-/// Without the URLs the application shows its own template documents.
+/// When a page cannot be opened, the application shows its own template document.
 class LegalConfig {
   LegalConfig._();
 
+  static const String _cmsPageUrl = '${ApiConfig.originUrl}/index.php?controller=cms&id_cms=';
+
   static const String termsUrl = String.fromEnvironment(
     'TERMS_URL',
-    defaultValue: '',
+    defaultValue: '${_cmsPageUrl}3',
   );
 
   static const String privacyUrl = String.fromEnvironment(
     'PRIVACY_URL',
-    defaultValue: '',
+    defaultValue: '${_cmsPageUrl}6',
   );
 
   static const String withdrawalUrl = String.fromEnvironment(
     'WITHDRAWAL_URL',
-    defaultValue: '',
+    defaultValue: '${_cmsPageUrl}7',
   );
 
   static const String _controllerName = String.fromEnvironment('CONTROLLER_NAME');

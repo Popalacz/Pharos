@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'package:pharos/core/providers/consent_provider.dart';
 import 'package:pharos/l10n/app_localizations.dart';
 import 'package:pharos/ui/screens/checkout/checkout_legal_notice.dart';
+import 'package:pharos/ui/screens/legal/legal_document_screen.dart';
 import 'package:pharos/ui/widgets/consent_dialog.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -16,19 +17,18 @@ Widget _wrap(Widget child) => MaterialApp(
 
 void main() {
   group('CheckoutLegalNotice', () {
-    testWidgets('shows the withdrawal period and links to the built-in documents', (tester) async {
+    testWidgets('shows the withdrawal period and links to the legal documents', (tester) async {
       await tester.pumpWidget(_wrap(const CheckoutLegalNotice()));
 
       expect(find.textContaining('14 dni'), findsOneWidget);
-      expect(find.byType(TextButton), findsNWidgets(2));
+      expect(find.byType(TextButton), findsNWidgets(3));
     });
 
-    testWidgets('opens the privacy information', (tester) async {
+    testWidgets('built-in privacy information has the required parts', (tester) async {
       tester.view.physicalSize = const Size(1200, 6000);
       addTearDown(tester.view.reset);
 
-      await tester.pumpWidget(_wrap(const CheckoutLegalNotice()));
-      await tester.tap(find.text('Polityka prywatności'));
+      await tester.pumpWidget(_wrap(const LegalDocumentScreen(document: LegalDocument.privacy)));
       await tester.pumpAndSettle();
 
       expect(find.text('Administrator danych'), findsOneWidget);
