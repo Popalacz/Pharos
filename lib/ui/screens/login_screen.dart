@@ -1,3 +1,4 @@
+import 'package:pharos/ui/screens/legal/legal_document_screen.dart';
 import 'package:pharos/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:pharos/core/theme/app_spacing.dart';
@@ -180,6 +181,11 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
               label: AppLocalizations.of(context)!.registerButton,
               isLoading: userProvider.isLoading,
               onPressed: _handleRegister,
+            ),
+            const SizedBox(height: AppSpacing.s8),
+            TextButton(
+              onPressed: () => openLegalDocument(context, LegalDocument.privacy),
+              child: Text(AppLocalizations.of(context)!.legalPrivacyLink),
             ),
           ],
         ),

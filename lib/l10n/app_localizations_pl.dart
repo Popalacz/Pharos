@@ -1086,4 +1086,78 @@ class AppLocalizationsPl extends AppLocalizations {
   String reminderNotificationToday(String name) {
     return 'Dziś mija termin wymiany: $name';
   }
+
+  @override
+  String get legalTemplateNotice =>
+      'Wzór dokumentu. Przed uruchomieniem sklepu sprzedawca musi go sprawdzić i uzupełnić.';
+
+  @override
+  String get legalControllerMissing =>
+      'Dane sprzedawcy nie zostały jeszcze uzupełnione.';
+
+  @override
+  String get privacyControllerTitle => 'Administrator danych';
+
+  @override
+  String get privacyDataTitle => 'Jakie dane zbieramy';
+
+  @override
+  String get privacyDataBody =>
+      'Przy zamówieniu: adres e-mail, imię, nazwisko, adres dostawy i numer telefonu. Przy koncie także hasło oraz historia zamówień. Po wyrażeniu zgody: statystyki użycia i raporty błędów.';
+
+  @override
+  String get privacyPurposeTitle => 'Cele i podstawy przetwarzania';
+
+  @override
+  String get privacyPurposeBody =>
+      'Realizacja zamówienia i prowadzenie konta: wykonanie umowy (art. 6 ust. 1 lit. b RODO). Rozliczenia: obowiązek prawny (lit. c). Obrona przed roszczeniami: uzasadniony interes (lit. f). Analityka i raporty błędów: zgoda (lit. a). Podanie danych jest dobrowolne, ale bez nich nie można złożyć zamówienia. Nie podejmujemy decyzji w sposób zautomatyzowany.';
+
+  @override
+  String get privacyRecipientsTitle => 'Komu przekazujemy dane';
+
+  @override
+  String get privacyRecipientsBody =>
+      'Firmie dostarczającej przesyłkę, dostawcom usług informatycznych sklepu oraz Google (logowanie, powiadomienia, podpowiedzi adresów, a po zgodzie także analityka). Mapa na ekranie kontaktu pobiera obrazy z serwerów OpenStreetMap, które widzą adres IP urządzenia. Google może przetwarzać dane poza Europejskim Obszarem Gospodarczym na zasadach z rozdziału V RODO.';
+
+  @override
+  String get privacyRetentionTitle => 'Jak długo przechowujemy dane';
+
+  @override
+  String get privacyRetentionBody =>
+      'Dane konta do jego usunięcia, dane zamówień przez okres wymagany przepisami podatkowymi i przedawnienia roszczeń, dane analityczne do wycofania zgody lub do końca okresu przechowywania w usłudze.';
+
+  @override
+  String get privacyRightsTitle => 'Twoje prawa';
+
+  @override
+  String get privacyRightsBody =>
+      'Możesz żądać dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania i przeniesienia oraz wnieść sprzeciw. Zgodę wycofasz w każdej chwili w profilu, bez wpływu na wcześniejsze przetwarzanie. Możesz złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych. W sprawie usunięcia konta lub kopii danych napisz do sprzedawcy.';
+
+  @override
+  String get termsSellerTitle => 'Sprzedawca';
+
+  @override
+  String get termsOrderTitle => 'Zamówienie i płatność';
+
+  @override
+  String get termsOrderBody =>
+      'Ceny zawierają podatki. Łączną kwotę z kosztem dostawy widać przed złożeniem zamówienia. Umowa powstaje po naciśnięciu przycisku „Zamawiam z obowiązkiem zapłaty”. Potwierdzenie sklep wysyła na podany adres e-mail. Metody płatności są wymienione w kasie.';
+
+  @override
+  String get termsDeliveryTitle => 'Dostawa';
+
+  @override
+  String get termsDeliveryBody =>
+      'Dostępne sposoby dostawy, ich koszt i przewidywany czas są pokazane w kasie.';
+
+  @override
+  String get termsWithdrawalBody =>
+      'Konsument może odstąpić od umowy w ciągu 14 dni od otrzymania towaru bez podania przyczyny, wysyłając sprzedawcy oświadczenie, na przykład e-mailem. Towar odsyła w ciągu 14 dni od odstąpienia i ponosi bezpośredni koszt zwrotu, o ile sprzedawca nie przejął go na siebie. Sprzedawca zwraca płatność w ciągu 14 dni od otrzymania oświadczenia, przy czym może się z tym wstrzymać do otrzymania towaru lub dowodu jego odesłania. Wyjątki określa art. 38 ustawy o prawach konsumenta.';
+
+  @override
+  String get termsComplaintTitle => 'Reklamacje';
+
+  @override
+  String get termsComplaintBody =>
+      'Sprzedawca odpowiada za zgodność towaru z umową przez 2 lata od dostarczenia. Reklamację można wysłać e-mailem lub listem. Odpowiedź przychodzi w ciągu 14 dni.';
 }

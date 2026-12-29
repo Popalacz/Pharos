@@ -1,3 +1,4 @@
+import 'package:pharos/ui/screens/legal/legal_document_screen.dart';
 import 'package:pharos/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -93,9 +94,36 @@ class ProfileScreen extends StatelessWidget {
               subtitle: AppLocalizations.of(context)!.consentSettingSubtitle,
               onTap: () => showConsentDialog(context),
             ),
+            const _LegalDocumentTiles(),
           ],
         ),
       ),
+    );
+  }
+}
+
+class _LegalDocumentTiles extends StatelessWidget {
+  const _LegalDocumentTiles();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
+    return Column(
+      children: [
+        _ProfileMenuTile(
+          icon: Icons.policy_outlined,
+          title: l10n.legalPrivacyLink,
+          subtitle: l10n.privacyControllerTitle,
+          onTap: () => openLegalDocument(context, LegalDocument.privacy),
+        ),
+        _ProfileMenuTile(
+          icon: Icons.description_outlined,
+          title: l10n.legalTermsLink,
+          subtitle: l10n.legalWithdrawalLink,
+          onTap: () => openLegalDocument(context, LegalDocument.terms),
+        ),
+      ],
     );
   }
 }
@@ -173,6 +201,7 @@ class _LoggedInProfileContent extends StatelessWidget {
           subtitle: AppLocalizations.of(context)!.consentSettingSubtitle,
           onTap: () => showConsentDialog(context),
         ),
+        const _LegalDocumentTiles(),
         _ProfileMenuTile(
           icon: Icons.location_on_outlined,
           title: AppLocalizations.of(context)!.myAddresses,

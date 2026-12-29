@@ -22,7 +22,10 @@ class CheckoutSectionHeader extends StatelessWidget {
             child: Icon(icon, size: 16, color: AppColors.accentText),
           ),
           const SizedBox(width: AppSpacing.s12),
-          Text(title.toUpperCase(), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w900, color: AppColors.text, letterSpacing: 1.2)),
+          Semantics(
+            header: true,
+            child: Text(title.toUpperCase(), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w900, color: AppColors.text, letterSpacing: 1.2)),
+          ),
           const SizedBox(width: AppSpacing.s12),
           Expanded(child: Divider(color: AppColors.text.withOpacity(0.05), thickness: 1)),
         ],

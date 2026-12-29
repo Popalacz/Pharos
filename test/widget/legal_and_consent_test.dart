@@ -16,11 +16,24 @@ Widget _wrap(Widget child) => MaterialApp(
 
 void main() {
   group('CheckoutLegalNotice', () {
-    testWidgets('shows the withdrawal period and no links when no URLs are configured', (tester) async {
+    testWidgets('shows the withdrawal period and links to the built-in documents', (tester) async {
       await tester.pumpWidget(_wrap(const CheckoutLegalNotice()));
 
       expect(find.textContaining('14 dni'), findsOneWidget);
-      expect(find.byType(TextButton), findsNothing);
+      expect(find.byType(TextButton), findsNWidgets(2));
+    });
+
+    testWidgets('opens the privacy information', (tester) async {
+      tester.view.physicalSize = const Size(1200, 6000);
+      addTearDown(tester.view.reset);
+
+      await tester.pumpWidget(_wrap(const CheckoutLegalNotice()));
+      await tester.tap(find.text('Polityka prywatności'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Administrator danych'), findsOneWidget);
+      expect(find.text('Twoje prawa'), findsOneWidget);
+      expect(find.text('Dane sprzedawcy nie zostały jeszcze uzupełnione.'), findsOneWidget);
     });
   });
 
