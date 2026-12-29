@@ -2,6 +2,7 @@ import 'package:pharos/core/utils/app_logger.dart';
 import 'package:flutter/material.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:pharos/core/services/analytics_service.dart';
+import 'package:pharos/core/services/cart_storage.dart';
 import 'package:pharos/data/models/cart_model.dart';
 import 'package:pharos/data/models/product_model.dart';
 import 'package:pharos/data/repositories/cart_repository.dart';
@@ -24,6 +25,7 @@ class CartProvider extends ChangeNotifier {
   final ICartRepository _repository;
   final AnalyticsService? _analytics;
   final ApiService? _apiService;
+  final CartStorage? _storage;
   final Map<String, CartItemModel> _items = {};
   int? _idCart;
   UserProvider? _userProvider;
@@ -33,9 +35,11 @@ class CartProvider extends ChangeNotifier {
     ICartRepository? repository,
     AnalyticsService? analytics,
     ApiService? apiService,
+    CartStorage? storage,
   })  : _repository = repository ?? CartRepository(),
         _analytics = analytics,
-        _apiService = apiService;
+        _apiService = apiService,
+        _storage = storage;
 
   double _serverTotal = 0.0;
   double _serverProductsTotal = 0.0;
@@ -55,6 +59,35 @@ class CartProvider extends ChangeNotifier {
       : _items.values.fold(0.0, (sum, item) => sum + (item.product.price * item.quantity));
 
   double get shippingAmount => _serverShippingTotal;
+
+  /// Brings back the guest cart from the previous launch and asks the shop for current prices.
+  Future<void> restore() async {
+    final storedCart = await _storage?.load();
+
+    if (storedCart == null || _items.isNotEmpty) {
+      return;
+    }
+
+    for (final item in storedCart.items) {
+      _items[item.key] = item;
+    }
+
+    _idCart = storedCart.idCart;
+    _apiService?.updateCartId(_idCart);
+    ApiService.setCartKey(storedCart.cartKey);
+    _triggerSync();
+  }
+
+  /// A signed-in customer's cart is not kept on the device.
+  Future<void> _persist() async {
+    final isLoggedIn = _userProvider?.isLoggedIn ?? false;
+
+    await _storage?.save(
+      isLoggedIn
+          ? const StoredCart(items: [])
+          : StoredCart(items: _items.values.toList(), idCart: _idCart, cartKey: ApiService.cartKey),
+    );
+  }
 
   void updateUser(UserProvider userProvider) {
     _userProvider = userProvider;
@@ -84,6 +117,7 @@ class CartProvider extends ChangeNotifier {
     );
 
     notifyListeners();
+    _persist();
     _triggerSync();
   }
 
@@ -97,6 +131,7 @@ class CartProvider extends ChangeNotifier {
       _items.remove(key);
     }
     notifyListeners();
+    _persist();
     _triggerSync();
   }
 
@@ -104,6 +139,7 @@ class CartProvider extends ChangeNotifier {
     HapticFeedback.mediumImpact();
     _items.remove(key);
     notifyListeners();
+    _persist();
     _triggerSync();
   }
 
@@ -116,6 +152,7 @@ class CartProvider extends ChangeNotifier {
     _apiService?.updateCartId(null);
     ApiService.setCartKey(null);
     notifyListeners();
+    _persist();
   }
 
   void updateServerTotals({double? total, double? subtotal, double? shipping}) {
@@ -197,6 +234,7 @@ class CartProvider extends ChangeNotifier {
             ApiService.setCartKey(cartKey);
           }
           _updateTotalsFromResponse(data);
+          _persist();
           return true;
         }
         return false;
