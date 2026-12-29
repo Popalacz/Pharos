@@ -729,7 +729,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
 
   String _finalButtonText(CartProvider cart, bool isGuest, String formattedTotal) {
     if (!isGuest && _selectedAddress == null) return _l10n.chooseAddressCta;
-    if (isGuest && _collectCheckoutMissingLabels(isGuest: isGuest, cart: cart).isNotEmpty) return _l10n.completeDetailsCta;
+    if (isGuest && !_guest.isValid) return _l10n.completeDetailsCta;
     if (_hasCarrierOptions && _selectedCarrier == null) return _l10n.chooseDeliveryCta;
     if (_hasPaymentOptions && _selectedPayment == null) return _l10n.choosePaymentCta;
     return _l10n.placeOrderWithObligation;
@@ -860,6 +860,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                   builder: (context) => OrderConfirmationScreen(
                     orderReference: data['reference'] ?? _l10n.orderFallbackRef,
                     totalAmount: totalAmount,
+                    paymentMethodName: _selectedPayment?.name ?? '',
                   ),
                 ),
                 (route) => false,

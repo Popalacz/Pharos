@@ -14,10 +14,14 @@ class OrderConfirmationScreen extends StatefulWidget {
   final String orderReference;
   final double totalAmount;
 
+  /// Name of the chosen payment method. No payment is taken in the app, so the order is never shown as paid.
+  final String paymentMethodName;
+
   const OrderConfirmationScreen({
-    super.key, 
-    required this.orderReference, 
-    required this.totalAmount
+    super.key,
+    required this.orderReference,
+    required this.totalAmount,
+    required this.paymentMethodName,
   });
 
   @override
@@ -204,14 +208,13 @@ class _OrderConfirmationScreenState extends State<OrderConfirmationScreen> with 
                                   letterSpacing: -0.5,
                                 ),
                               ),
-                              Padding(
-                                padding: EdgeInsets.only(bottom: 6),
-                                child: Text(
-                                  AppLocalizations.of(context)!.paidBadge,
-                                  style: TextStyle(
-                                    color: AppColors.success,
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 12,
+                              Flexible(
+                                child: Padding(
+                                  padding: const EdgeInsets.only(left: 12, bottom: 6),
+                                  child: Text(
+                                    widget.paymentMethodName,
+                                    textAlign: TextAlign.end,
+                                    style: TextStyle(color: AppColors.textSecondary, fontWeight: FontWeight.bold, fontSize: 12),
                                   ),
                                 ),
                               ),

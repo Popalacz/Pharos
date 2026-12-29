@@ -280,9 +280,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get orderValue => 'WARTOŚĆ ZAMÓWIENIA';
 
   @override
-  String get paidBadge => 'OPŁACONE';
-
-  @override
   String get continueShopping => 'Kontynuuj zakupy';
 
   @override

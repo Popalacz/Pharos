@@ -280,9 +280,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderValue => 'ORDER VALUE';
 
   @override
-  String get paidBadge => 'PAID';
-
-  @override
   String get continueShopping => 'Continue shopping';
 
   @override

@@ -297,7 +297,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
             children: [
               _briefItem('DATA', _formatOrderDate(_currentOrder.date)),
               _briefItem('KWOTA', loc.formatPrice(_currentOrder.totalPaid)),
-              _briefItem('STATUS', AppLocalizations.of(context)!.paidBadge),
+              _briefItem('STATUS', _currentOrder.status),
             ],
           ),
         ],
