@@ -794,7 +794,6 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       final prepared = await _checkoutNotifier.prepareOrder(
         cart: cart,
         guestAddressValid: guestAddressValid,
-        currencyIso: loc.currentCurrency?.isoCode ?? 'PLN',
         customerId: user?.id,
       );
 

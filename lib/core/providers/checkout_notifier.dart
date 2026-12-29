@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:pharos/core/providers/cart_provider.dart';
-import 'package:pharos/core/services/analytics_service.dart';
 import 'package:pharos/data/models/address_model.dart';
 import 'package:pharos/data/models/checkout_models.dart';
 import 'package:pharos/data/repositories/checkout_repository.dart';
@@ -13,12 +12,9 @@ enum CheckoutError { incompleteAddress, noShippingMethod, noPaymentMethod, incom
 class CheckoutNotifier extends ChangeNotifier {
   CheckoutNotifier({
     required CheckoutRepository checkoutRepository,
-    AnalyticsService? analyticsService,
-  })  : _checkoutRepository = checkoutRepository,
-        _analytics = analyticsService ?? AnalyticsService();
+  }) : _checkoutRepository = checkoutRepository;
 
   final CheckoutRepository _checkoutRepository;
-  final AnalyticsService _analytics;
 
   CheckoutStep step = CheckoutStep.address;
   AddressModel? selectedAddress;
@@ -186,7 +182,6 @@ class CheckoutNotifier extends ChangeNotifier {
   Future<Map<String, dynamic>?> prepareOrder({
     required CartProvider cart,
     required bool guestAddressValid,
-    required String currencyIso,
     int? customerId,
   }) async {
     if (!validateCurrentStep(guestAddressValid: guestAddressValid)) {
@@ -198,8 +193,6 @@ class CheckoutNotifier extends ChangeNotifier {
     step = CheckoutStep.placingOrder;
     isPlacingOrder = true;
     notifyListeners();
-
-    await _analytics.logBeginCheckout(cart.totalAmount, currency: currencyIso);
 
     final isValid = await verifyPricesAndStock(cart, customerId: customerId);
     if (!isValid) {
