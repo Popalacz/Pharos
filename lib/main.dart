@@ -5,7 +5,6 @@ import 'package:provider/provider.dart';
 import 'package:pharos/data/repositories/product_repository.dart';
 import 'package:pharos/data/repositories/category_repository.dart';
 import 'package:pharos/data/repositories/filter_repository.dart';
-import 'package:pharos/data/repositories/system_repository.dart';
 import 'package:pharos/core/providers/cart_provider.dart';
 import 'package:pharos/core/providers/user_provider.dart';
 import 'package:pharos/core/providers/settings_provider.dart';
@@ -90,9 +89,6 @@ void main() async {
         ChangeNotifierProvider.value(value: settingsProvider),
         ChangeNotifierProvider.value(value: consentProvider),
         ChangeNotifierProvider(create: (_) => ThemeProvider()),
-        Provider<ISystemRepository>(
-          create: (_) => SystemRepository(apiService: apiService),
-        ),
         ProxyProvider<SettingsProvider, IProductRepository>(
           update: (_, settings, __) => ProductRepository(
             apiService: apiService,
