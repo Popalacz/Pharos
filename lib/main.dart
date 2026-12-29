@@ -9,6 +9,7 @@ import 'package:pharos/core/providers/cart_provider.dart';
 import 'package:pharos/core/providers/user_provider.dart';
 import 'package:pharos/core/providers/settings_provider.dart';
 import 'package:pharos/core/providers/consent_provider.dart';
+import 'package:pharos/core/services/cart_storage.dart';
 import 'package:pharos/ui/widgets/consent_dialog.dart';
 import 'package:pharos/core/theme/app_theme.dart';
 import 'package:pharos/core/theme/app_colors.dart';
@@ -118,7 +119,9 @@ void main() async {
               useMockData: ApiConfig.forceMockData
             ),
             apiService: apiService,
-          ),
+            storage: CartStorage(),
+          )..restore(),
+          lazy: false,
           update: (_, user, cart) => cart!..updateUser(user),
         ),
         ChangeNotifierProxyProvider<UserProvider, WishlistProvider>(
