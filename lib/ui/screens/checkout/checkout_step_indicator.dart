@@ -86,15 +86,16 @@ class CheckoutStepIndicator extends StatelessWidget {
                     ),
             ),
             const SizedBox(height: AppSpacing.s4),
-            Text(
-              labels[index],
-              textAlign: TextAlign.center,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: highlighted ? FontWeight.bold : FontWeight.normal,
-                color: highlighted ? AppColors.text : AppColors.textSecondary,
+            // Shrinks the label instead of cutting it off when the text is enlarged.
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                labels[index],
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: highlighted ? FontWeight.bold : FontWeight.normal,
+                  color: highlighted ? AppColors.text : AppColors.textSecondary,
+                ),
               ),
             ),
           ],

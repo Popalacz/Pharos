@@ -5,6 +5,7 @@ import 'package:pharos/core/theme/app_colors.dart';
 import 'package:pharos/core/theme/app_spacing.dart';
 import 'package:pharos/core/utils/form_validation.dart';
 import 'package:pharos/l10n/app_localizations.dart';
+import 'package:pharos/ui/screens/checkout/checkout_text_scale.dart';
 
 /// Kontrolery i walidacja formularza gościa, bez zależności od widgetów.
 class GuestFormController {
@@ -63,6 +64,31 @@ class GuestFormController {
   }
 }
 
+/// Two fields side by side, stacked when the text is enlarged so that their labels stay readable.
+class _FieldPair extends StatelessWidget {
+  const _FieldPair({required this.first, required this.second, this.firstFlex = 1, this.secondFlex = 1});
+
+  final Widget first;
+  final Widget second;
+  final int firstFlex;
+  final int secondFlex;
+
+  @override
+  Widget build(BuildContext context) {
+    if (usesLargeText(context)) {
+      return Column(children: [first, const SizedBox(height: AppSpacing.s12), second]);
+    }
+
+    return Row(
+      children: [
+        Expanded(flex: firstFlex, child: first),
+        const SizedBox(width: AppSpacing.s12),
+        Expanded(flex: secondFlex, child: second),
+      ],
+    );
+  }
+}
+
 class CheckoutGuestForm extends StatelessWidget {
   const CheckoutGuestForm({
     super.key,
@@ -111,32 +137,25 @@ class CheckoutGuestForm extends StatelessWidget {
                 onChanged: (_) => onFieldChanged(),
               ),
               const SizedBox(height: AppSpacing.s12),
-              Row(
-                children: [
-                  Expanded(
-                    child: _GuestField(
-                      controller: controller.firstname,
-                      label: l10n.firstName,
-                      icon: Icons.person_outline_rounded,
-                      autofillHints: const [AutofillHints.givenName],
-                      textCapitalization: TextCapitalization.words,
-                      validator: (value) => FormValidation.nameField(value, l10n.firstName),
-                      onChanged: (_) => onFieldChanged(),
-                    ),
-                  ),
-                  const SizedBox(width: AppSpacing.s12),
-                  Expanded(
-                    child: _GuestField(
-                      controller: controller.lastname,
-                      label: l10n.lastName,
-                      icon: Icons.person_outline_rounded,
-                      autofillHints: const [AutofillHints.familyName],
-                      textCapitalization: TextCapitalization.words,
-                      validator: (value) => FormValidation.nameField(value, l10n.lastName),
-                      onChanged: (_) => onFieldChanged(),
-                    ),
-                  ),
-                ],
+              _FieldPair(
+                first: _GuestField(
+                  controller: controller.firstname,
+                  label: l10n.firstName,
+                  icon: Icons.person_outline_rounded,
+                  autofillHints: const [AutofillHints.givenName],
+                  textCapitalization: TextCapitalization.words,
+                  validator: (value) => FormValidation.nameField(value, l10n.firstName),
+                  onChanged: (_) => onFieldChanged(),
+                ),
+                second: _GuestField(
+                  controller: controller.lastname,
+                  label: l10n.lastName,
+                  icon: Icons.person_outline_rounded,
+                  autofillHints: const [AutofillHints.familyName],
+                  textCapitalization: TextCapitalization.words,
+                  validator: (value) => FormValidation.nameField(value, l10n.lastName),
+                  onChanged: (_) => onFieldChanged(),
+                ),
               ),
               const SizedBox(height: AppSpacing.s12),
               _GuestField(
@@ -153,34 +172,27 @@ class CheckoutGuestForm extends StatelessWidget {
               ),
               ?addressSuggestions,
               const SizedBox(height: AppSpacing.s12),
-              Row(
-                children: [
-                  Expanded(
-                    flex: 3,
-                    child: _GuestField(
-                      controller: controller.postcode,
-                      label: l10n.guestPostcodeLabel,
-                      icon: Icons.map_outlined,
-                      autofillHints: const [AutofillHints.postalCode],
-                      keyboardType: TextInputType.number,
-                      validator: FormValidation.postcodeField,
-                      onChanged: (_) => onFieldChanged(),
-                    ),
-                  ),
-                  const SizedBox(width: AppSpacing.s12),
-                  Expanded(
-                    flex: 2,
-                    child: _GuestField(
-                      controller: controller.city,
-                      label: l10n.guestCityLabel,
-                      icon: Icons.location_city_rounded,
-                      autofillHints: const [AutofillHints.addressCity],
-                      textCapitalization: TextCapitalization.words,
-                      validator: FormValidation.cityField,
-                      onChanged: (_) => onFieldChanged(),
-                    ),
-                  ),
-                ],
+              _FieldPair(
+                firstFlex: 3,
+                secondFlex: 2,
+                first: _GuestField(
+                  controller: controller.postcode,
+                  label: l10n.guestPostcodeLabel,
+                  icon: Icons.map_outlined,
+                  autofillHints: const [AutofillHints.postalCode],
+                  keyboardType: TextInputType.number,
+                  validator: FormValidation.postcodeField,
+                  onChanged: (_) => onFieldChanged(),
+                ),
+                second: _GuestField(
+                  controller: controller.city,
+                  label: l10n.guestCityLabel,
+                  icon: Icons.location_city_rounded,
+                  autofillHints: const [AutofillHints.addressCity],
+                  textCapitalization: TextCapitalization.words,
+                  validator: FormValidation.cityField,
+                  onChanged: (_) => onFieldChanged(),
+                ),
               ),
               const SizedBox(height: AppSpacing.s12),
               _GuestField(

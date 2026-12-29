@@ -110,12 +110,16 @@ class CheckoutOrderSummary extends StatelessWidget {
             _row(l10n.discount, '- ${loc.formatPrice(discount)}', color: AppColors.success),
           ],
           Padding(padding: EdgeInsets.symmetric(vertical: 16), child: Divider(color: AppColors.divider)),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(l10n.total.toUpperCase(), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: AppColors.text, letterSpacing: 1.5)),
-              Text(loc.formatPrice(total), style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: AppColors.accentText)),
-            ],
+          SizedBox(
+            width: double.infinity,
+            child: Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Text(l10n.total.toUpperCase(), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: AppColors.text, letterSpacing: 1.5)),
+                Text(loc.formatPrice(total), style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: AppColors.accentText)),
+              ],
+            ),
           ),
         ],
       ),
@@ -126,7 +130,8 @@ class CheckoutOrderSummary extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(label, style: TextStyle(fontSize: 14, color: AppColors.textSecondary)),
+        Expanded(child: Text(label, style: TextStyle(fontSize: 14, color: AppColors.textSecondary))),
+        const SizedBox(width: AppSpacing.s12),
         Text(value, style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: color ?? AppColors.textSecondary)),
       ],
     );

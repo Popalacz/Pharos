@@ -5,7 +5,7 @@ import 'package:pharos/core/demo/demo_store.dart';
 /// Answers every request made through `ApiService` without touching the network.
 ///
 /// Active only with `--dart-define=PHAROS_DEMO=true`. Responses mimic the `pharosapi`
-/// PrestaShop module and the `/api/configurations` WebService resource.
+/// PrestaShop module.
 class DemoApiInterceptor extends Interceptor {
   DemoApiInterceptor({DemoStore? store}) : _store = store ?? DemoStore.instance;
 
@@ -42,10 +42,6 @@ class DemoApiInterceptor extends Interceptor {
   Map<String, dynamic>? _route(RequestOptions options) {
     final Map<String, dynamic> query = options.queryParameters;
     final Map<String, dynamic> body = _readBody(options.data);
-
-    if (options.path.contains('/api/configurations')) {
-      return _configurations(query);
-    }
 
     if (query['module'] != 'pharosapi') {
       return null;
@@ -101,32 +97,6 @@ class DemoApiInterceptor extends Interceptor {
   double _roundMoney(double amount) => (amount * 100).roundToDouble() / 100;
 
   // -- configuration -------------------------------------------------------------------
-
-  Map<String, dynamic> _configurations(Map<String, dynamic> query) {
-    final Map<String, String> known = {
-      'PS_SHOP_NAME': DemoCatalog.storeName,
-      'PS_SHOP_EMAIL': 'demo@pharos.example',
-      'PS_SHOP_PHONE': '+48 22 000 00 00',
-      'PS_SHOP_ADDR1': 'ul. Latarniowa 1',
-      'PS_SHOP_ADDR2': '',
-      'PS_SHOP_CODE': '00-001',
-      'PS_SHOP_CITY': 'Warszawa',
-    };
-
-    final String rawFilter = '${query['filter[name]'] ?? ''}'.replaceAll('[', '').replaceAll(']', '');
-    final List<Map<String, String>> configurations = [];
-
-    for (final String name in rawFilter.split('|')) {
-      final String? value = known[name];
-      if (value == null) {
-        continue;
-      }
-
-      configurations.add({'name': name, 'value': value});
-    }
-
-    return {'configurations': configurations};
-  }
 
   Map<String, dynamic> _config() => {
         'store_info': {

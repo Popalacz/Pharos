@@ -3,15 +3,13 @@
 
 The hosting serves a certificate that does not cover the shop domain, so browsers reject it.
 This proxy talks to the shop with certificate verification switched off (demo only), rewrites
-absolute shop URLs in responses to the local address and adds the WebService key to /api calls.
+absolute shop URLs in responses to the local address.
 
 Usage: live-proxy.py <web_root> [--port 8080]
 Environment:
   PHAROS_SHOP_HOST       shop host name (default: pharos-api.tech)
-  PHAROS_API_KEY_FILE    file with the WebService key (default: ~/.config/pharos/api-key)
 """
 import argparse
-import binascii
 import http.client
 import http.server
 import os
@@ -23,7 +21,6 @@ import threading
 import time
 
 SHOP_HOST = os.environ.get("PHAROS_SHOP_HOST", "pharos-api.tech")
-KEY_FILE = os.path.expanduser(os.environ.get("PHAROS_API_KEY_FILE", "~/.config/pharos/api-key"))
 TEXT_TYPES = ("text/", "application/json", "application/javascript", "application/xml")
 DROPPED_RESPONSE_HEADERS = {
     "transfer-encoding", "content-length", "connection", "content-encoding",
@@ -37,19 +34,6 @@ CACHE_DIRECTORY = os.path.expanduser(os.environ.get("PHAROS_CACHE_DIRECTORY", "~
 SHOP_SLOTS = threading.BoundedSemaphore(MAX_PARALLEL_REQUESTS)
 DROPPED_COOKIE_FLAGS = ("secure", "httponly")
 DROPPED_COOKIE_PREFIXES = ("domain=", "samesite=")
-
-
-def read_api_key():
-    try:
-        with open(KEY_FILE, encoding="utf-8") as key_file:
-            return key_file.read().strip()
-    except OSError:
-        return ""
-
-
-def basic_authorization(api_key):
-    token = binascii.b2a_base64((api_key + ":").encode(), newline=False).decode()
-    return "Basic " + token
 
 
 class ProxyHandler(http.server.SimpleHTTPRequestHandler):
@@ -139,10 +123,6 @@ class ProxyHandler(http.server.SimpleHTTPRequestHandler):
         headers = {name: value for name, value in self.headers.items() if name.lower() not in skipped}
         headers["Host"] = SHOP_HOST
         headers["Accept-Encoding"] = "identity"
-
-        api_key = read_api_key()
-        if api_key and self.path.startswith("/api"):
-            headers["Authorization"] = basic_authorization(api_key)
 
         cache_file = self.image_cache_file()
         if cache_file and os.path.isfile(cache_file + ".type"):

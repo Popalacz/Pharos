@@ -2,7 +2,6 @@ import 'package:pharos/core/utils/app_logger.dart';
 import 'package:dio/dio.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart';
-import 'package:pharos/core/api/api_config.dart';
 import 'package:pharos/core/config/platform_features.dart';
 import 'package:pharos/core/network/api_service.dart';
 
@@ -13,20 +12,8 @@ class PharosApiInterceptor extends Interceptor {
 
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
-    if (!options.path.contains('index.php') && !options.path.startsWith('/api')) {
-      options.path = '/api${options.path.startsWith('/') ? '' : '/'}${options.path}';
-    }
-
     if (kDebugMode) {
       AppLog.d('API → ${options.baseUrl}${options.path}');
-    }
-
-    if (options.path.contains('/api/')) {
-      options.queryParameters['output_format'] = 'JSON';
-      options.queryParameters['ws_key'] = ApiConfig.apiKey;
-      if (!options.queryParameters.containsKey('language')) {
-        options.queryParameters['language'] = ApiService.defaultLanguageId.toString();
-      }
     }
 
     if (options.path.contains('index.php') || options.path.contains('pharosapi')) {

@@ -101,11 +101,6 @@ class ProductModel with _$ProductModel {
       images.add(json['image'].toString());
     } else if (json['images'] is List && (json['images'] as List).isNotEmpty) {
       images.addAll((json['images'] as List).map((e) => e.toString()));
-    } else if (json['image_ws'] != null) {
-      images.add(json['image_ws'].toString());
-    } else if (json['id_default_image'] != null && json['id_default_image'] != '0') {
-      final imgId = json['id_default_image'].toString();
-      images.add('${ApiConfig.originUrl}/api/images/products/$productId/$imgId');
     }
     return images.map((url) => _stabilizeImageUrl(url, productId)).where((url) => url.isNotEmpty).toList();
   }
@@ -133,11 +128,6 @@ class ProductModel with _$ProductModel {
       finalUrl = '${ApiConfig.originUrl}${finalUrl.startsWith('/') ? '' : '/'}$finalUrl';
     }
     finalUrl = finalUrl.replaceFirst('://', '@@@').replaceAll('//', '/').replaceFirst('@@@', '://');
-    if (finalUrl.contains('/api/images/') && !finalUrl.toLowerCase().contains('.jpg')) {
-      if (!finalUrl.contains('ws_key=')) {
-        finalUrl += '${finalUrl.contains('?') ? '&' : '?'}ws_key=${ApiConfig.apiKey}';
-      }
-    }
     return finalUrl;
   }
 }

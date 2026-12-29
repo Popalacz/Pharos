@@ -8,7 +8,6 @@
 #   tool/launch-live.sh rebuild   rebuild first
 #   tool/launch-live.sh stop      stop the proxy
 #
-# Needs the WebService key in ~/.config/pharos/api-key (one line, chmod 600).
 # Environment: PORT (default 8081), FLUTTER (path to the flutter binary).
 set -euo pipefail
 
@@ -18,7 +17,6 @@ cd "$PROJECT_DIRECTORY"
 PORT="${PORT:-8081}"
 APP_URL="http://127.0.0.1:${PORT}/"
 WEB_ROOT="build/web-live"
-KEY_FILE="$HOME/.config/pharos/api-key"
 # Optional: PHAROS_TEST_EMAIL=... and PHAROS_TEST_PASSWORD=... (prefills the login form).
 TEST_ACCOUNT_FILE="$HOME/.config/pharos/test-account"
 STATE_DIRECTORY="$HOME/.cache/pharos-live"
@@ -77,7 +75,6 @@ build_web() {
   echo "Buduję aplikację (to potrwa około minuty)..."
   "$flutter_binary" pub get
   "$flutter_binary" build web --output "$WEB_ROOT" "${test_account_defines[@]}" \
-    --dart-define=PHAROS_API_BASE_URL="http://127.0.0.1:${PORT}/api" \
     --dart-define=PHAROS_API_ORIGIN_URL="http://127.0.0.1:${PORT}"
 }
 
@@ -126,11 +123,6 @@ case "$MODE" in
     exit 1
     ;;
 esac
-
-if [[ ! -s "$KEY_FILE" ]]; then
-  echo "Brak klucza WebService w $KEY_FILE (jedna linia z kluczem, chmod 600)." >&2
-  echo "Aplikacja uruchomi się, ale wywołania /api mogą zwracać 401." >&2
-fi
 
 start_proxy
 open_app

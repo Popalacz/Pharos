@@ -55,7 +55,6 @@ class ApiService {
 
     if (kDebugMode) {
       AppLog.d('Pharos API origin: ${ApiConfig.originUrl}');
-      AppLog.d('Pharos API webservice: ${ApiConfig.baseUrl}');
     }
 
     _apiInterceptor = PharosApiInterceptor();
