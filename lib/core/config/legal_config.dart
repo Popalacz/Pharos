@@ -30,12 +30,12 @@ class LegalConfig {
   static const String _demoController =
       'Sklep Przykładowy (dane demonstracyjne)\nul. Przykładowa 1, 00-000 Warszawa\nkontakt@example.com';
 
-  /// Name, address and e-mail of the data controller (the seller); empty when not configured.
+  /// Name, address and e-mail of the data controller (the seller); empty unless all three are configured.
   /// The demo mode shows clearly marked sample data.
   static String get controllerDetails {
-    final details = [_controllerName, _controllerAddress, _controllerEmail].where((value) => value.isNotEmpty);
+    const details = [_controllerName, _controllerAddress, _controllerEmail];
 
-    if (details.isNotEmpty) {
+    if (details.every((value) => value.isNotEmpty)) {
       return details.join('\n');
     }
 

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:pharos/core/config/legal_config.dart';
 import 'package:pharos/core/theme/app_colors.dart';
 import 'package:pharos/core/theme/app_spacing.dart';
@@ -7,18 +8,28 @@ import 'package:url_launcher/url_launcher.dart';
 
 enum LegalDocument { privacy, terms }
 
-/// Opens the store page of the document when its URL is configured, otherwise the built-in screen.
+/// Opens the store page of the document; falls back to the built-in screen when there is none or it cannot be opened.
 Future<void> openLegalDocument(BuildContext context, LegalDocument document) async {
   final String url = document == LegalDocument.privacy ? LegalConfig.privacyUrl : LegalConfig.termsUrl;
   final Uri? uri = url.isEmpty ? null : Uri.tryParse(url);
 
-  if (uri != null) {
-    await launchUrl(uri, mode: LaunchMode.externalApplication);
+  if (uri != null && await _openExternally(uri)) {
+    return;
+  }
 
+  if (!context.mounted) {
     return;
   }
 
   await Navigator.push(context, MaterialPageRoute(builder: (_) => LegalDocumentScreen(document: document)));
+}
+
+Future<bool> _openExternally(Uri uri) async {
+  try {
+    return await launchUrl(uri, mode: LaunchMode.externalApplication);
+  } on PlatformException {
+    return false;
+  }
 }
 
 /// Privacy information (GDPR art. 13) or store terms, both as templates for the seller.

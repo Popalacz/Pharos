@@ -436,7 +436,7 @@
   "privacyPurposeTitle": "Purposes and legal bases",
   "privacyPurposeBody": "Order fulfilment and account: performance of a contract (art. 6(1)(b) GDPR). Accounting: legal obligation (c). Defence against claims: legitimate interest (f). Analytics and crash reports: consent (a). Providing data is voluntary, but an order cannot be placed without it. No automated decisions are made.",
   "privacyRecipientsTitle": "Who receives the data",
-  "privacyRecipientsBody": "The delivery company, the IT providers of the store and Google (sign-in, notifications, address suggestions and, after consent, analytics). Google may process data outside the European Economic Area under chapter V of the GDPR.",
+  "privacyRecipientsBody": "The delivery company, the IT providers of the store and Google (sign-in, notifications, address suggestions and, after consent, analytics). The map on the contact screen loads images from OpenStreetMap servers, which see the IP address of the device. Google may process data outside the European Economic Area under chapter V of the GDPR.",
   "privacyRetentionTitle": "How long we keep the data",
   "privacyRetentionBody": "Account data until the account is deleted, order data for the period required by tax law and limitation of claims, analytics data until consent is withdrawn or the retention period of the service ends.",
   "privacyRightsTitle": "Your rights",

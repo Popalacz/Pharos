@@ -1113,7 +1113,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyRecipientsBody =>
-      'The delivery company, the IT providers of the store and Google (sign-in, notifications, address suggestions and, after consent, analytics). Google may process data outside the European Economic Area under chapter V of the GDPR.';
+      'The delivery company, the IT providers of the store and Google (sign-in, notifications, address suggestions and, after consent, analytics). The map on the contact screen loads images from OpenStreetMap servers, which see the IP address of the device. Google may process data outside the European Economic Area under chapter V of the GDPR.';
 
   @override
   String get privacyRetentionTitle => 'How long we keep the data';

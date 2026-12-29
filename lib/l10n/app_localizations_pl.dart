@@ -1117,7 +1117,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get privacyRecipientsBody =>
-      'Firmie dostarczającej przesyłkę, dostawcom usług informatycznych sklepu oraz Google (logowanie, powiadomienia, podpowiedzi adresów, a po zgodzie także analityka). Google może przetwarzać dane poza Europejskim Obszarem Gospodarczym na zasadach z rozdziału V RODO.';
+      'Firmie dostarczającej przesyłkę, dostawcom usług informatycznych sklepu oraz Google (logowanie, powiadomienia, podpowiedzi adresów, a po zgodzie także analityka). Mapa na ekranie kontaktu pobiera obrazy z serwerów OpenStreetMap, które widzą adres IP urządzenia. Google może przetwarzać dane poza Europejskim Obszarem Gospodarczym na zasadach z rozdziału V RODO.';
 
   @override
   String get privacyRetentionTitle => 'Jak długo przechowujemy dane';

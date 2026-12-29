@@ -420,7 +420,7 @@
   "privacyPurposeTitle": "Cele i podstawy przetwarzania",
   "privacyPurposeBody": "Realizacja zamówienia i prowadzenie konta: wykonanie umowy (art. 6 ust. 1 lit. b RODO). Rozliczenia: obowiązek prawny (lit. c). Obrona przed roszczeniami: uzasadniony interes (lit. f). Analityka i raporty błędów: zgoda (lit. a). Podanie danych jest dobrowolne, ale bez nich nie można złożyć zamówienia. Nie podejmujemy decyzji w sposób zautomatyzowany.",
   "privacyRecipientsTitle": "Komu przekazujemy dane",
-  "privacyRecipientsBody": "Firmie dostarczającej przesyłkę, dostawcom usług informatycznych sklepu oraz Google (logowanie, powiadomienia, podpowiedzi adresów, a po zgodzie także analityka). Google może przetwarzać dane poza Europejskim Obszarem Gospodarczym na zasadach z rozdziału V RODO.",
+  "privacyRecipientsBody": "Firmie dostarczającej przesyłkę, dostawcom usług informatycznych sklepu oraz Google (logowanie, powiadomienia, podpowiedzi adresów, a po zgodzie także analityka). Mapa na ekranie kontaktu pobiera obrazy z serwerów OpenStreetMap, które widzą adres IP urządzenia. Google może przetwarzać dane poza Europejskim Obszarem Gospodarczym na zasadach z rozdziału V RODO.",
   "privacyRetentionTitle": "Jak długo przechowujemy dane",
   "privacyRetentionBody": "Dane konta do jego usunięcia, dane zamówień przez okres wymagany przepisami podatkowymi i przedawnienia roszczeń, dane analityczne do wycofania zgody lub do końca okresu przechowywania w usłudze.",
   "privacyRightsTitle": "Twoje prawa",
