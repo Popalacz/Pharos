@@ -427,6 +427,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         _buildGuestCheckoutHeader(),
         const SizedBox(height: AppSpacing.s8),
         _buildGuestForm(),
+        const SizedBox(height: AppSpacing.s8),
+        _buildLoginLink(),
       ],
     );
   }
@@ -444,19 +446,21 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   }
 
   Widget _buildGuestCheckoutHeader() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          _l10n.guestCheckoutTitle,
-          style: TextStyle(color: AppColors.text, fontWeight: FontWeight.bold, fontSize: 18),
-        ),
-        TextButton(
-          onPressed: _openLoginFromCheckout,
-          style: TextButton.styleFrom(foregroundColor: AppColors.accentText, padding: EdgeInsets.zero),
-          child: Text('${_l10n.haveAccountQuestion} ${_l10n.loginButton}'),
-        ),
-      ],
+    return Text(
+      _l10n.guestCheckoutTitle,
+      style: TextStyle(color: AppColors.text, fontWeight: FontWeight.bold, fontSize: 18),
+    );
+  }
+
+  // Below the form, so that buying as a guest is the first and default option.
+  Widget _buildLoginLink() {
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: TextButton(
+        onPressed: _openLoginFromCheckout,
+        style: TextButton.styleFrom(foregroundColor: AppColors.accentText, padding: EdgeInsets.zero),
+        child: Text('${_l10n.haveAccountQuestion} ${_l10n.loginButton}'),
+      ),
     );
   }
 
