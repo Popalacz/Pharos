@@ -114,7 +114,7 @@ Future<void> _settle(WidgetTester tester) async {
   await tester.pump(const Duration(seconds: 1));
 }
 
-Future<void> _pumpCheckout(WidgetTester tester, _Phone phone, CheckoutVariant variant, _Journey journey) async {
+Future<void> _pumpCheckout(WidgetTester tester, _Phone phone, CheckoutVariant variant, _Journey journey, {double textScale = 1}) async {
   tester.view.physicalSize = Size(phone.width * 2, phone.height * 2);
   tester.view.devicePixelRatio = 2;
   addTearDown(tester.view.reset);
@@ -152,6 +152,10 @@ Future<void> _pumpCheckout(WidgetTester tester, _Phone phone, CheckoutVariant va
           GlobalWidgetsLocalizations.delegate,
           GlobalCupertinoLocalizations.delegate,
         ],
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(textScale)),
+          child: child!,
+        ),
         home: CheckoutScreen(variant: variant),
       ),
     ),
@@ -297,6 +301,33 @@ void main() {
     await expectAccessible(tester, checkContrast: false);
     handle.dispose();
   });
+
+  // WCAG 1.4.4: text enlarged to 200% must not break the layout. A RenderFlex overflow fails the test.
+  for (final phone in _phones) {
+    for (final variant in CheckoutVariant.values) {
+      testWidgets('text at 200% ${variant.name} on ${phone.name}', (tester) async {
+        Directory(_outputDirectory).createSync(recursive: true);
+        await _pumpCheckout(tester, phone, variant, _Journey.guest, textScale: 2);
+        final prefix = '${phone.name}-${variant.name}-scale200';
+        await _snapshot(tester, '$prefix-1-start');
+        await fillGuestForm(tester);
+        await _snapshot(tester, '$prefix-2-form-filled');
+
+        if (variant == CheckoutVariant.stepped) {
+          await tapVisibleText(tester, 'Dalej: dostawa');
+          await _snapshot(tester, '$prefix-3-delivery');
+          await tapVisibleText(tester, 'Google Express');
+          await tapVisibleText(tester, 'Dalej: płatność');
+        } else {
+          await tapVisibleText(tester, 'Google Express');
+        }
+
+        await tapVisibleText(tester, 'BLIK');
+        await _snapshot(tester, '$prefix-4-ready-to-order');
+        expect(find.textContaining('Zamawiam z obowiązkiem zapłaty'), findsOneWidget);
+      });
+    }
+  }
 
   for (final variant in CheckoutVariant.values) {
     testWidgets('accessibility validation errors ${variant.name}', (tester) async {

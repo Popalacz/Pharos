@@ -32,8 +32,11 @@ class PharosButton extends StatelessWidget {
     
     return SizedBox(
       width: fullWidth ? double.infinity : width,
-      height: height,
-      child: _buildButton(context, isEnabled),
+      // A minimum, not a fixed height, so that an enlarged label can wrap (WCAG 1.4.4).
+      child: ConstrainedBox(
+        constraints: BoxConstraints(minHeight: height),
+        child: _buildButton(context, isEnabled),
+      ),
     );
   }
 
@@ -55,11 +58,14 @@ class PharosButton extends StatelessWidget {
                 Icon(icon, size: 20),
                 const SizedBox(width: 10),
               ],
-              Text(
-                label,
-                style: const TextStyle(
-                  fontWeight: FontWeight.w700,
-                  fontSize: 16,
+              Flexible(
+                child: Text(
+                  label,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 16,
+                  ),
                 ),
               ),
             ],

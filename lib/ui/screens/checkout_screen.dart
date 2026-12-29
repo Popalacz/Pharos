@@ -24,6 +24,7 @@ import 'package:pharos/ui/screens/checkout/checkout_legal_notice.dart';
 import 'package:pharos/ui/screens/checkout/checkout_option_cards.dart';
 import 'package:pharos/ui/screens/checkout/checkout_step_indicator.dart';
 import 'package:pharos/ui/screens/checkout/checkout_summary.dart';
+import 'package:pharos/ui/screens/checkout/checkout_text_scale.dart';
 import 'package:pharos/ui/screens/checkout/checkout_variant.dart';
 import 'package:pharos/ui/screens/login_screen.dart';
 import 'package:pharos/ui/screens/order_confirmation_screen.dart';
@@ -196,7 +197,10 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       child: Scaffold(
         backgroundColor: AppColors.background,
         appBar: AppBar(
-          title: Text(_l10n.checkoutScreenTitle, style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.text)),
+          title: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(_l10n.checkoutScreenTitle, style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.text)),
+          ),
           backgroundColor: Colors.transparent,
           elevation: 0,
           centerTitle: true,
@@ -227,6 +231,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                     if (_showSection(0)) ..._addressSection(userProvider),
                     if (_showSection(1)) ..._shippingSection(loc),
                     if (_showSection(2)) ..._paymentSection(cart, loc, total),
+                    // Enlarged, the notice would push the form off the screen if it stayed in the bottom bar.
+                    if (usesLargeText(context) && (!_isStepped || _step == _lastStep)) const CheckoutLegalNotice(),
                     const SizedBox(height: 140),
                   ],
                 ),
@@ -667,7 +673,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (isFinalAction) ...[
+            if (isFinalAction && !usesLargeText(context)) ...[
               const CheckoutLegalNotice(),
               const SizedBox(height: AppSpacing.s8),
             ],
