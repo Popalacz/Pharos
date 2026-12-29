@@ -2032,6 +2032,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Today is the replacement date: {name}'**
   String reminderNotificationToday(String name);
+
+  /// No description provided for @legalTemplateNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Template document. The seller has to review and complete it before the store goes live.'**
+  String get legalTemplateNotice;
+
+  /// No description provided for @legalControllerMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'The seller details have not been provided yet.'**
+  String get legalControllerMissing;
+
+  /// No description provided for @privacyControllerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Data controller'**
+  String get privacyControllerTitle;
+
+  /// No description provided for @privacyDataTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What data we collect'**
+  String get privacyDataTitle;
+
+  /// No description provided for @privacyDataBody.
+  ///
+  /// In en, this message translates to:
+  /// **'For an order: e-mail address, first and last name, delivery address and phone number. With an account also a password and the order history. After you consent: usage statistics and crash reports.'**
+  String get privacyDataBody;
+
+  /// No description provided for @privacyPurposeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Purposes and legal bases'**
+  String get privacyPurposeTitle;
+
+  /// No description provided for @privacyPurposeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Order fulfilment and account: performance of a contract (art. 6(1)(b) GDPR). Accounting: legal obligation (c). Defence against claims: legitimate interest (f). Analytics and crash reports: consent (a). Providing data is voluntary, but an order cannot be placed without it. No automated decisions are made.'**
+  String get privacyPurposeBody;
+
+  /// No description provided for @privacyRecipientsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Who receives the data'**
+  String get privacyRecipientsTitle;
+
+  /// No description provided for @privacyRecipientsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The delivery company, the IT providers of the store and Google (sign-in, notifications, address suggestions and, after consent, analytics). Google may process data outside the European Economic Area under chapter V of the GDPR.'**
+  String get privacyRecipientsBody;
+
+  /// No description provided for @privacyRetentionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How long we keep the data'**
+  String get privacyRetentionTitle;
+
+  /// No description provided for @privacyRetentionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Account data until the account is deleted, order data for the period required by tax law and limitation of claims, analytics data until consent is withdrawn or the retention period of the service ends.'**
+  String get privacyRetentionBody;
+
+  /// No description provided for @privacyRightsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your rights'**
+  String get privacyRightsTitle;
+
+  /// No description provided for @privacyRightsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You may request access, rectification, erasure, restriction and portability of your data and object to processing. You can withdraw consent at any time in the profile, without affecting earlier processing. You may lodge a complaint with the President of the Personal Data Protection Office. To delete the account or get a copy of your data, contact the seller.'**
+  String get privacyRightsBody;
+
+  /// No description provided for @termsSellerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Seller'**
+  String get termsSellerTitle;
+
+  /// No description provided for @termsOrderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Order and payment'**
+  String get termsOrderTitle;
+
+  /// No description provided for @termsOrderBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices include taxes. The total with delivery cost is shown before the order is placed. The contract is concluded by pressing the order button with the obligation to pay. The store sends a confirmation to the given e-mail address. Payment methods are listed at checkout.'**
+  String get termsOrderBody;
+
+  /// No description provided for @termsDeliveryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery'**
+  String get termsDeliveryTitle;
+
+  /// No description provided for @termsDeliveryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Available delivery methods, their cost and expected time are shown at checkout.'**
+  String get termsDeliveryBody;
+
+  /// No description provided for @termsWithdrawalBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A consumer may withdraw within 14 days of receiving the goods without giving a reason by sending the seller a statement, for example by e-mail. The goods are sent back within 14 days and the consumer bears the direct cost of return unless the seller has agreed to cover it. The seller refunds within 14 days of the statement and may wait until the goods or proof of sending arrive. Exceptions are set out in art. 38 of the Polish Consumer Rights Act.'**
+  String get termsWithdrawalBody;
+
+  /// No description provided for @termsComplaintTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Complaints'**
+  String get termsComplaintTitle;
+
+  /// No description provided for @termsComplaintBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The seller is liable for conformity of the goods with the contract for 2 years from delivery. A complaint can be sent by e-mail or post. The answer comes within 14 days.'**
+  String get termsComplaintBody;
 }
 
 class _AppLocalizationsDelegate

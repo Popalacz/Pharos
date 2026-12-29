@@ -1082,4 +1082,78 @@ class AppLocalizationsEn extends AppLocalizations {
   String reminderNotificationToday(String name) {
     return 'Today is the replacement date: $name';
   }
+
+  @override
+  String get legalTemplateNotice =>
+      'Template document. The seller has to review and complete it before the store goes live.';
+
+  @override
+  String get legalControllerMissing =>
+      'The seller details have not been provided yet.';
+
+  @override
+  String get privacyControllerTitle => 'Data controller';
+
+  @override
+  String get privacyDataTitle => 'What data we collect';
+
+  @override
+  String get privacyDataBody =>
+      'For an order: e-mail address, first and last name, delivery address and phone number. With an account also a password and the order history. After you consent: usage statistics and crash reports.';
+
+  @override
+  String get privacyPurposeTitle => 'Purposes and legal bases';
+
+  @override
+  String get privacyPurposeBody =>
+      'Order fulfilment and account: performance of a contract (art. 6(1)(b) GDPR). Accounting: legal obligation (c). Defence against claims: legitimate interest (f). Analytics and crash reports: consent (a). Providing data is voluntary, but an order cannot be placed without it. No automated decisions are made.';
+
+  @override
+  String get privacyRecipientsTitle => 'Who receives the data';
+
+  @override
+  String get privacyRecipientsBody =>
+      'The delivery company, the IT providers of the store and Google (sign-in, notifications, address suggestions and, after consent, analytics). Google may process data outside the European Economic Area under chapter V of the GDPR.';
+
+  @override
+  String get privacyRetentionTitle => 'How long we keep the data';
+
+  @override
+  String get privacyRetentionBody =>
+      'Account data until the account is deleted, order data for the period required by tax law and limitation of claims, analytics data until consent is withdrawn or the retention period of the service ends.';
+
+  @override
+  String get privacyRightsTitle => 'Your rights';
+
+  @override
+  String get privacyRightsBody =>
+      'You may request access, rectification, erasure, restriction and portability of your data and object to processing. You can withdraw consent at any time in the profile, without affecting earlier processing. You may lodge a complaint with the President of the Personal Data Protection Office. To delete the account or get a copy of your data, contact the seller.';
+
+  @override
+  String get termsSellerTitle => 'Seller';
+
+  @override
+  String get termsOrderTitle => 'Order and payment';
+
+  @override
+  String get termsOrderBody =>
+      'Prices include taxes. The total with delivery cost is shown before the order is placed. The contract is concluded by pressing the order button with the obligation to pay. The store sends a confirmation to the given e-mail address. Payment methods are listed at checkout.';
+
+  @override
+  String get termsDeliveryTitle => 'Delivery';
+
+  @override
+  String get termsDeliveryBody =>
+      'Available delivery methods, their cost and expected time are shown at checkout.';
+
+  @override
+  String get termsWithdrawalBody =>
+      'A consumer may withdraw within 14 days of receiving the goods without giving a reason by sending the seller a statement, for example by e-mail. The goods are sent back within 14 days and the consumer bears the direct cost of return unless the seller has agreed to cover it. The seller refunds within 14 days of the statement and may wait until the goods or proof of sending arrive. Exceptions are set out in art. 38 of the Polish Consumer Rights Act.';
+
+  @override
+  String get termsComplaintTitle => 'Complaints';
+
+  @override
+  String get termsComplaintBody =>
+      'The seller is liable for conformity of the goods with the contract for 2 years from delivery. A complaint can be sent by e-mail or post. The answer comes within 14 days.';
 }
