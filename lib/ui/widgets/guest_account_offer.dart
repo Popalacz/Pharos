@@ -49,6 +49,7 @@ class _GuestAccountOfferState extends State<GuestAccountOffer> {
       password: _password.text,
       firstname: widget.account.firstname,
       lastname: widget.account.lastname,
+      claim: widget.account.claim,
     );
 
     if (isCreated) {
@@ -73,7 +74,11 @@ class _GuestAccountOfferState extends State<GuestAccountOffer> {
     if (_isCreated) {
       return Semantics(
         liveRegion: true,
-        child: Text(l10n.accountCreatedMessage, textAlign: TextAlign.center, style: TextStyle(color: AppColors.text)),
+        child: Text(
+          context.read<UserProvider>().isGuestOrderLinked ? l10n.accountCreatedWithOrderMessage : l10n.accountCreatedMessage,
+          textAlign: TextAlign.center,
+          style: TextStyle(color: AppColors.text),
+        ),
       );
     }
 
@@ -87,7 +92,7 @@ class _GuestAccountOfferState extends State<GuestAccountOffer> {
           children: [
             Text(l10n.accountOfferTitle, style: TextStyle(color: AppColors.text, fontWeight: FontWeight.bold, fontSize: 16)),
             const SizedBox(height: AppSpacing.s8),
-            Text(l10n.accountOfferBenefits, style: TextStyle(color: AppColors.textSecondary, fontSize: 13)),
+            Text(widget.account.claim == null ? l10n.accountOfferBenefits : l10n.accountOfferBenefitsWithOrder,style: TextStyle(color: AppColors.textSecondary, fontSize: 13)),
             const SizedBox(height: AppSpacing.s12),
             TextFormField(
               controller: _password,

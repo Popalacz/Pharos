@@ -2206,6 +2206,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your account has been created.'**
   String get accountCreatedMessage;
+
+  /// No description provided for @accountOfferBenefitsWithOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'With an account you see this order and the next ones, and your address is saved so you do not type it again.'**
+  String get accountOfferBenefitsWithOrder;
+
+  /// No description provided for @accountCreatedWithOrderMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account has been created. This order is already in your history.'**
+  String get accountCreatedWithOrderMessage;
 }
 
 class _AppLocalizationsDelegate

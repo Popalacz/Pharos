@@ -868,7 +868,12 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               HapticFeedback.heavyImpact();
               // Read now: the route builder may run again after this screen and its controllers are gone.
               final GuestAccountData? guestAccount = user == null
-                  ? GuestAccountData(email: _guest.email.text.trim(), firstname: _guest.firstname, lastname: _guest.lastname)
+                  ? GuestAccountData(
+                      email: _guest.email.text.trim(),
+                      firstname: _guest.firstname,
+                      lastname: _guest.lastname,
+                      claim: GuestOrderClaim.fromOrderResponse(data),
+                    )
                   : null;
               Navigator.of(context).pushAndRemoveUntil(
                 MaterialPageRoute(

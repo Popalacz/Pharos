@@ -9,15 +9,17 @@ import 'package:pharos/core/constants/pharos_layout.dart';
 import 'package:pharos/core/services/analytics_service.dart';
 import 'package:pharos/core/providers/localization_provider.dart';
 import 'package:pharos/l10n/app_localizations.dart';
+import 'package:pharos/data/models/checkout_models.dart';
 import 'package:pharos/ui/widgets/guest_account_offer.dart';
 
 /// What a guest already typed, so that creating an account needs only a password.
 class GuestAccountData {
-  const GuestAccountData({required this.email, required this.firstname, required this.lastname});
+  const GuestAccountData({required this.email, required this.firstname, required this.lastname, this.claim});
 
   final String email;
   final String firstname;
   final String lastname;
+  final GuestOrderClaim? claim;
 }
 
 class OrderConfirmationScreen extends StatefulWidget {

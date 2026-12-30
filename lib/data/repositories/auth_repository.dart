@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:pharos/core/api/api_config.dart';
 import 'package:pharos/core/network/api_service.dart';
+import 'package:pharos/data/models/checkout_models.dart';
 import 'package:pharos/data/models/user_model.dart';
 import '../../core/error/failures.dart';
 
@@ -12,6 +13,7 @@ abstract class IAuthRepository {
     required String password,
     required String firstname,
     required String lastname,
+    GuestOrderClaim? claim,
   });
   Future<Either<Failure, UserModel>> loginWithGoogle(String token, String email, String name);
 }
@@ -66,10 +68,12 @@ class AuthRepository implements IAuthRepository {
     required String password,
     required String firstname,
     required String lastname,
+    GuestOrderClaim? claim,
   }) async {
     if (useMockData) {
       return Right({
         'success': true,
+        'order_linked': claim != null,
         'customer': {
           'id': 1,
           'email': email,
@@ -92,6 +96,7 @@ class AuthRepository implements IAuthRepository {
         'password': password,
         'firstname': firstname,
         'lastname': lastname,
+        if (claim != null) ...{'id_order': claim.orderId, 'claim_token': claim.token},
       },
       options: Options(contentType: Headers.formUrlEncodedContentType),
       mapper: (json) => json as Map<String, dynamic>,
