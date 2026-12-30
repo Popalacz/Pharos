@@ -329,6 +329,8 @@
   },
   "validationRequired": "{field} jest wymagane",
   "validationEmailInvalid": "Wprowadź poprawny adres e-mail",
+  "checkoutWithdrawalShort": "Masz 14 dni na odstąpienie od umowy.",
+  "passwordHint": "{count, plural, one{Co najmniej {count} znak} few{Co najmniej {count} znaki} many{Co najmniej {count} znaków} other{Co najmniej {count} znaków}}",
   "validationMinChars": "{count, plural, one{{field} musi mieć co najmniej {count} znak} few{{field} musi mieć co najmniej {count} znaki} many{{field} musi mieć co najmniej {count} znaków} other{{field} musi mieć co najmniej {count} znaków}}",
   "validationInvalidChars": "{field} zawiera niedozwolone znaki",
   "validationTooShort": "{field} jest za krótkie",

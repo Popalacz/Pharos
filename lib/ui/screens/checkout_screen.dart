@@ -28,6 +28,7 @@ import 'package:pharos/ui/screens/checkout/checkout_text_scale.dart';
 import 'package:pharos/ui/screens/checkout/checkout_variant.dart';
 import 'package:pharos/ui/screens/login_screen.dart';
 import 'package:pharos/ui/screens/order_confirmation_screen.dart';
+import 'package:pharos/ui/screens/address_form_screen.dart';
 import 'package:pharos/ui/screens/address_selection_screen.dart';
 import 'package:pharos/ui/widgets/pharos_button.dart';
 import 'package:pharos/core/utils/form_validation.dart';
@@ -231,8 +232,11 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                     if (_showSection(0)) ..._addressSection(userProvider),
                     if (_showSection(1)) ..._shippingSection(loc),
                     if (_showSection(2)) ..._paymentSection(cart, loc, total),
-                    // Enlarged, the notice would push the form off the screen if it stayed in the bottom bar.
-                    if (usesLargeText(context) && (!_isStepped || _step == _lastStep)) const CheckoutLegalNotice(),
+                    // In the scrolled content, so that the bottom bar does not cover the form.
+                    if (!_isStepped || _step == _lastStep) ...[
+                      const SizedBox(height: AppSpacing.s16),
+                      const CheckoutLegalNotice(),
+                    ],
                     const SizedBox(height: 140),
                   ],
                 ),
@@ -489,10 +493,12 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
 
     setState(() {
       _validationMessage = null;
+      _step = 0;
       if (userProvider.addresses.isNotEmpty) {
         _selectedAddress = userProvider.addresses.first;
       }
     });
+    _scrollToTop();
 
     if (_selectedAddress != null) {
       await _updateShippingCost();
@@ -506,9 +512,10 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     return InkWell(
       key: const ValueKey('address_card'),
       onTap: () async {
+        // With nothing to choose from, the list would only be an extra step before the form.
         final result = await Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) => AddressSelectionScreen(selectedAddress: _selectedAddress)),
+          MaterialPageRoute(builder: (context) => hasAddresses ? AddressSelectionScreen(selectedAddress: _selectedAddress) : const AddressFormScreen()),
         );
         if (result != null && result is AddressModel) {
           setState(() => _selectedAddress = result);
@@ -677,8 +684,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            // Enlarged, even one line takes too much of the screen; the full notice is in the content.
             if (isFinalAction && !usesLargeText(context)) ...[
-              const CheckoutLegalNotice(),
+              Text(_l10n.checkoutWithdrawalShort, style: TextStyle(fontSize: 12, color: AppColors.textSecondary)),
               const SizedBox(height: AppSpacing.s8),
             ],
             if (isFinalAction) ...[

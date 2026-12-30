@@ -1577,6 +1577,18 @@ abstract class AppLocalizations {
   /// **'Enter a valid e-mail address'**
   String get validationEmailInvalid;
 
+  /// No description provided for @checkoutWithdrawalShort.
+  ///
+  /// In en, this message translates to:
+  /// **'You have 14 days to withdraw from the contract.'**
+  String get checkoutWithdrawalShort;
+
+  /// No description provided for @passwordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{At least {count} character} other{At least {count} characters}}'**
+  String passwordHint(int count);
+
   /// No description provided for @validationMinChars.
   ///
   /// In en, this message translates to:
