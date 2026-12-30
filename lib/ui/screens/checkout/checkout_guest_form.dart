@@ -10,8 +10,7 @@ import 'package:pharos/ui/screens/checkout/checkout_text_scale.dart';
 /// Kontrolery i walidacja formularza gościa, bez zależności od widgetów.
 class GuestFormController {
   final email = TextEditingController();
-  final firstname = TextEditingController();
-  final lastname = TextEditingController();
+  final fullName = TextEditingController();
   final address = TextEditingController();
   final postcode = TextEditingController();
   final city = TextEditingController();
@@ -19,12 +18,17 @@ class GuestFormController {
 
   bool get hasEmail => email.text.isNotEmpty;
 
+  List<String> get _nameWords => fullName.text.trim().split(RegExp(r'\s+'));
+
+  String get firstname => _nameWords.first;
+
+  String get lastname => _nameWords.skip(1).join(' ');
+
   /// Etykiety pól do poprawy, w kolejności formularza.
   List<String> missingLabels(AppLocalizations l10n) {
     return FormValidation.collectMissingLabels({
       l10n.guestEmailLabel.toLowerCase(): FormValidation.emailField(email.text),
-      l10n.firstName.toLowerCase(): FormValidation.nameField(firstname.text, l10n.firstName),
-      l10n.lastName.toLowerCase(): FormValidation.nameField(lastname.text, l10n.lastName),
+      l10n.guestFullNameLabel.toLowerCase(): FormValidation.fullNameField(fullName.text),
       l10n.guestStreetLabel.toLowerCase(): FormValidation.addressField(address.text),
       l10n.guestPostcodeLabel.toLowerCase(): FormValidation.postcodeField(postcode.text),
       l10n.guestCityLabel.toLowerCase(): FormValidation.cityField(city.text),
@@ -34,29 +38,28 @@ class GuestFormController {
 
   bool get isValid => [
         FormValidation.emailField(email.text),
-        FormValidation.nameField(firstname.text, ''),
-        FormValidation.nameField(lastname.text, ''),
+        FormValidation.fullNameField(fullName.text),
         FormValidation.addressField(address.text),
         FormValidation.postcodeField(postcode.text),
         FormValidation.cityField(city.text),
         FormValidation.phoneField(phone.text),
       ].every((error) => error == null);
 
-  Map<String, dynamic> toPayload({required bool createAccount}) => {
+  // The account is offered after the purchase, so the order never creates one.
+  Map<String, dynamic> toPayload() => {
         'email': email.text,
-        'firstname': firstname.text,
-        'lastname': lastname.text,
+        'firstname': firstname,
+        'lastname': lastname,
         'address1': address.text,
         'postcode': postcode.text,
         'city': city.text,
         'phone': phone.text,
-        'create_account': createAccount,
+        'create_account': false,
       };
 
   void dispose() {
     email.dispose();
-    firstname.dispose();
-    lastname.dispose();
+    fullName.dispose();
     address.dispose();
     postcode.dispose();
     city.dispose();
@@ -94,8 +97,6 @@ class CheckoutGuestForm extends StatelessWidget {
     super.key,
     required this.formKey,
     required this.controller,
-    required this.createAccount,
-    required this.onCreateAccountChanged,
     required this.onFieldChanged,
     required this.onAddressChanged,
     this.addressSuggestions,
@@ -103,8 +104,6 @@ class CheckoutGuestForm extends StatelessWidget {
 
   final GlobalKey<FormState> formKey;
   final GuestFormController controller;
-  final bool createAccount;
-  final ValueChanged<bool> onCreateAccountChanged;
   final VoidCallback onFieldChanged;
   final ValueChanged<String> onAddressChanged;
   final Widget? addressSuggestions;
@@ -114,7 +113,6 @@ class CheckoutGuestForm extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     return Form(
       key: formKey,
-      autovalidateMode: AutovalidateMode.onUserInteraction,
       child: AutofillGroup(
         child: Container(
           key: const ValueKey('guest_form'),
@@ -126,6 +124,11 @@ class CheckoutGuestForm extends StatelessWidget {
           ),
           child: Column(
             children: [
+              Align(
+                alignment: Alignment.centerLeft,
+                child: Text(l10n.requiredFieldsLegend, style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
+              ),
+              const SizedBox(height: AppSpacing.s12),
               _GuestField(
                 controller: controller.email,
                 label: l10n.guestEmailLabel,
@@ -137,25 +140,14 @@ class CheckoutGuestForm extends StatelessWidget {
                 onChanged: (_) => onFieldChanged(),
               ),
               const SizedBox(height: AppSpacing.s12),
-              _FieldPair(
-                first: _GuestField(
-                  controller: controller.firstname,
-                  label: l10n.firstName,
-                  icon: Icons.person_outline_rounded,
-                  autofillHints: const [AutofillHints.givenName],
-                  textCapitalization: TextCapitalization.words,
-                  validator: (value) => FormValidation.nameField(value, l10n.firstName),
-                  onChanged: (_) => onFieldChanged(),
-                ),
-                second: _GuestField(
-                  controller: controller.lastname,
-                  label: l10n.lastName,
-                  icon: Icons.person_outline_rounded,
-                  autofillHints: const [AutofillHints.familyName],
-                  textCapitalization: TextCapitalization.words,
-                  validator: (value) => FormValidation.nameField(value, l10n.lastName),
-                  onChanged: (_) => onFieldChanged(),
-                ),
+              _GuestField(
+                controller: controller.fullName,
+                label: l10n.guestFullNameLabel,
+                icon: Icons.person_outline_rounded,
+                autofillHints: const [AutofillHints.name],
+                textCapitalization: TextCapitalization.words,
+                validator: FormValidation.fullNameField,
+                onChanged: (_) => onFieldChanged(),
               ),
               const SizedBox(height: AppSpacing.s12),
               _GuestField(
@@ -205,22 +197,6 @@ class CheckoutGuestForm extends StatelessWidget {
                 validator: FormValidation.phoneField,
                 onChanged: (_) => onFieldChanged(),
               ),
-              const SizedBox(height: AppSpacing.s16),
-              Material(
-                color: Colors.transparent,
-                child: Theme(
-                  data: ThemeData(unselectedWidgetColor: AppColors.textSecondary),
-                  child: CheckboxListTile(
-                    value: createAccount,
-                    onChanged: (val) => onCreateAccountChanged(val ?? false),
-                    title: Text(l10n.createAccountForFaster, style: TextStyle(color: AppColors.textSecondary, fontSize: 13)),
-                    controlAffinity: ListTileControlAffinity.leading,
-                    contentPadding: EdgeInsets.zero,
-                    activeColor: AppColors.accentText,
-                    dense: true,
-                  ),
-                ),
-              ),
             ],
           ),
         ),
@@ -229,7 +205,9 @@ class CheckoutGuestForm extends StatelessWidget {
   }
 }
 
-class _GuestField extends StatelessWidget {
+/// A required field that is checked when the user leaves it, not while they are still typing; once an
+/// error is shown, it disappears as soon as the value is corrected (Baymard Institute, inline validation).
+class _GuestField extends StatefulWidget {
   const _GuestField({
     required this.controller,
     required this.label,
@@ -254,6 +232,49 @@ class _GuestField extends StatelessWidget {
   final TextCapitalization textCapitalization;
   final bool autocorrect;
 
+  @override
+  State<_GuestField> createState() => _GuestFieldState();
+}
+
+class _GuestFieldState extends State<_GuestField> {
+  final _fieldKey = GlobalKey<FormFieldState<String>>();
+  final _focusNode = FocusNode();
+  late String _textOnFocus = widget.controller.text;
+
+  @override
+  void initState() {
+    super.initState();
+    _focusNode.addListener(_validateOnLeave);
+  }
+
+  @override
+  void dispose() {
+    _focusNode.dispose();
+    super.dispose();
+  }
+
+  void _validateOnLeave() {
+    if (_focusNode.hasFocus) {
+      _textOnFocus = widget.controller.text;
+
+      return;
+    }
+
+    // Passing through an untouched field is not a mistake yet.
+    if (widget.controller.text != _textOnFocus) {
+      _fieldKey.currentState?.validate();
+    }
+  }
+
+  /// Runs from `onChanged`, when the form field already holds the new value.
+  void _handleChanged(String value) {
+    if (_fieldKey.currentState?.hasError ?? false) {
+      _fieldKey.currentState!.validate();
+    }
+
+    widget.onChanged(value);
+  }
+
   OutlineInputBorder _border(Color color, [double width = 1]) => OutlineInputBorder(
         borderRadius: BorderRadius.circular(PharosLayout.radiusMd),
         borderSide: BorderSide(color: color, width: width),
@@ -262,22 +283,24 @@ class _GuestField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
-      controller: controller,
-      keyboardType: keyboardType,
-      textInputAction: textInputAction,
-      textCapitalization: textCapitalization,
-      autocorrect: autocorrect,
-      enableSuggestions: autocorrect,
-      autofillHints: autofillHints,
-      validator: validator,
+      key: _fieldKey,
+      focusNode: _focusNode,
+      controller: widget.controller,
+      keyboardType: widget.keyboardType,
+      textInputAction: widget.textInputAction,
+      textCapitalization: widget.textCapitalization,
+      autocorrect: widget.autocorrect,
+      enableSuggestions: widget.autocorrect,
+      autofillHints: widget.autofillHints,
+      validator: widget.validator,
       style: TextStyle(color: AppColors.text, fontSize: 14),
       cursorColor: AppColors.accentText,
-      onChanged: onChanged,
+      onChanged: _handleChanged,
       decoration: InputDecoration(
-        labelText: label,
+        labelText: '${widget.label} *',
         labelStyle: TextStyle(color: AppColors.textSecondary, fontSize: 14),
         floatingLabelStyle: TextStyle(color: AppColors.accentText, fontSize: 12),
-        prefixIcon: Icon(icon, size: 18, color: AppColors.accentText.withOpacity(0.7)),
+        prefixIcon: Icon(widget.icon, size: 18, color: AppColors.accentText.withOpacity(0.7)),
         filled: true,
         fillColor: AppColors.fill,
         constraints: const BoxConstraints(minHeight: AppTheme.fieldHeight),

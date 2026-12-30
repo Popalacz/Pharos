@@ -65,6 +65,17 @@ class FormValidation {
     return null;
   }
 
+  /// One field for the whole name (Baymard Institute); the shop needs both parts.
+  static String? fullNameField(String? value) {
+    final words = (value ?? '').trim().split(RegExp(r'\s+'));
+
+    if (words.length < 2) {
+      return _l.validationFullName;
+    }
+
+    return nameField(words.first, _l.firstName) ?? nameField(words.skip(1).join(' '), _l.lastName);
+  }
+
   static String? addressField(String? value, {String? fieldLabel}) {
     final label = fieldLabel ?? _l.guestStreetLabel;
     final requiredError = requiredField(value, label);

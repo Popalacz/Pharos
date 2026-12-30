@@ -54,7 +54,6 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   PaymentMethodModel? _selectedPayment;
   AddressModel? _selectedAddress;
   bool _isProcessing = false;
-  bool _createAccount = false;
   final AnalyticsService _analytics = AnalyticsService();
   final Set<String> _completedSteps = {};
   String? _validationMessage;
@@ -446,8 +445,6 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     return CheckoutGuestForm(
       formKey: _guestFormKey,
       controller: _guest,
-      createAccount: _createAccount,
-      onCreateAccountChanged: (value) => setState(() => _createAccount = value),
       onFieldChanged: () => setState(() {}),
       onAddressChanged: _onAddressChanged,
       addressSuggestions: _addressSuggestions.isNotEmpty ? _buildAddressSuggestions() : null,
@@ -841,7 +838,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       };
 
       if (user == null) {
-        orderPayload['guest'] = _guest.toPayload(createAccount: _createAccount);
+        orderPayload['guest'] = _guest.toPayload();
       }
 
       if (_carriers != null && _carriers!.isNotEmpty && _selectedCarrier != null) {
@@ -866,7 +863,6 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               isGuest: user == null,
               checkoutDuration: _checkoutTimer.elapsed,
             );
-            if (user == null && _createAccount) _analytics.logAccountCreatedAfterPurchase(orderReference);
             cart.clear();
             if (mounted) {
               HapticFeedback.heavyImpact();
@@ -876,6 +872,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                     orderReference: data['reference'] ?? _l10n.orderFallbackRef,
                     totalAmount: totalAmount,
                     paymentMethodName: _selectedPayment?.name ?? '',
+                    guestAccount: user == null
+                        ? GuestAccountData(email: _guest.email.text.trim(), firstname: _guest.firstname, lastname: _guest.lastname)
+                        : null,
                   ),
                 ),
                 (route) => false,

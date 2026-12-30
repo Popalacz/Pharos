@@ -275,7 +275,6 @@
   "guestPostcodeLabel": "Postal code",
   "guestCityLabel": "City",
   "guestPhoneLabel": "Phone number",
-  "createAccountForFaster": "I want to create an account for faster shopping",
   "shippingFree": "FREE",
   "carriersLoadFailed": "Could not load delivery methods.",
   "paymentsLoadFailed": "Could not load payment methods.",
@@ -450,5 +449,13 @@
   "termsDeliveryBody": "Available delivery methods, their cost and expected time are shown at checkout.",
   "termsWithdrawalBody": "A consumer may withdraw within 14 days of receiving the goods without giving a reason by sending the seller a statement, for example by e-mail. The goods are sent back within 14 days and the consumer bears the direct cost of return unless the seller has agreed to cover it. The seller refunds within 14 days of the statement and may wait until the goods or proof of sending arrive. Exceptions are set out in art. 38 of the Polish Consumer Rights Act.",
   "termsComplaintTitle": "Complaints",
-  "termsComplaintBody": "The seller is liable for conformity of the goods with the contract for 2 years from delivery. A complaint can be sent by e-mail or post. The answer comes within 14 days."
+  "termsComplaintBody": "The seller is liable for conformity of the goods with the contract for 2 years from delivery. A complaint can be sent by e-mail or post. The answer comes within 14 days.",
+  "guestFullNameLabel": "Full name",
+  "validationFullName": "Enter your first and last name",
+  "requiredFieldsLegend": "* required field",
+  "voucherReveal": "Have a discount code?",
+  "accountOfferTitle": "Create an account",
+  "accountOfferBenefits": "With an account you see the history of your next orders and save your address so you do not type it again. This order will not appear in that history.",
+  "accountOfferButton": "Create account",
+  "accountCreatedMessage": "Your account has been created."
 }

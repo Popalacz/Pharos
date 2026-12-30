@@ -9,6 +9,16 @@ import 'package:pharos/core/constants/pharos_layout.dart';
 import 'package:pharos/core/services/analytics_service.dart';
 import 'package:pharos/core/providers/localization_provider.dart';
 import 'package:pharos/l10n/app_localizations.dart';
+import 'package:pharos/ui/widgets/guest_account_offer.dart';
+
+/// What a guest already typed, so that creating an account needs only a password.
+class GuestAccountData {
+  const GuestAccountData({required this.email, required this.firstname, required this.lastname});
+
+  final String email;
+  final String firstname;
+  final String lastname;
+}
 
 class OrderConfirmationScreen extends StatefulWidget {
   final String orderReference;
@@ -17,8 +27,12 @@ class OrderConfirmationScreen extends StatefulWidget {
   /// Name of the chosen payment method. No payment is taken in the app, so the order is never shown as paid.
   final String paymentMethodName;
 
+  /// Set only after a guest purchase.
+  final GuestAccountData? guestAccount;
+
   const OrderConfirmationScreen({
     super.key,
+    this.guestAccount,
     required this.orderReference,
     required this.totalAmount,
     required this.paymentMethodName,
@@ -81,12 +95,11 @@ class _OrderConfirmationScreenState extends State<OrderConfirmationScreen> with 
             ),
           ),
           SafeArea(
-            child: Padding(
+            child: SingleChildScrollView(
               padding: const EdgeInsets.symmetric(horizontal: 32),
               child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Spacer(),
+                  const SizedBox(height: AppSpacing.s32),
                   
                   // Success Animation with Glow
                   Stack(
@@ -225,8 +238,12 @@ class _OrderConfirmationScreenState extends State<OrderConfirmationScreen> with 
                     ),
                   ),
                   
-                  const Spacer(),
-                  
+                  if (widget.guestAccount != null) ...[
+                    const SizedBox(height: AppSpacing.s24),
+                    GuestAccountOffer(account: widget.guestAccount!, orderReference: widget.orderReference),
+                  ],
+                  const SizedBox(height: AppSpacing.s32),
+
                   // Action Button
                   SizedBox(
                     width: double.infinity,

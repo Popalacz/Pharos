@@ -19,8 +19,7 @@ Widget _wrap(Widget child) => MaterialApp(
 
 void _fillValid(GuestFormController c) {
   c.email.text = 'jan.kowalski@example.com';
-  c.firstname.text = 'Jan';
-  c.lastname.text = 'Kowalski';
+  c.fullName.text = 'Jan Kowalski';
   c.address.text = 'Długa 5';
   c.postcode.text = '00-001';
   c.city.text = 'Warszawa';
@@ -95,7 +94,7 @@ void main() {
   group('GuestFormController', () {
     test('empty form reports every field as missing', () {
       final c = GuestFormController();
-      expect(c.missingLabels(lookupAppLocalizations(const Locale('pl'))).length, 7);
+      expect(c.missingLabels(lookupAppLocalizations(const Locale('pl'))).length, 6);
       expect(c.isValid, isFalse);
       c.dispose();
     });
@@ -105,9 +104,11 @@ void main() {
       _fillValid(c);
       expect(c.missingLabels(lookupAppLocalizations(const Locale('pl'))), isEmpty);
       expect(c.isValid, isTrue);
-      final payload = c.toPayload(createAccount: true);
+      final payload = c.toPayload();
       expect(payload['email'], 'jan.kowalski@example.com');
-      expect(payload['create_account'], true);
+      expect(payload['firstname'], 'Jan');
+      expect(payload['lastname'], 'Kowalski');
+      expect(payload['create_account'], false);
       c.dispose();
     });
 
@@ -127,8 +128,6 @@ void main() {
       await tester.pumpWidget(_wrap(CheckoutGuestForm(
         formKey: key,
         controller: controller,
-        createAccount: false,
-        onCreateAccountChanged: (_) {},
         onFieldChanged: () {},
         onAddressChanged: (_) {},
       )));
@@ -139,13 +138,12 @@ void main() {
       await pumpForm(tester, GlobalKey<FormState>());
 
       final fields = tester.widgetList<TextField>(find.byType(TextField)).toList();
-      expect(fields.length, 7);
+      expect(fields.length, 6);
 
       final hints = fields.map((f) => f.autofillHints?.first).toList();
       expect(hints, [
         'email',
-        'givenName',
-        'familyName',
+        'name',
         'streetAddressLine1',
         'postalCode',
         'addressCity',
@@ -154,7 +152,7 @@ void main() {
 
       expect(fields.first.keyboardType, TextInputType.emailAddress);
       expect(fields.last.keyboardType, TextInputType.phone);
-      expect(fields.take(6).every((f) => f.textInputAction == TextInputAction.next), isTrue);
+      expect(fields.take(5).every((f) => f.textInputAction == TextInputAction.next), isTrue);
       expect(fields.last.textInputAction, TextInputAction.done);
       expect(find.byType(AutofillGroup), findsOneWidget);
     });
@@ -174,6 +172,47 @@ void main() {
       _fillValid(controller);
 
       expect(key.currentState!.validate(), isTrue);
+    });
+
+    testWidgets('a field is validated after leaving it, and the error disappears once corrected', (tester) async {
+      await pumpForm(tester, GlobalKey<FormState>());
+      final fields = find.byType(TextFormField);
+      // The validators read the app-wide translations, not the ones of this widget tree.
+      final error = find.textContaining('poprawny adres e-mail');
+
+      await tester.enterText(fields.first, 'jan@');
+      await tester.pump();
+      expect(error, findsNothing);
+
+      await tester.tap(fields.at(1));
+      await tester.pump();
+      expect(error, findsOneWidget);
+
+      await tester.enterText(fields.first, 'jan@example.com');
+      await tester.pumpAndSettle();
+      expect(error, findsNothing);
+    });
+
+    testWidgets('full name needs two words', (tester) async {
+      final key = GlobalKey<FormState>();
+      final controller = await pumpForm(tester, key);
+      _fillValid(controller);
+      controller.fullName.text = 'Jan';
+
+      expect(key.currentState!.validate(), isFalse);
+    });
+  });
+
+  group('CheckoutVoucherSection', () {
+    testWidgets('code field stays hidden until the link is tapped', (tester) async {
+      final code = TextEditingController();
+      addTearDown(code.dispose);
+      await tester.pumpWidget(_wrap(CheckoutVoucherSection(controller: code, isApplying: false, onApply: () {})));
+
+      expect(find.byType(TextField), findsNothing);
+      await tester.tap(find.text('Masz kod rabatowy?'));
+      await tester.pump();
+      expect(find.byType(TextField), findsOneWidget);
     });
   });
 
