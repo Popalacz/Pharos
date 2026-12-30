@@ -126,7 +126,7 @@ class CheckoutGuestForm extends StatelessWidget {
             children: [
               Align(
                 alignment: Alignment.centerLeft,
-                child: Text(l10n.requiredFieldsLegend, style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
+                child: Text(l10n.requiredFieldsLegend, style: TextStyle(color: AppColors.textSecondary, fontSize: 14)),
               ),
               const SizedBox(height: AppSpacing.s12),
               _GuestField(
@@ -179,7 +179,6 @@ class CheckoutGuestForm extends StatelessWidget {
                 second: _GuestField(
                   controller: controller.city,
                   label: l10n.guestCityLabel,
-                  icon: Icons.location_city_rounded,
                   autofillHints: const [AutofillHints.addressCity],
                   textCapitalization: TextCapitalization.words,
                   validator: FormValidation.cityField,
@@ -211,7 +210,7 @@ class _GuestField extends StatefulWidget {
   const _GuestField({
     required this.controller,
     required this.label,
-    required this.icon,
+    this.icon,
     required this.autofillHints,
     required this.validator,
     required this.onChanged,
@@ -223,7 +222,8 @@ class _GuestField extends StatefulWidget {
 
   final TextEditingController controller;
   final String label;
-  final IconData icon;
+  /// Left out in narrow fields, where it would cut the label off.
+  final IconData? icon;
   final Iterable<String> autofillHints;
   final String? Function(String?) validator;
   final ValueChanged<String> onChanged;
@@ -245,10 +245,12 @@ class _GuestFieldState extends State<_GuestField> {
   void initState() {
     super.initState();
     _focusNode.addListener(_validateOnLeave);
+    widget.controller.addListener(_scheduleErrorCheck);
   }
 
   @override
   void dispose() {
+    widget.controller.removeListener(_scheduleErrorCheck);
     _focusNode.dispose();
     super.dispose();
   }
@@ -266,13 +268,18 @@ class _GuestFieldState extends State<_GuestField> {
     }
   }
 
-  /// Runs from `onChanged`, when the form field already holds the new value.
-  void _handleChanged(String value) {
-    if (_fieldKey.currentState?.hasError ?? false) {
-      _fieldKey.currentState!.validate();
+  /// Clears a corrected error, also when the value comes from an address suggestion. The check waits for the
+  /// next frame, because the form field takes the new value only after this listener has run.
+  void _scheduleErrorCheck() {
+    if (!(_fieldKey.currentState?.hasError ?? false)) {
+      return;
     }
 
-    widget.onChanged(value);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        _fieldKey.currentState?.validate();
+      }
+    });
   }
 
   OutlineInputBorder _border(Color color, [double width = 1]) => OutlineInputBorder(
@@ -295,12 +302,12 @@ class _GuestFieldState extends State<_GuestField> {
       validator: widget.validator,
       style: TextStyle(color: AppColors.text, fontSize: 14),
       cursorColor: AppColors.accentText,
-      onChanged: _handleChanged,
+      onChanged: widget.onChanged,
       decoration: InputDecoration(
         labelText: '${widget.label} *',
         labelStyle: TextStyle(color: AppColors.textSecondary, fontSize: 14),
         floatingLabelStyle: TextStyle(color: AppColors.accentText, fontSize: 12),
-        prefixIcon: Icon(widget.icon, size: 18, color: AppColors.accentText.withOpacity(0.7)),
+        prefixIcon: widget.icon == null ? null : Icon(widget.icon, size: 18, color: AppColors.accentText.withOpacity(0.7)),
         filled: true,
         fillColor: AppColors.fill,
         constraints: const BoxConstraints(minHeight: AppTheme.fieldHeight),

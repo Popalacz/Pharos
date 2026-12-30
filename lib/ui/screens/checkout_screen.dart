@@ -866,15 +866,17 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
             cart.clear();
             if (mounted) {
               HapticFeedback.heavyImpact();
+              // Read now: the route builder may run again after this screen and its controllers are gone.
+              final GuestAccountData? guestAccount = user == null
+                  ? GuestAccountData(email: _guest.email.text.trim(), firstname: _guest.firstname, lastname: _guest.lastname)
+                  : null;
               Navigator.of(context).pushAndRemoveUntil(
                 MaterialPageRoute(
                   builder: (context) => OrderConfirmationScreen(
                     orderReference: data['reference'] ?? _l10n.orderFallbackRef,
                     totalAmount: totalAmount,
                     paymentMethodName: _selectedPayment?.name ?? '',
-                    guestAccount: user == null
-                        ? GuestAccountData(email: _guest.email.text.trim(), firstname: _guest.firstname, lastname: _guest.lastname)
-                        : null,
+                    guestAccount: guestAccount,
                   ),
                 ),
                 (route) => false,

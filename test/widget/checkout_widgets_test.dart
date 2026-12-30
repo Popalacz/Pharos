@@ -193,6 +193,20 @@ void main() {
       expect(error, findsNothing);
     });
 
+    testWidgets('an error disappears when an address suggestion fills the field', (tester) async {
+      final key = GlobalKey<FormState>();
+      final controller = await pumpForm(tester, key);
+      key.currentState!.validate();
+      await tester.pump();
+      final error = find.textContaining('Miasto');
+      final int shownWithError = error.evaluate().length;
+
+      controller.city.text = 'Warszawa';
+      await tester.pumpAndSettle();
+
+      expect(error.evaluate().length, lessThan(shownWithError));
+    });
+
     testWidgets('full name needs two words', (tester) async {
       final key = GlobalKey<FormState>();
       final controller = await pumpForm(tester, key);
