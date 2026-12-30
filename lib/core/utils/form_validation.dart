@@ -117,7 +117,9 @@ class FormValidation {
     return null;
   }
 
-  static String? passwordField(String? value, {String? fieldLabel, int minLength = 5}) {
+  static const int passwordMinLength = 5;
+
+  static String? passwordField(String? value, {String? fieldLabel, int minLength = passwordMinLength}) {
     final label = fieldLabel ?? _l.password;
     final requiredError = requiredField(value, label);
     if (requiredError != null) {

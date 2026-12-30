@@ -32,9 +32,10 @@ class _AddressFormScreenState extends State<AddressFormScreen> {
   @override
   void initState() {
     super.initState();
+    final user = context.read<UserProvider>().user;
     _aliasController = TextEditingController(text: widget.address?.alias ?? 'Mój Adres');
-    _firstnameController = TextEditingController(text: widget.address?.firstname ?? '');
-    _lastnameController = TextEditingController(text: widget.address?.lastname ?? '');
+    _firstnameController = TextEditingController(text: widget.address?.firstname ?? user?.firstname ?? '');
+    _lastnameController = TextEditingController(text: widget.address?.lastname ?? user?.lastname ?? '');
     _address1Controller = TextEditingController(text: widget.address?.address1 ?? '');
     _postcodeController = TextEditingController(text: widget.address?.postcode ?? '');
     _cityController = TextEditingController(text: widget.address?.city ?? '');
@@ -150,10 +151,11 @@ class _AddressFormScreenState extends State<AddressFormScreen> {
               const SizedBox(height: AppSpacing.s16),
               Row(
                 children: [
-                  Expanded(child: _buildField(_postcodeController, 'Kod pocztowy (np. 00-000)', Icons.markunread_mailbox_outlined,
+                  // Wider than the city field, so that the postcode label fits next to the icon on a phone.
+                  Expanded(flex: 11, child: _buildField(_postcodeController, AppLocalizations.of(context)!.guestPostcodeLabel, Icons.markunread_mailbox_outlined,
                     validator: (value) => FormValidation.postcodeField(value))),
                   const SizedBox(width: AppSpacing.s16),
-                  Expanded(child: _buildField(_cityController, 'Miasto', Icons.location_city_outlined,
+                  Expanded(flex: 9, child: _buildField(_cityController, 'Miasto', Icons.location_city_outlined,
                     validator: (value) => FormValidation.cityField(value))),
                 ],
               ),

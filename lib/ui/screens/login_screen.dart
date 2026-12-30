@@ -172,6 +172,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
             _buildTextField(
               controller: _regPasswordController, 
               label: AppLocalizations.of(context)!.password, 
+              helperText: AppLocalizations.of(context)!.passwordHint(FormValidation.passwordMinLength),
               icon: Icons.lock_outline,
               obscureText: _obscurePassword,
               validator: _passwordValidator,
@@ -198,6 +199,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
     required String label,
     required IconData icon,
     bool obscureText = false,
+    String? helperText,
     Widget? suffixIcon,
     TextInputType? keyboardType,
     String? Function(String?)? validator,
@@ -210,6 +212,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
       style: TextStyle(color: AppColors.text),
       decoration: InputDecoration(
         labelText: label,
+        helperText: helperText,
         labelStyle: TextStyle(color: AppColors.textMuted),
         prefixIcon: Icon(icon, color: AppColors.accentText),
         suffixIcon: suffixIcon,

@@ -789,6 +789,22 @@ class AppLocalizationsPl extends AppLocalizations {
   String get validationEmailInvalid => 'Wprowadź poprawny adres e-mail';
 
   @override
+  String get checkoutWithdrawalShort => 'Masz 14 dni na odstąpienie od umowy.';
+
+  @override
+  String passwordHint(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Co najmniej $count znaków',
+      many: 'Co najmniej $count znaków',
+      few: 'Co najmniej $count znaki',
+      one: 'Co najmniej $count znak',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String validationMinChars(String field, int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
