@@ -706,10 +706,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get guestPhoneLabel => 'Numer telefonu';
 
   @override
-  String get createAccountForFaster =>
-      'Chcę założyć konto dla szybszych zakupów';
-
-  @override
   String get shippingFree => 'GRATIS';
 
   @override
@@ -1173,4 +1169,29 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get termsComplaintBody =>
       'Sprzedawca odpowiada za zgodność towaru z umową przez 2 lata od dostarczenia. Reklamację można wysłać e-mailem lub listem. Odpowiedź przychodzi w ciągu 14 dni.';
+
+  @override
+  String get guestFullNameLabel => 'Imię i nazwisko';
+
+  @override
+  String get validationFullName => 'Podaj imię i nazwisko';
+
+  @override
+  String get requiredFieldsLegend => '* pole wymagane';
+
+  @override
+  String get voucherReveal => 'Masz kod rabatowy?';
+
+  @override
+  String get accountOfferTitle => 'Załóż konto';
+
+  @override
+  String get accountOfferBenefits =>
+      'Na koncie zobaczysz historię kolejnych zamówień i zapiszesz adres, żeby nie wpisywać go ponownie. Obecne zamówienie nie pojawi się w tej historii.';
+
+  @override
+  String get accountOfferButton => 'Utwórz konto';
+
+  @override
+  String get accountCreatedMessage => 'Konto zostało utworzone.';
 }

@@ -1433,12 +1433,6 @@ abstract class AppLocalizations {
   /// **'Phone number'**
   String get guestPhoneLabel;
 
-  /// No description provided for @createAccountForFaster.
-  ///
-  /// In en, this message translates to:
-  /// **'I want to create an account for faster shopping'**
-  String get createAccountForFaster;
-
   /// No description provided for @shippingFree.
   ///
   /// In en, this message translates to:
@@ -2164,6 +2158,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The seller is liable for conformity of the goods with the contract for 2 years from delivery. A complaint can be sent by e-mail or post. The answer comes within 14 days.'**
   String get termsComplaintBody;
+
+  /// No description provided for @guestFullNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get guestFullNameLabel;
+
+  /// No description provided for @validationFullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your first and last name'**
+  String get validationFullName;
+
+  /// No description provided for @requiredFieldsLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'* required field'**
+  String get requiredFieldsLegend;
+
+  /// No description provided for @voucherReveal.
+  ///
+  /// In en, this message translates to:
+  /// **'Have a discount code?'**
+  String get voucherReveal;
+
+  /// No description provided for @accountOfferTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an account'**
+  String get accountOfferTitle;
+
+  /// No description provided for @accountOfferBenefits.
+  ///
+  /// In en, this message translates to:
+  /// **'With an account you see the history of your next orders and save your address so you do not type it again. This order will not appear in that history.'**
+  String get accountOfferBenefits;
+
+  /// No description provided for @accountOfferButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get accountOfferButton;
+
+  /// No description provided for @accountCreatedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account has been created.'**
+  String get accountCreatedMessage;
 }
 
 class _AppLocalizationsDelegate

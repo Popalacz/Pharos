@@ -275,7 +275,6 @@
   "guestPostcodeLabel": "Kod pocztowy",
   "guestCityLabel": "Miasto",
   "guestPhoneLabel": "Numer telefonu",
-  "createAccountForFaster": "Chcę założyć konto dla szybszych zakupów",
   "shippingFree": "GRATIS",
   "carriersLoadFailed": "Nie udało się pobrać metod dostawy.",
   "paymentsLoadFailed": "Nie udało się pobrać metod płatności.",
@@ -433,5 +432,13 @@
   "termsDeliveryBody": "Dostępne sposoby dostawy, ich koszt i przewidywany czas są pokazane w kasie.",
   "termsWithdrawalBody": "Konsument może odstąpić od umowy w ciągu 14 dni od otrzymania towaru bez podania przyczyny, wysyłając sprzedawcy oświadczenie, na przykład e-mailem. Towar odsyła w ciągu 14 dni od odstąpienia i ponosi bezpośredni koszt zwrotu, o ile sprzedawca nie przejął go na siebie. Sprzedawca zwraca płatność w ciągu 14 dni od otrzymania oświadczenia, przy czym może się z tym wstrzymać do otrzymania towaru lub dowodu jego odesłania. Wyjątki określa art. 38 ustawy o prawach konsumenta.",
   "termsComplaintTitle": "Reklamacje",
-  "termsComplaintBody": "Sprzedawca odpowiada za zgodność towaru z umową przez 2 lata od dostarczenia. Reklamację można wysłać e-mailem lub listem. Odpowiedź przychodzi w ciągu 14 dni."
+  "termsComplaintBody": "Sprzedawca odpowiada za zgodność towaru z umową przez 2 lata od dostarczenia. Reklamację można wysłać e-mailem lub listem. Odpowiedź przychodzi w ciągu 14 dni.",
+  "guestFullNameLabel": "Imię i nazwisko",
+  "validationFullName": "Podaj imię i nazwisko",
+  "requiredFieldsLegend": "* pole wymagane",
+  "voucherReveal": "Masz kod rabatowy?",
+  "accountOfferTitle": "Załóż konto",
+  "accountOfferBenefits": "Na koncie zobaczysz historię kolejnych zamówień i zapiszesz adres, żeby nie wpisywać go ponownie. Obecne zamówienie nie pojawi się w tej historii.",
+  "accountOfferButton": "Utwórz konto",
+  "accountCreatedMessage": "Konto zostało utworzone."
 }

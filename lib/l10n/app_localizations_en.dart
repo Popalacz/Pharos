@@ -706,10 +706,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guestPhoneLabel => 'Phone number';
 
   @override
-  String get createAccountForFaster =>
-      'I want to create an account for faster shopping';
-
-  @override
   String get shippingFree => 'FREE';
 
   @override
@@ -1168,4 +1164,29 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get termsComplaintBody =>
       'The seller is liable for conformity of the goods with the contract for 2 years from delivery. A complaint can be sent by e-mail or post. The answer comes within 14 days.';
+
+  @override
+  String get guestFullNameLabel => 'Full name';
+
+  @override
+  String get validationFullName => 'Enter your first and last name';
+
+  @override
+  String get requiredFieldsLegend => '* required field';
+
+  @override
+  String get voucherReveal => 'Have a discount code?';
+
+  @override
+  String get accountOfferTitle => 'Create an account';
+
+  @override
+  String get accountOfferBenefits =>
+      'With an account you see the history of your next orders and save your address so you do not type it again. This order will not appear in that history.';
+
+  @override
+  String get accountOfferButton => 'Create account';
+
+  @override
+  String get accountCreatedMessage => 'Your account has been created.';
 }

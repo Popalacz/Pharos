@@ -49,15 +49,14 @@ const List<_Phone> _phones = [
 
 const List<String> _guestValues = [
   'jan.testowy@example.com',
-  'Jan',
-  'Testowy',
+  'Jan Testowy',
   'Testowa 1',
   '30-001',
   'Kraków',
   '500100200',
 ];
 
-enum _Journey { guest, guestWithAccount, loggedIn }
+enum _Journey { guest, loggedIn }
 
 class _SavedAddressRepository implements IAddressRepository {
   @override
@@ -209,10 +208,6 @@ void main() {
               typedCharacters += _guestValues[index].length;
               await tester.pump(const Duration(milliseconds: 200));
             }
-          }
-
-          if (journey == _Journey.guestWithAccount) {
-            await tapText('założyć konto');
           }
 
           await _snapshot(tester, '$prefix-2-form-filled');

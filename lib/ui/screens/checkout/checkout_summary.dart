@@ -5,7 +5,8 @@ import 'package:pharos/core/theme/app_colors.dart';
 import 'package:pharos/core/theme/app_spacing.dart';
 import 'package:pharos/l10n/app_localizations.dart';
 
-class CheckoutVoucherSection extends StatelessWidget {
+/// The code field stays behind a link so that it does not send shoppers looking for a code (Baymard Institute).
+class CheckoutVoucherSection extends StatefulWidget {
   const CheckoutVoucherSection({
     super.key,
     required this.controller,
@@ -18,8 +19,27 @@ class CheckoutVoucherSection extends StatelessWidget {
   final VoidCallback onApply;
 
   @override
+  State<CheckoutVoucherSection> createState() => _CheckoutVoucherSectionState();
+}
+
+class _CheckoutVoucherSectionState extends State<CheckoutVoucherSection> {
+  bool _isRevealed = false;
+
+  @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final TextEditingController controller = widget.controller;
+    final bool isApplying = widget.isApplying;
+    final VoidCallback onApply = widget.onApply;
+
+    if (!_isRevealed && controller.text.isEmpty) {
+      return TextButton(
+        style: TextButton.styleFrom(foregroundColor: AppColors.accentText, minimumSize: const Size(48, 48)),
+        onPressed: () => setState(() => _isRevealed = true),
+        child: Text(l10n.voucherReveal),
+      );
+    }
+
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(

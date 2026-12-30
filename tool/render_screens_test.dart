@@ -74,8 +74,6 @@ Widget _steps(int current, List<bool> done) => CheckoutStepIndicator(
 Widget _form(GuestFormController c, GlobalKey<FormState> k) => CheckoutGuestForm(
       formKey: k,
       controller: c,
-      createAccount: false,
-      onCreateAccountChanged: (_) {},
       onFieldChanged: () {},
       onAddressChanged: (_) {},
     );
