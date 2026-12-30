@@ -617,12 +617,6 @@ abstract class AppLocalizations {
   /// **'ORDER VALUE'**
   String get orderValue;
 
-  /// No description provided for @paidBadge.
-  ///
-  /// In en, this message translates to:
-  /// **'PAID'**
-  String get paidBadge;
-
   /// No description provided for @continueShopping.
   ///
   /// In en, this message translates to:

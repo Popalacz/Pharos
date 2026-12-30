@@ -52,7 +52,7 @@ class DemoApiInterceptor extends Interceptor {
 
     switch (controller) {
       case 'config':
-        return _config();
+        return _config(options.queryParameters);
       case 'home':
         return _home(query);
       case 'products':
@@ -98,7 +98,7 @@ class DemoApiInterceptor extends Interceptor {
 
   // -- configuration -------------------------------------------------------------------
 
-  Map<String, dynamic> _config() => {
+  Map<String, dynamic> _config(Map<String, dynamic> query) => {
         'store_info': {
           'name': DemoCatalog.storeName,
           'primary_color': '#FF9800',
@@ -144,7 +144,7 @@ class DemoApiInterceptor extends Interceptor {
         },
         'free_shipping_threshold': DemoCatalog.freeShippingThreshold,
         'vouchers_enabled': true,
-        'carriers': DemoCatalog.carriers.map((carrier) => carrier.toJson()).toList(),
+        'carriers': _carriersFor(_store.findCart(_readInt(query['id_cart']))),
         'payments': DemoCatalog.paymentMethods,
       };
 
@@ -398,6 +398,14 @@ class DemoApiInterceptor extends Interceptor {
     }
 
     return null;
+  }
+
+  // Like the shop module, every carrier is priced for the given cart, so free shipping is already included.
+  List<Map<String, dynamic>> _carriersFor(DemoCart? cart) {
+    return [
+      for (final DemoCarrier carrier in DemoCatalog.carriers)
+        {...carrier.toJson(), if (cart != null) 'price': _shippingCost(cart, carrier)},
+    ];
   }
 
   double _shippingCost(DemoCart cart, DemoCarrier? carrier) {
