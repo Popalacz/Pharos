@@ -457,5 +457,7 @@
   "accountOfferTitle": "Create an account",
   "accountOfferBenefits": "With an account you see the history of your next orders and save your address so you do not type it again. This order will not appear in that history.",
   "accountOfferButton": "Create account",
-  "accountCreatedMessage": "Your account has been created."
+  "accountCreatedMessage": "Your account has been created.",
+  "accountOfferBenefitsWithOrder": "With an account you see this order and the next ones, and your address is saved so you do not type it again.",
+  "accountCreatedWithOrderMessage": "Your account has been created. This order is already in your history."
 }

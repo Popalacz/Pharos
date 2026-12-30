@@ -4,6 +4,7 @@ import 'package:fpdart/fpdart.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:pharos/services/google_calendar_service.dart';
 import 'package:pharos/data/models/address_model.dart';
+import 'package:pharos/data/models/checkout_models.dart';
 import 'package:pharos/data/repositories/address_repository.dart';
 
 import 'package:pharos/data/models/user_model.dart';
@@ -38,6 +39,10 @@ class UserProvider extends ChangeNotifier {
   bool get isLoading => _isLoading;
   bool get isLoadingAddresses => _isLoadingAddresses;
   String? get authError => _authError;
+
+  /// Whether the last registration took the guest order over.
+  bool get isGuestOrderLinked => _isGuestOrderLinked;
+  bool _isGuestOrderLinked = false;
   GoogleLoginIssue? get googleLoginIssue => _googleLoginIssue;
   String? get addressError => _addressError;
 
@@ -80,19 +85,22 @@ class UserProvider extends ChangeNotifier {
     required String email, 
     required String password, 
     required String firstname, 
-    required String lastname
+    required String lastname,
+    GuestOrderClaim? claim,
   }) async {
     _isLoading = true;
     _authError = null;
+    _isGuestOrderLinked = false;
     notifyListeners();
     
     final result = await _userRepository.register(
       email: email, 
       password: password, 
       firstname: firstname, 
-      lastname: lastname
+      lastname: lastname,
+      claim: claim,
     );
-    
+
     return result.fold(
       (failure) {
         _authError = failure.message;
@@ -103,6 +111,7 @@ class UserProvider extends ChangeNotifier {
       (data) async {
         if (data['success'] == true) {
           _user = UserModel.fromJson(data['customer']);
+          _isGuestOrderLinked = data['order_linked'] == true;
           await _syncFcmToken();
           await fetchAddresses();
           _isLoading = false;

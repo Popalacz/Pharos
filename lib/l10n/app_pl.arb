@@ -440,5 +440,7 @@
   "accountOfferTitle": "Załóż konto",
   "accountOfferBenefits": "Na koncie zobaczysz historię kolejnych zamówień i zapiszesz adres, żeby nie wpisywać go ponownie. Obecne zamówienie nie pojawi się w tej historii.",
   "accountOfferButton": "Utwórz konto",
-  "accountCreatedMessage": "Konto zostało utworzone."
+  "accountCreatedMessage": "Konto zostało utworzone.",
+  "accountOfferBenefitsWithOrder": "Na koncie zobaczysz to zamówienie i kolejne, a adres zostanie zapisany, żeby nie wpisywać go ponownie.",
+  "accountCreatedWithOrderMessage": "Konto zostało utworzone. To zamówienie jest już w Twojej historii."
 }

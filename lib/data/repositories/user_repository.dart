@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:pharos/core/network/api_service.dart';
+import 'package:pharos/data/models/checkout_models.dart';
 import 'package:pharos/data/models/user_model.dart';
 import 'package:pharos/data/repositories/auth_repository.dart';
 import '../../core/error/failures.dart';
@@ -13,6 +14,7 @@ abstract class IUserRepository {
     required String password,
     required String firstname,
     required String lastname,
+    GuestOrderClaim? claim,
   });
   Future<Either<Failure, UserModel>> loginWithGoogle(String token, String email, String name);
   Future<Either<Failure, bool>> updateProfile(int customerId, Map<String, dynamic> data);
@@ -42,12 +44,14 @@ class UserRepository implements IUserRepository {
     required String password,
     required String firstname,
     required String lastname,
+    GuestOrderClaim? claim,
   }) =>
       _authRepository.register(
         email: email,
         password: password,
         firstname: firstname,
         lastname: lastname,
+        claim: claim,
       );
 
   @override

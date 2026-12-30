@@ -1189,4 +1189,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountCreatedMessage => 'Your account has been created.';
+
+  @override
+  String get accountOfferBenefitsWithOrder =>
+      'With an account you see this order and the next ones, and your address is saved so you do not type it again.';
+
+  @override
+  String get accountCreatedWithOrderMessage =>
+      'Your account has been created. This order is already in your history.';
 }

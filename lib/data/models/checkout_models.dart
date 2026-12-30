@@ -46,3 +46,23 @@ class PaymentMethodModel {
     );
   }
 }
+
+/// Proof, returned with a guest order, that lets the new account take that order over.
+class GuestOrderClaim {
+  const GuestOrderClaim({required this.orderId, required this.token});
+
+  final int orderId;
+  final String token;
+
+  /// Null when the shop sends no proof, which is the case for a module older than 1.0.7.
+  static GuestOrderClaim? fromOrderResponse(Map<String, dynamic> data) {
+    final int orderId = int.tryParse('${data['id_order']}') ?? 0;
+    final String token = '${data['claim_token'] ?? ''}';
+
+    if (orderId <= 0 || token.isEmpty) {
+      return null;
+    }
+
+    return GuestOrderClaim(orderId: orderId, token: token);
+  }
+}

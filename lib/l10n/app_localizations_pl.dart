@@ -1194,4 +1194,12 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get accountCreatedMessage => 'Konto zostało utworzone.';
+
+  @override
+  String get accountOfferBenefitsWithOrder =>
+      'Na koncie zobaczysz to zamówienie i kolejne, a adres zostanie zapisany, żeby nie wpisywać go ponownie.';
+
+  @override
+  String get accountCreatedWithOrderMessage =>
+      'Konto zostało utworzone. To zamówienie jest już w Twojej historii.';
 }
