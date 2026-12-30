@@ -127,13 +127,16 @@ class CheckoutOrderSummary extends StatelessWidget {
   }
 
   Widget _row(String label, String value, {Color? color}) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Expanded(child: Text(label, style: TextStyle(fontSize: 14, color: AppColors.textSecondary))),
-        const SizedBox(width: AppSpacing.s12),
-        Text(value, style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: color ?? AppColors.textSecondary)),
-      ],
+    // Read by a screen reader as one item, so that the amount is not heard apart from its name.
+    return MergeSemantics(
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Expanded(child: Text(label, style: TextStyle(fontSize: 14, color: AppColors.textSecondary))),
+          const SizedBox(width: AppSpacing.s12),
+          Text(value, style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: color ?? AppColors.textSecondary)),
+        ],
+      ),
     );
   }
 }

@@ -245,16 +245,21 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
             if (_isProcessing)
               Container(
                 color: AppColors.black.withOpacity(0.85),
-                child: Center(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      CircularProgressIndicator(color: AppColors.accentText),
-                      SizedBox(height: AppSpacing.s24),
-                      Text(_l10n.processingOrder, style: TextStyle(color: AppColors.onAccent, fontWeight: FontWeight.bold, fontSize: 18)),
-                      SizedBox(height: AppSpacing.s8),
-                      Text(_l10n.doNotCloseApp, style: TextStyle(color: AppColors.onAccent.withOpacity(0.7), fontSize: 14)),
-                    ],
+                // Announced by a screen reader as soon as the order is being sent.
+                child: Semantics(
+                  liveRegion: true,
+                  container: true,
+                  child: Center(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        CircularProgressIndicator(color: AppColors.accentText),
+                        SizedBox(height: AppSpacing.s24),
+                        Text(_l10n.processingOrder, style: TextStyle(color: AppColors.onAccent, fontWeight: FontWeight.bold, fontSize: 18)),
+                        SizedBox(height: AppSpacing.s8),
+                        Text(_l10n.doNotCloseApp, style: TextStyle(color: AppColors.onAccent.withOpacity(0.7), fontSize: 14)),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -708,20 +713,22 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
 
   /// Total to pay (VAT and delivery included), shown right above the final button.
   Widget _buildAmountDue(String formattedTotal) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.end,
-      children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(_l10n.amountDueLabel, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.text)),
-              Text(_l10n.amountDueHint, style: TextStyle(fontSize: 12, color: AppColors.textSecondary)),
-            ],
+    return MergeSemantics(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(_l10n.amountDueLabel, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.text)),
+                Text(_l10n.amountDueHint, style: TextStyle(fontSize: 12, color: AppColors.textSecondary)),
+              ],
+            ),
           ),
-        ),
-        Text(formattedTotal, style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: AppColors.text)),
-      ],
+          Text(formattedTotal, style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: AppColors.text)),
+        ],
+      ),
     );
   }
 

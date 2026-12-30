@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pharos/core/network/api_service.dart';
+import 'package:pharos/core/providers/localization_provider.dart';
 import 'package:pharos/core/services/analytics_service.dart';
 import 'package:pharos/data/models/checkout_models.dart';
 import 'package:pharos/l10n/app_localizations.dart';
 import 'package:pharos/ui/screens/checkout/checkout_guest_form.dart';
 import 'package:pharos/ui/screens/checkout/checkout_option_cards.dart';
 import 'package:pharos/ui/screens/checkout/checkout_step_indicator.dart';
+import 'package:pharos/ui/screens/checkout/checkout_summary.dart';
 import 'package:pharos/ui/screens/checkout/checkout_variant.dart';
 
 Widget _wrap(Widget child) => MaterialApp(
@@ -38,6 +41,23 @@ void main() {
     test('current follows AnalyticsService.checkoutVariant', () {
       AnalyticsService.checkoutVariant = 'B';
       expect(CheckoutVariant.current, CheckoutVariant.stepped);
+    });
+  });
+
+  group('CheckoutOrderSummary', () {
+    testWidgets('a screen reader hears each amount together with its name', (tester) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(_wrap(CheckoutOrderSummary(
+        subtotal: 249,
+        shipping: 0,
+        total: 249,
+        loc: LocalizationProvider(apiService: ApiService()),
+      )));
+
+      expect(find.bySemanticsLabel(RegExp(r'^Dostawa\nGRATIS$')), findsOneWidget);
+      handle.dispose();
+      // LocalizationProvider asks the shop for currencies; let its timeout timer finish.
+      await tester.pump(const Duration(minutes: 1));
     });
   });
 
